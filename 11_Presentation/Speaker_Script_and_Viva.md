@@ -1,0 +1,67 @@
+# TalentIQ | Speaker script, demo plan and viva preparation
+
+Speaker allocation is a **proposal** based on the roles in the delivery plan (Shambhavi: HR, business, model/AI review, governance; Jessica: engineering, modelling, BI, technical review). Adjust to what each of you actually built and reviewed. Target: about 18 minutes for 18 slides plus a 4-minute live demo.
+
+## Speaking script (balanced: about 9 slides each)
+
+| # | Slide | Speaker | Key line (say in your own words) |
+|---|---|---|---|
+| 1 | Title | Shambhavi | TalentIQ is a workforce intelligence prototype built on fictional public IBM data. |
+| 2 | Why we chose this project | Both | It joins our two domains; our philosophy is to understand and support employees. |
+| 3 | Business problem | Shambhavi | We answer "who" at segment level and "what actions" as testable hypotheses. |
+| 4 | Scope | Jessica | Every mandatory task is delivered; training effectiveness is disclosed as not measurable. |
+| 5 | Dataset | Jessica | 1,470 fictional employees, one snapshot, ODbL, hash-verified; gaps stated, not filled. |
+| 6 | Architecture | Jessica | Local medallion pipeline in DuckDB; Fabric was not verified, so we did not claim it. |
+| 7 | Data flow | Jessica | Trace OverTime from Bronze to the dashboard and the model. |
+| 8 | Data quality | Jessica | 28 checks, 0 failures, and negative tests that prove the checks work. |
+| 9 | Dimensional model | Jessica | One row per employee; no date dimension because inventing dates would fabricate history. |
+| 10 | Tenure and level | Shambhavi | First-year attrition is 34.9%; part of this is how tenure is recorded for leavers. |
+| 11 | Workload and role | Shambhavi | Overtime: 30.5% vs 10.4%; the highest segment is 61.5%. These are associations. |
+| 12 | ML method | Jessica | Split first, pipelines, threshold on development data, test used once. |
+| 13 | Evaluation | Jessica | ROC-AUC 0.804, PR-AUC 0.592 vs 0.160; accuracy is not our selection metric. |
+| 14 | Risk and explainability | Shambhavi | High band observed attrition 52.6% vs 6.4% Low; overtime is the top driver. |
+| 15 | Power BI | Jessica | Live demo (below). |
+| 16 | AI insights and governance | Shambhavi | Every AI-drafted number is machine-checked; unsupported questions are refused. |
+| 17 | Recommendations and roadmap | Shambhavi, then Jessica | Actions to pilot; v1.1 and v2.0 scope. |
+| 18 | Conclusion | Both | Understand, then support; state the limits plainly. |
+
+## Live demo plan (4 minutes)
+1. `python run_all.py` output already captured: show the "ALL STEPS OK" log and the DQ table (30 s).
+2. Power BI, Executive overview: point out the KPI definitions panel; select Department = Sales and watch every card change (60 s).
+3. Attrition intelligence: overtime and job role visuals (45 s).
+4. Predictive retention: risk bands and back-test; read the model card text box (60 s).
+5. `08_AI_Insights/AI_Insights_Report.md`: show one grounded insight and one refused question (45 s).
+
+## Viva questions and honest answers
+
+**Data**
+1. *Is this real employee data?* No. It is a fictional dataset created by IBM data scientists. We chose it because it is licensed, documented and covers most source areas in the brief; we never used employer data.
+2. *Why split one file into six source systems?* To mirror the brief's source architecture and practise source-oriented modelling. We disclose that all extracts share one origin and never join unrelated datasets.
+3. *Why not combine multiple datasets?* Different datasets describe different people. Joining them by arbitrary IDs would create fictional employees and invalid findings.
+4. *What did the DQ checks find?* No nulls, duplicates or range violations. We found 3 constant columns and 3 undocumented rate fields, and handled both. Negative tests prove the checks catch defects.
+5. *Why no date dimension?* The source has no dates. A date dimension would need invented dates.
+
+**Analysis**
+6. *Is 16.1% your annual turnover?* No. It is the share of leavers in one snapshot. Annual turnover needs dated headcount and exits.
+7. *Does overtime cause attrition?* We cannot say. It is the strongest association, and a pilot with a comparison group is how we would test it.
+8. *Why is attrition higher for recently promoted people?* Recent promotion overlaps with early tenure; it is a confounded pattern, not evidence that promotion causes exits.
+9. *How did you measure salary competitiveness?* We did not, because there is no market benchmark. We report internal pay position within role and level instead.
+10. *How did you measure training effectiveness?* We could not; there are no outcomes. We report participation and say so.
+
+**Machine learning**
+11. *Why logistic regression over LightGBM?* Better CV PR-AUC and Brier score on 1,176 development rows, and interpretable coefficients for HR stakeholders.
+12. *How did you prevent leakage?* Split before preprocessing; all transforms inside pipelines fitted on training folds; the target is the only exit field; the internal pay ratio is recomputed inside the pipeline.
+13. *Why PR-AUC?* With 16% positives, accuracy rewards predicting "everyone stays" (84%). PR-AUC focuses on finding leavers.
+14. *How was the threshold chosen?* Maximum F2 on out-of-fold development predictions, because missing a leaver costs more than an extra supportive conversation. The test set was not used.
+15. *Why is test ROC-AUC lower than CV?* Normal sampling variation on 294 rows; the bootstrap interval (0.72 to 0.87) covers the CV estimate.
+16. *Why exclude age, gender and marital status?* Using protected characteristics in an employment risk model creates discrimination risk. Excluding them cost only 0.017 PR-AUC in CV.
+17. *Is the model fair?* Gender recall is similar; recall for employees aged 50+ is much lower (44% vs 84% for 18-29). We disclose it and forbid using scores to decide who gets support.
+18. *Are the scores predictions of the future?* No. They are retrospective out-of-fold classifications; future validation needs dated data.
+
+**BI, AI and governance**
+19. *How do you know the dashboard numbers are right?* The DAX measures use the same definitions as SQL, and headline KPIs are reconciled (headcount 1,470, leavers 237, 16.1%). Tests check Gold CSVs against SQL.
+20. *Is the AI insight generation real AI?* The narratives were drafted by an AI model (Claude) from aggregate facts. Every number is bound to a verified fact and machine-checked. A template-only baseline is labelled separately.
+21. *What stops misuse of risk scores?* The governance framework lists prohibited uses, requires human review and recommends aggregate use; the dashboard shows the warning on the first page.
+22. *Did you use Microsoft Fabric?* No. Access was not verified on a non-employer tenant, so we implemented and documented a local fallback rather than claim it.
+23. *What would you do with real data?* Fresh privacy, legal and fairness assessment, employee consultation, dated data, temporal validation and monitoring before any use.
+24. *What did each of you contribute?* Answer from STATUS.md's contribution log, which records actual work and reviews.

@@ -1,0 +1,38 @@
+# Power BI: open, verify and (fallback) rebuild
+
+## Option A (primary): open the generated project
+1. Requires Power BI Desktop (a recent version that opens PBIP with the PBIR report format; enable *File > Options > Preview features > Power BI Project (.pbip) save option* and *Store reports using enhanced metadata format (PBIR)* if prompted).
+2. Regenerate the project with your local path to the Gold CSVs (note the trailing backslash):
+   `python 07_PowerBI/build_pbip.py "C:\\Users\\<you>\\Documents\\TalentIQ\\data\\gold\\"`
+3. Open `07_PowerBI/TalentIQ/TalentIQ.pbip`, then **Refresh**. If the path is wrong: *Transform data > Edit parameters > DataFolder*.
+4. Verify against SQL (`04_SQL_Analytics/output/q01_headline_kpis.csv`): Headcount 1,470; Leavers 237; Attrition Rate 16.1%; Avg Satisfaction Index 2.72; High Risk % 18.1%.
+5. Test slicers: Department = Sales should show attrition 20.6% (SQL q02). Overtime = Yes should show 30.5%.
+6. *File > Save as* `TalentIQ.pbix` too, and export each page to PDF/PNG for the deck (slide 15) and portfolio.
+
+## Option B (fallback): build by hand from the same assets
+1. *Get data > Text/CSV* for each file in `data/gold/` (8 tables). Check types (keys whole number; `risk_probability`, `internal_pay_ratio`, `satisfaction_index` decimal).
+2. Create the relationships (Model view):
+
+| From (many) | To (one) | Cardinality |
+|---|---|---|
+| fact_workforce_snapshot[employee_key] | dim_employee[employee_key] | Many-to-one, single direction |
+| fact_workforce_snapshot[department_key] | dim_department[department_key] | Many-to-one, single direction |
+| fact_workforce_snapshot[job_role_key] | dim_job_role[job_role_key] | Many-to-one, single direction |
+| fact_workforce_snapshot[job_level_key] | dim_job_level[job_level_key] | Many-to-one, single direction |
+| fact_workforce_snapshot[tenure_band_key] | dim_tenure_band[tenure_band_key] | Many-to-one, single direction |
+| fact_workforce_snapshot[work_pattern_key] | dim_work_pattern[work_pattern_key] | Many-to-one, single direction |
+| fact_retention_risk[employee_key] | dim_employee[employee_key] | Many-to-one, single direction |
+| fact_retention_risk[department_key] | dim_department[department_key] | Many-to-one, single direction |
+| fact_retention_risk[job_role_key] | dim_job_role[job_role_key] | Many-to-one, single direction |
+| fact_retention_risk[job_level_key] | dim_job_level[job_level_key] | Many-to-one, single direction |
+| fact_retention_risk[tenure_band_key] | dim_tenure_band[tenure_band_key] | Many-to-one, single direction |
+| fact_retention_risk[work_pattern_key] | dim_work_pattern[work_pattern_key] | Many-to-one, single direction |
+
+3. Hide key columns; set `tenure_band` sort-by `tenure_band_key` and `risk_band` sort-by `risk_band_order`.
+4. Create the measures from `TalentIQ_Measures.dax` (Table and format noted for each).
+5. *View > Themes > Browse for themes*: `TalentIQ_Theme.json`.
+6. Build the five pages listed in `build_pbip.py` (`build_report`): Executive Workforce Overview, Attrition Intelligence, Compensation & Career Growth, Employee Experience & Development, Predictive Retention Intelligence; add slicers for department, level band, overtime, tenure band on each page.
+7. Optional drill-through: on a "Department detail" page, add `dim_department[department_name]` to Drill-through fields.
+
+## Verification status
+Recorded in `00_Project_Management/STATUS.md`. The report JSON is schema-validated in the build environment; the semantic model and visuals count as verified only after they open and refresh in Power BI Desktop and the KPI checks above match.
