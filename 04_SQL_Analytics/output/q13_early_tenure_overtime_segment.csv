@@ -1,0 +1,11 @@
+tenure_group,overtime,level_band,headcount,leavers,attrition_rate_pct
+0-2 yrs,Yes,Entry,65,40,61.54
+3+ yrs,Yes,Entry,91,42,46.15
+0-2 yrs,Yes,Intermediate,32,12,37.5
+0-2 yrs,No,Entry,150,39,26.0
+3+ yrs,Yes,Intermediate,177,27,15.25
+0-2 yrs,No,Intermediate,75,10,13.33
+3+ yrs,Yes,Senior,44,5,11.36
+3+ yrs,No,Entry,237,22,9.28
+3+ yrs,No,Intermediate,468,35,7.48
+3+ yrs,No,Senior,111,4,3.6

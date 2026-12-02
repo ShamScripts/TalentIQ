@@ -1,0 +1,29 @@
+check_id,layer,check_name,check_type,failed_records,status
+DQ01,bronze,Row count bronze.hrms = 1470,reconciliation,0,PASS
+DQ02,bronze,Row count equal across all 6 extracts,reconciliation,0,PASS
+DQ03,gold,Row count fact = silver.employee,reconciliation,0,PASS
+DQ04,silver,EmployeeNumber unique in silver.employee,uniqueness,0,PASS
+DQ05,bronze,No fully duplicated HRMS rows,uniqueness,0,PASS
+DQ06,silver,No NULLs in silver.employee (incl. decoded labels),completeness,0,PASS
+DQ07,silver,No NULLs in silver.payroll,completeness,0,PASS
+DQ08,silver,No NULLs in silver.performance (incl. labels),completeness,0,PASS
+DQ09,silver,Attrition decoded to 0/1 (no unmapped values),allowed_values,0,PASS
+DQ10,silver,Department in 3 known values,allowed_values,0,PASS
+DQ11,silver,"Gender in (Female, Male)",allowed_values,0,PASS
+DQ12,silver,"OverTime in (Yes, No)",allowed_values,0,PASS
+DQ13,silver,Likert items within 1-4,range,0,PASS
+DQ14,silver,"Education 1-5, JobLevel 1-5, StockOptionLevel 0-3",range,0,PASS
+DQ15,silver,Age between 18 and 70,range,0,PASS
+DQ16,silver,MonthlyIncome > 0,range,0,PASS
+DQ17,silver,PercentSalaryHike between 0 and 100,range,0,PASS
+DQ18,silver,TrainingTimesLastYear between 0 and 52,range,0,PASS
+DQ19,silver,YearsInCurrentRole <= YearsAtCompany,consistency,0,PASS
+DQ20,silver,YearsSinceLastPromotion <= YearsAtCompany,consistency,0,PASS
+DQ21,silver,YearsWithCurrManager <= YearsAtCompany,consistency,0,PASS
+DQ22,silver,YearsAtCompany <= TotalWorkingYears,consistency,0,PASS
+DQ23,silver,TotalWorkingYears <= Age - 14,consistency,0,PASS
+DQ24,gold,Every fact row has a valid employee/department/role/level/tenure/pattern key,referential_integrity,0,PASS
+DQ25,gold,Every employee in exactly one tenure band,consistency,0,PASS
+DQ26,gold,Leavers in Gold fact = leavers in Silver exit,reconciliation,0,PASS
+DQ27,gold,Total monthly payroll Gold = Silver,reconciliation,0,PASS
+DQ28,bronze,"Constant columns detected (EmployeeCount, Over18, StandardHours) - informational",profiling,3,INFO

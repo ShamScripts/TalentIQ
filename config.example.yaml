@@ -1,0 +1,20 @@
+# TalentIQ configuration (copy to config.yaml to override; no secrets belong here)
+project: TalentIQ
+version: "1.0.0"
+random_seed: 42
+source:
+  name: IBM HR Analytics Employee Attrition & Performance (fictional data created by IBM data scientists)
+  file: 01_Raw_Datasets/ibm_hr_attrition/emp_attrition.csv
+  url: https://raw.githubusercontent.com/IBM/employee-attrition-aif360/master/data/emp_attrition.csv
+  original_listing: https://www.kaggle.com/datasets/pavansubhasht/ibm-hr-analytics-attrition-dataset
+  license: "Open Database License (ODbL) 1.0 + Database Contents License (DbCL) 1.0"
+  expected_sha256: a5c31e38bd7fafc9bc333884eb181b06b41b8e5e488e8f7ccb27199fb3be7659
+  expected_rows: 1470
+paths:
+  bronze: data/bronze
+  silver: data/silver
+  gold: data/gold
+  warehouse: warehouse/talentiq.duckdb
+ml:
+  test_size: 0.20
+  cv_folds: 5

@@ -1,0 +1,4 @@
+internal_pay_position,headcount,attrition_rate_pct
+1. Below 0.85 of role-level median,294,19.05
+2. 0.85-1.15 (around median),856,15.42
+3. Above 1.15 of role-level median,320,15.31

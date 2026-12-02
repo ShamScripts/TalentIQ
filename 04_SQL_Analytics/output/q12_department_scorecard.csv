@@ -1,0 +1,4 @@
+department_name,headcount,attrition_rate_pct,avg_satisfaction_index,overtime_pct,avg_trainings,avg_years_since_promotion
+Sales,446,20.63,2.709,28.7,2.85,2.35
+Human Resources,63,19.05,2.725,26.98,2.56,1.78
+Research & Development,961,13.84,2.726,28.2,2.79,2.14

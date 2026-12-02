@@ -1,0 +1,7 @@
+work_pattern_key,overtime,business_travel
+1,No,Non-Travel
+2,No,Travel Frequently
+3,No,Travel Rarely
+4,Yes,Non-Travel
+5,Yes,Travel Frequently
+6,Yes,Travel Rarely

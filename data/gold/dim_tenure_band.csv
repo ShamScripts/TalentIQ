@@ -1,0 +1,6 @@
+tenure_band_key,tenure_band,min_years,max_years
+1,0-1 yrs,0,1
+2,2-4 yrs,2,4
+3,5-9 yrs,5,9
+4,10-19 yrs,10,19
+5,20+ yrs,20,

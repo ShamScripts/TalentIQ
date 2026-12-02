@@ -1,0 +1,43 @@
+{
+  "batch_id": "b1080399-3104-489e-8b03-3cfed189529b",
+  "ingested_at_utc": "2026-12-02T12:54:53+00:00",
+  "source_file": "01_Raw_Datasets/ibm_hr_attrition/emp_attrition.csv",
+  "source_url": "https://raw.githubusercontent.com/IBM/employee-attrition-aif360/master/data/emp_attrition.csv",
+  "source_sha256": "a5c31e38bd7fafc9bc333884eb181b06b41b8e5e488e8f7ccb27199fb3be7659",
+  "source_rows": 1470,
+  "source_columns": 35,
+  "license": "ODbL 1.0 / DbCL 1.0",
+  "note": "All extracts derive from one fictional IBM dataset; logical split only.",
+  "extracts": {
+    "hrms": {
+      "file": "data/bronze/hrms.parquet",
+      "rows": 1470,
+      "business_columns": 21
+    },
+    "payroll": {
+      "file": "data/bronze/payroll.parquet",
+      "rows": 1470,
+      "business_columns": 7
+    },
+    "performance_reviews": {
+      "file": "data/bronze/performance_reviews.parquet",
+      "rows": 1470,
+      "business_columns": 3
+    },
+    "engagement_survey": {
+      "file": "data/bronze/engagement_survey.parquet",
+      "rows": 1470,
+      "business_columns": 5
+    },
+    "training_records": {
+      "file": "data/bronze/training_records.parquet",
+      "rows": 1470,
+      "business_columns": 2
+    },
+    "exit_data": {
+      "file": "data/bronze/exit_data.parquet",
+      "rows": 1470,
+      "business_columns": 2
+    }
+  }
+}

@@ -1,0 +1,28 @@
+run started 2026-12-02T12:54:53+00:00
+bronze.hrms: 1470 rows, 21 columns -> data/bronze/hrms.parquet
+bronze.payroll: 1470 rows, 7 columns -> data/bronze/payroll.parquet
+bronze.performance_reviews: 1470 rows, 3 columns -> data/bronze/performance_reviews.parquet
+bronze.engagement_survey: 1470 rows, 5 columns -> data/bronze/engagement_survey.parquet
+bronze.training_records: 1470 rows, 2 columns -> data/bronze/training_records.parquet
+bronze.exit_data: 1470 rows, 2 columns -> data/bronze/exit_data.parquet
+OK batch b1080399-3104-489e-8b03-3cfed189529b sha256 verified
+executed 04_SQL_Analytics/01_ddl.sql in 0.02s
+executed 04_SQL_Analytics/02_load_bronze_silver.sql in 0.05s
+executed 04_SQL_Analytics/03_load_gold.sql in 0.07s
+executed 04_validation.sql: 28 checks, 27 PASS, 0 FAIL, 1 INFO
+analytics q01_headline_kpis: 1 rows -> 04_SQL_Analytics/output/q01_headline_kpis.csv
+analytics q02_attrition_by_department: 3 rows -> 04_SQL_Analytics/output/q02_attrition_by_department.csv
+analytics q03_attrition_by_job_role: 9 rows -> 04_SQL_Analytics/output/q03_attrition_by_job_role.csv
+analytics q04_attrition_by_tenure_band: 5 rows -> 04_SQL_Analytics/output/q04_attrition_by_tenure_band.csv
+analytics q05_attrition_by_overtime_travel: 6 rows -> 04_SQL_Analytics/output/q05_attrition_by_overtime_travel.csv
+analytics q06_attrition_by_job_level_pay: 5 rows -> 04_SQL_Analytics/output/q06_attrition_by_job_level_pay.csv
+analytics q07_internal_pay_position: 3 rows -> 04_SQL_Analytics/output/q07_internal_pay_position.csv
+analytics q08_promotion_stagnation: 4 rows -> 04_SQL_Analytics/output/q08_promotion_stagnation.csv
+analytics q09_satisfaction_vs_attrition: 8 rows -> 04_SQL_Analytics/output/q09_satisfaction_vs_attrition.csv
+analytics q10_work_life_balance: 4 rows -> 04_SQL_Analytics/output/q10_work_life_balance.csv
+analytics q11_learning_participation: 7 rows -> 04_SQL_Analytics/output/q11_learning_participation.csv
+analytics q12_department_scorecard: 3 rows -> 04_SQL_Analytics/output/q12_department_scorecard.csv
+analytics q13_early_tenure_overtime_segment: 10 rows -> 04_SQL_Analytics/output/q13_early_tenure_overtime_segment.csv
+gold exports: {"dim_employee": 1470, "dim_department": 3, "dim_job_role": 9, "dim_job_level": 5, "dim_tenure_band": 5, "dim_work_pattern": 6, "fact_workforce_snapshot": 1470}
+silver/employee_model_base.parquet: (1470, 32)
+run finished 2026-12-02T12:54:54+00:00
