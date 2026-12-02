@@ -39,6 +39,33 @@ Workspace access: Shambhavi adds you as **Member** of the TalentIQ workspace (Ma
 ## J5 (bonus): orchestration and lineage
 - Data pipeline in Fabric running nb01 -> nb02 -> nb03; capture the workspace lineage view screenshot for the Data Lineage bonus.
 
+
+## GitHub workflow (private repo `ShamScripts/TalentIQ`)
+1. Accept the collaborator invitation from Shambhavi (GitHub > Settings > Collaborators). Never make the repo public.
+2. Clone and switch to your branch (PowerShell):
+```powershell
+git clone https://github.com/ShamScripts/TalentIQ.git
+cd TalentIQ
+git switch feature/jessica-powerbi-fabric
+py -3.13 -m venv .venv; .\.venv\Scripts\Activate.ps1; pip install -r requirements.txt
+python run_all.py          # must end with ALL STEPS OK before you change anything
+```
+3. Work in small commits on `feature/jessica-powerbi-fabric`; push with `git push`. CI runs on every push (Linux + Windows); keep it green.
+4. Open a pull request into `main` when a task meets its acceptance criteria; Shambhavi reviews and merges. Do not push to `main` directly.
+5. Never commit `.env`, `.streamlit/secrets.toml`, keys, passwords, `.pbix` files over 50 MB, or any employer or real employee data.
+
+## Exact deliverables checklist
+| ID | Deliverable | Path | Done when |
+|---|---|---|---|
+| J1 | Verified Power BI report (**mandatory**) | `07_PowerBI/verification.json`, `07_PowerBI/exports/TalentIQ_report.pdf`, `07_PowerBI/exports/page-*.png` | status `verified`; PR merged by 3 Dec |
+| J1b | Generator fixes (if any load errors) | `07_PowerBI/build_pbip.py` | PBIP opens without errors after regeneration |
+| J2 | Fabric medallion run | `fabric/FABRIC_RUN_LOG.md` + screenshots in `00_Project_Management/evidence/jessica/` | nb03 shows 1470 / 237 / 16.12 in Fabric; SQL endpoint count 1470 |
+| J2b | Lakehouse schemas | `fabric/notebooks/_common.py` (`save()` writes to bronze/silver/gold schemas) | Local parity still OK (`python fabric/run_local.py`) |
+| J3 | Risk + synthetic demo in Fabric | `fabric/notebooks/nb04_risk_and_demo.py/.ipynb` | Counts 1470, 4115, 8; synthetic flag preserved |
+| J4 | Power BI on Fabric | report in workspace TalentIQ (not shared publicly) | KPIs equal SQL q01 |
+| J5 | Lineage evidence | screenshot of workspace lineage view | Saved in evidence folder |
+| J6 | (If Tier 1 approved) benchmark ingestion | `01_Raw_Datasets/benchmarks/`, `04_SQL_Analytics/08_benchmarks.sql` | See `10_Documentation/11_Dataset_Evaluation_and_Integration_Plan.md` |
+
 ## Dependencies
 Power BI Desktop (latest), Python 3.13 env from `requirements.txt`; Fabric trial capacity (expires ~31 Jan 2027).
 

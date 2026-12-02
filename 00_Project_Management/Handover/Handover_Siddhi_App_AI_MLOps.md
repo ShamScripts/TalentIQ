@@ -37,6 +37,32 @@ Ideas: page-level explanations, export of an aggregate PDF/CSV report, scenario 
 ## S5 Deployment
 Follow `deploy/STREAMLIT_CLOUD.md`. Private/restricted first; public only with all three members' approval. **Acceptance:** all 8 pages load on the deployed URL. **Evidence:** URL + screenshots.
 
+
+## GitHub workflow (private repo `ShamScripts/TalentIQ`)
+1. Accept the collaborator invitation from Shambhavi (GitHub > Settings > Collaborators). Never make the repo public.
+2. Clone and switch to your branch (PowerShell):
+```powershell
+git clone https://github.com/ShamScripts/TalentIQ.git
+cd TalentIQ
+git switch feature/siddhi-app-ai-mlops
+py -3.13 -m venv .venv; .\.venv\Scripts\Activate.ps1; pip install -r requirements.txt
+python run_all.py          # must end with ALL STEPS OK before you change anything
+```
+3. Work in small commits on `feature/siddhi-app-ai-mlops`; push with `git push`. CI runs on every push (Linux + Windows); keep it green.
+4. Open a pull request into `main` when a task meets its acceptance criteria; Shambhavi reviews and merges. Do not push to `main` directly.
+5. Never commit `.env`, `.streamlit/secrets.toml`, keys, passwords, `.pbix` files over 50 MB, or any employer or real employee data.
+
+## Exact deliverables checklist
+| ID | Deliverable | Path | Done when |
+|---|---|---|---|
+| S0 | Windows build evidence (**needed for submission**) | `00_Project_Management/evidence/siddhi/windows_build.txt` | ALL STEPS OK on Windows; tests pass |
+| S1 | RAG v2 (better retrieval + `search_docs` tool) | `src/talentiq/rag.py`, `src/talentiq/assistant.py`, `rag/retrieval_eval.json` | recall@3 >= 0.9 on an expanded, pre-registered question set; tests added |
+| S2 | LLM planner routed through `talentiq.llm` + evaluation | `src/talentiq/assistant.py`, `08_AI_Insights/llm_eval_*.csv` | No fabricated numbers accepted; refusals hold; approval recorded for any paid API |
+| S3 | Streamlit enhancements | `app/talentiq_ui.py`, `tests/test_app.py`, new screenshots | Tests pass; screenshots captured |
+| S4 | CI green on Linux + Windows; `pip-audit`; branch protection | `.github/workflows/ci.yml` | Green run links recorded |
+| S5 | Private deployment (Streamlit Cloud or Docker) | `deploy/` notes + URL in evidence | All 8 pages load; access restricted |
+| S6 | Architecture follow-ups | see `10_Documentation/10_Technical_Architecture_Review.md` sections 5-7 | Each item closed or justified |
+
 ## Dependencies
 Python 3.13 + requirements; optional: `sentence-transformers`, `rank-bm25`, Ollama, `anthropic` (approval), Docker Desktop.
 
