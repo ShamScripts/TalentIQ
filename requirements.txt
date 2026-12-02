@@ -16,3 +16,7 @@ referencing==0.37.0
 scikit-learn==1.9.1
 scipy==1.18.1
 tabulate==0.10.0
+pyyaml==6.0.3
+streamlit==1.68.0
+plotly==7.2.0
+# optional (not needed for tests/CI): anthropic  -> LLM planner for the assistant; playwright -> app screenshots
