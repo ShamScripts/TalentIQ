@@ -1,0 +1,10 @@
+attribute,group,n,leavers,observed_rate,selection_rate,recall_tpr,fpr,roc_auc,small_sample_flag
+gender,Female,588,87,0.148,0.282,0.747,0.202,0.826,False
+gender,Male,882,150,0.17,0.266,0.693,0.179,0.839,False
+age_band,18-29,326,91,0.279,0.42,0.835,0.26,0.864,False
+age_band,30-39,622,89,0.143,0.257,0.708,0.182,0.835,False
+age_band,40-49,349,34,0.097,0.206,0.588,0.165,0.769,False
+age_band,50+,173,23,0.133,0.185,0.435,0.147,0.734,True
+marital_status,Divorced,327,33,0.101,0.193,0.788,0.126,0.896,False
+marital_status,Married,673,84,0.125,0.241,0.583,0.192,0.741,False
+marital_status,Single,470,120,0.255,0.374,0.783,0.234,0.864,False

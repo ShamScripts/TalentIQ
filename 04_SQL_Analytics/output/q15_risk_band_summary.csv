@@ -1,0 +1,4 @@
+risk_band,employees,observed_leavers,observed_attrition_pct,mean_risk_pct
+Low,1069,68,6.36,6.14
+Medium,135,29,21.48,24.51
+High,266,140,52.63,51.74

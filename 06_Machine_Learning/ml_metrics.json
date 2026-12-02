@@ -1,0 +1,260 @@
+{
+  "model_version": "talentiq-attrition-1.0.0",
+  "selected_model": "Logistic regression",
+  "seed": 42,
+  "data": {
+    "rows": 1470,
+    "dev_rows": 1176,
+    "test_rows": 294,
+    "positive_rate": 0.1612
+  },
+  "features": {
+    "numeric": [
+      "years_at_company",
+      "years_in_current_role",
+      "years_since_last_promotion",
+      "years_with_curr_manager",
+      "total_working_years",
+      "num_companies_worked",
+      "distance_from_home",
+      "monthly_income",
+      "percent_salary_hike",
+      "stock_option_level",
+      "job_level",
+      "education_level",
+      "performance_rating",
+      "job_involvement",
+      "job_satisfaction",
+      "environment_satisfaction",
+      "relationship_satisfaction",
+      "work_life_balance",
+      "training_times_last_year",
+      "internal_pay_ratio (in-pipeline)"
+    ],
+    "categorical": [
+      "department",
+      "job_role",
+      "business_travel",
+      "overtime",
+      "education_field"
+    ],
+    "excluded": {
+      "employee_number": "identifier",
+      "gender": "protected (audit only)",
+      "age": "protected (audit only)",
+      "marital_status": "sensitive (audit only)",
+      "internal_pay_ratio": "recomputed inside pipeline (fit on train only)",
+      "satisfaction_index": "redundant with its three components",
+      "attrition_flag": "target"
+    }
+  },
+  "cv_comparison": [
+    {
+      "model": "Dummy (prior)",
+      "cv_roc_auc_mean": 0.5,
+      "cv_roc_auc_sd": 0.0,
+      "cv_pr_auc_mean": 0.1616,
+      "cv_pr_auc_sd": 0.0003,
+      "cv_brier_mean": 0.1355,
+      "seconds": 0.2
+    },
+    {
+      "model": "Logistic regression",
+      "cv_roc_auc_mean": 0.839,
+      "cv_roc_auc_sd": 0.0242,
+      "cv_pr_auc_mean": 0.646,
+      "cv_pr_auc_sd": 0.0542,
+      "cv_brier_mean": 0.0913,
+      "seconds": 0.7
+    },
+    {
+      "model": "Random forest",
+      "cv_roc_auc_mean": 0.8124,
+      "cv_roc_auc_sd": 0.0305,
+      "cv_pr_auc_mean": 0.5706,
+      "cv_pr_auc_sd": 0.0582,
+      "cv_brier_mean": 0.1049,
+      "seconds": 4.5
+    },
+    {
+      "model": "Gradient boosting (LightGBM)",
+      "cv_roc_auc_mean": 0.8291,
+      "cv_roc_auc_sd": 0.0379,
+      "cv_pr_auc_mean": 0.6173,
+      "cv_pr_auc_sd": 0.0624,
+      "cv_brier_mean": 0.0961,
+      "seconds": 0.8
+    }
+  ],
+  "sensitivity_protected_attributes": {
+    "with_protected_cv_pr_auc": 0.6633,
+    "with_protected_cv_roc_auc": 0.8395,
+    "without_protected_cv_pr_auc": 0.646,
+    "without_protected_cv_roc_auc": 0.839
+  },
+  "threshold": {
+    "selected_F2_oof_dev": 0.2,
+    "F1_oof_dev": 0.3,
+    "rule": "max F2 on out-of-fold development predictions"
+  },
+  "test": {
+    "selected_threshold_F2": {
+      "threshold": 0.2,
+      "roc_auc": 0.8043759152381774,
+      "pr_auc": 0.5920105863814744,
+      "brier": 0.09837430104928327,
+      "accuracy": 0.7959183673469388,
+      "precision": 0.410958904109589,
+      "recall": 0.6382978723404256,
+      "f1": 0.5,
+      "tn": 204,
+      "fp": 43,
+      "fn": 17,
+      "tp": 30,
+      "n": 294,
+      "positives": 47
+    },
+    "F1_threshold": {
+      "threshold": 0.3,
+      "roc_auc": 0.8043759152381774,
+      "pr_auc": 0.5920105863814744,
+      "brier": 0.09837430104928327,
+      "accuracy": 0.8537414965986394,
+      "precision": 0.5454545454545454,
+      "recall": 0.5106382978723404,
+      "f1": 0.5274725274725275,
+      "tn": 227,
+      "fp": 20,
+      "fn": 23,
+      "tp": 24,
+      "n": 294,
+      "positives": 47
+    },
+    "default_0.5": {
+      "threshold": 0.5,
+      "roc_auc": 0.8043759152381774,
+      "pr_auc": 0.5920105863814744,
+      "brier": 0.09837430104928327,
+      "accuracy": 0.8673469387755102,
+      "precision": 0.6818181818181818,
+      "recall": 0.3191489361702128,
+      "f1": 0.43478260869565216,
+      "tn": 240,
+      "fp": 7,
+      "fn": 32,
+      "tp": 15,
+      "n": 294,
+      "positives": 47
+    },
+    "dummy_baseline": {
+      "roc_auc": 0.5,
+      "pr_auc": 0.1598639455782313,
+      "brier": 0.13431035679577952,
+      "accuracy_always_stay": 0.8401360544217688
+    },
+    "bootstrap_95ci": {
+      "roc_auc": [
+        0.725,
+        0.874
+      ],
+      "pr_auc": [
+        0.452,
+        0.713
+      ]
+    }
+  },
+  "oof_all_roc_auc": 0.8322262944826004,
+  "oof_all_pr_auc": 0.6222537197305803,
+  "risk_bands": {
+    "low_upper": 0.2,
+    "high_lower": 0.3,
+    "table": [
+      {
+        "risk_band": "Low",
+        "employees": 1069,
+        "observed_leavers": 68,
+        "observed_rate": 0.06361085126286249,
+        "mean_probability": 0.06135682881197381,
+        "share_of_all_leavers": 0.2869198312236287
+      },
+      {
+        "risk_band": "Medium",
+        "employees": 135,
+        "observed_leavers": 29,
+        "observed_rate": 0.21481481481481482,
+        "mean_probability": 0.24512266666666668,
+        "share_of_all_leavers": 0.12236286919831224
+      },
+      {
+        "risk_band": "High",
+        "employees": 266,
+        "observed_leavers": 140,
+        "observed_rate": 0.5263157894736842,
+        "mean_probability": 0.517449060150376,
+        "share_of_all_leavers": 0.5907172995780591
+      }
+    ]
+  },
+  "fairness_gaps": [
+    {
+      "attribute": "age_band",
+      "recall_gap": 0.40038222646918303,
+      "fpr_gap": 0.1129078014184397,
+      "selection_ratio_min_max": 0.44015020463271587
+    },
+    {
+      "attribute": "gender",
+      "recall_gap": 0.053793103448275814,
+      "fpr_gap": 0.02263505775334576,
+      "selection_ratio_min_max": 0.9437751004016064
+    },
+    {
+      "attribute": "marital_status",
+      "recall_gap": 0.20454545454545447,
+      "fpr_gap": 0.10843537414965987,
+      "selection_ratio_min_max": 0.5144912427022519
+    }
+  ],
+  "top_features_permutation": [
+    {
+      "feature": "overtime",
+      "importance_mean": 0.23796381749750334
+    },
+    {
+      "feature": "monthly_income",
+      "importance_mean": 0.08465042302226561
+    },
+    {
+      "feature": "job_satisfaction",
+      "importance_mean": 0.08114827625851326
+    },
+    {
+      "feature": "total_working_years",
+      "importance_mean": 0.0786763463076167
+    },
+    {
+      "feature": "num_companies_worked",
+      "importance_mean": 0.06373512601713116
+    },
+    {
+      "feature": "years_since_last_promotion",
+      "importance_mean": 0.0502010577932935
+    },
+    {
+      "feature": "environment_satisfaction",
+      "importance_mean": 0.04410848921409392
+    },
+    {
+      "feature": "stock_option_level",
+      "importance_mean": 0.040772537427876114
+    },
+    {
+      "feature": "job_involvement",
+      "importance_mean": 0.04028260984122832
+    },
+    {
+      "feature": "distance_from_home",
+      "importance_mean": 0.03302199561979039
+    }
+  ]
+}

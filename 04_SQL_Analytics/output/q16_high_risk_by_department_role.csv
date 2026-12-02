@@ -1,0 +1,12 @@
+department_name,job_role_name,headcount,high_risk,high_risk_pct,mean_risk_pct
+Sales,Sales Representative,83,44,53.01,37.49
+Human Resources,Human Resources,52,14,26.92,22.32
+Research & Development,Laboratory Technician,259,73,28.19,22.26
+Sales,Sales Executive,326,65,19.94,17.46
+Research & Development,Research Scientist,292,51,17.47,16.36
+Research & Development,Healthcare Representative,131,4,3.05,7.96
+Research & Development,Manufacturing Director,145,8,5.52,7.51
+Sales,Manager,37,2,5.41,6.83
+Research & Development,Manager,54,2,3.7,5.26
+Research & Development,Research Director,80,3,3.75,5.12
+Human Resources,Manager,11,0,0.0,4.29

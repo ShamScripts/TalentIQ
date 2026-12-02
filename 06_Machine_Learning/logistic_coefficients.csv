@@ -1,0 +1,44 @@
+feature,coef_std_units,odds_ratio
+cat__job_role_Research Director,-1.456,0.2332
+cat__job_role_Laboratory Technician,1.2549,3.5076
+cat__job_role_Sales Representative,1.1116,3.0393
+cat__business_travel_Non-Travel,-0.8907,0.4104
+cat__overtime_No,-0.8839,0.4132
+cat__business_travel_Travel Frequently,0.8698,2.3864
+num__total_working_years,-0.8598,0.4232
+cat__overtime_Yes,0.8586,2.3598
+cat__education_field_Other,-0.7604,0.4675
+num__monthly_income,0.7515,2.1202
+cat__education_field_Human Resources,0.5857,1.7963
+num__stock_option_level,-0.5603,0.571
+cat__job_role_Manager,-0.5569,0.573
+num__years_since_last_promotion,0.494,1.6389
+cat__job_role_Healthcare Representative,-0.4894,0.613
+num__environment_satisfaction,-0.4857,0.6153
+num__job_level,-0.4312,0.6497
+num__num_companies_worked,0.422,1.5251
+cat__education_field_Technical Degree,0.4197,1.5215
+num__job_satisfaction,-0.404,0.6676
+num__job_involvement,-0.4007,0.6699
+num__distance_from_home,0.3794,1.4614
+num__internal_pay_ratio,-0.3514,0.7037
+num__years_in_current_role,-0.3315,0.7178
+cat__department_Research & Development,-0.3113,0.7325
+num__years_with_curr_manager,-0.3093,0.734
+num__relationship_satisfaction,-0.309,0.7342
+cat__department_Sales,0.3037,1.3548
+cat__education_field_Medical,-0.2744,0.7601
+cat__job_role_Human Resources,0.2623,1.2999
+num__work_life_balance,-0.261,0.7703
+cat__job_role_Manufacturing Director,-0.2303,0.7943
+num__training_times_last_year,-0.1747,0.8397
+num__years_at_company,0.1663,1.181
+cat__education_field_Marketing,0.1256,1.1339
+cat__education_field_Life Sciences,-0.1216,0.8855
+num__percent_salary_hike,-0.1186,0.8882
+cat__job_role_Sales Executive,0.0829,1.0864
+num__performance_rating,0.0443,1.0453
+num__education_level,-0.0252,0.9751
+cat__department_Human Resources,-0.0176,0.9825
+cat__job_role_Research Scientist,-0.0044,0.9956
+cat__business_travel_Travel Rarely,-0.0044,0.9956

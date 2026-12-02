@@ -1,0 +1,376 @@
+{
+  "headcount": 1470,
+  "leavers": 237,
+  "attrition_rate_pct": 16.12,
+  "department": [
+    {
+      "department": "Sales",
+      "headcount": 446,
+      "leavers": 92,
+      "rate": 20.63
+    },
+    {
+      "department": "Human Resources",
+      "headcount": 63,
+      "leavers": 12,
+      "rate": 19.05
+    },
+    {
+      "department": "Research & Development",
+      "headcount": 961,
+      "leavers": 133,
+      "rate": 13.84
+    }
+  ],
+  "job_role": [
+    {
+      "job_role": "Sales Representative",
+      "headcount": 83,
+      "leavers": 33,
+      "rate": 39.76
+    },
+    {
+      "job_role": "Laboratory Technician",
+      "headcount": 259,
+      "leavers": 62,
+      "rate": 23.94
+    },
+    {
+      "job_role": "Human Resources",
+      "headcount": 52,
+      "leavers": 12,
+      "rate": 23.08
+    },
+    {
+      "job_role": "Sales Executive",
+      "headcount": 326,
+      "leavers": 57,
+      "rate": 17.48
+    },
+    {
+      "job_role": "Research Scientist",
+      "headcount": 292,
+      "leavers": 47,
+      "rate": 16.1
+    },
+    {
+      "job_role": "Manufacturing Director",
+      "headcount": 145,
+      "leavers": 10,
+      "rate": 6.9
+    },
+    {
+      "job_role": "Healthcare Representative",
+      "headcount": 131,
+      "leavers": 9,
+      "rate": 6.87
+    },
+    {
+      "job_role": "Manager",
+      "headcount": 102,
+      "leavers": 5,
+      "rate": 4.9
+    },
+    {
+      "job_role": "Research Director",
+      "headcount": 80,
+      "leavers": 2,
+      "rate": 2.5
+    }
+  ],
+  "tenure_band": [
+    {
+      "tenure_band": "0-1 yrs",
+      "headcount": 215,
+      "leavers": 75,
+      "rate": 34.88
+    },
+    {
+      "tenure_band": "2-4 yrs",
+      "headcount": 365,
+      "leavers": 66,
+      "rate": 18.08
+    },
+    {
+      "tenure_band": "5-9 yrs",
+      "headcount": 524,
+      "leavers": 58,
+      "rate": 11.07
+    },
+    {
+      "tenure_band": "10-19 yrs",
+      "headcount": 273,
+      "leavers": 29,
+      "rate": 10.62
+    },
+    {
+      "tenure_band": "20+ yrs",
+      "headcount": 93,
+      "leavers": 9,
+      "rate": 9.68
+    }
+  ],
+  "job_level": [
+    {
+      "job_level": 1,
+      "headcount": 543,
+      "leavers": 143,
+      "rate": 26.34
+    },
+    {
+      "job_level": 2,
+      "headcount": 534,
+      "leavers": 52,
+      "rate": 9.74
+    },
+    {
+      "job_level": 3,
+      "headcount": 218,
+      "leavers": 32,
+      "rate": 14.68
+    },
+    {
+      "job_level": 4,
+      "headcount": 106,
+      "leavers": 5,
+      "rate": 4.72
+    },
+    {
+      "job_level": 5,
+      "headcount": 69,
+      "leavers": 5,
+      "rate": 7.25
+    }
+  ],
+  "promotion_band": [
+    {
+      "promo_band": "0",
+      "headcount": 581,
+      "leavers": 110,
+      "rate": 18.93
+    },
+    {
+      "promo_band": "1-2",
+      "headcount": 516,
+      "leavers": 76,
+      "rate": 14.73
+    },
+    {
+      "promo_band": "3-5",
+      "headcount": 158,
+      "leavers": 16,
+      "rate": 10.13
+    },
+    {
+      "promo_band": "6+",
+      "headcount": 215,
+      "leavers": 35,
+      "rate": 16.28
+    }
+  ],
+  "median_tenure_leavers": 3.0,
+  "median_tenure_stayers": 6.0,
+  "median_income_leavers": 3202.0,
+  "median_income_stayers": 5204.0,
+  "internal_pay": [
+    {
+      "pay_pos": "Below 0.85",
+      "headcount": 294,
+      "leavers": 56,
+      "rate": 19.05
+    },
+    {
+      "pay_pos": "0.85-1.15",
+      "headcount": 856,
+      "leavers": 132,
+      "rate": 15.42
+    },
+    {
+      "pay_pos": "Above 1.15",
+      "headcount": 320,
+      "leavers": 49,
+      "rate": 15.31
+    }
+  ],
+  "overtime": [
+    {
+      "overtime": "Yes",
+      "headcount": 416,
+      "leavers": 127,
+      "rate": 30.53
+    },
+    {
+      "overtime": "No",
+      "headcount": 1054,
+      "leavers": 110,
+      "rate": 10.44
+    }
+  ],
+  "business_travel": [
+    {
+      "business_travel": "Non-Travel",
+      "headcount": 150,
+      "leavers": 12,
+      "rate": 8.0
+    },
+    {
+      "business_travel": "Travel Rarely",
+      "headcount": 1043,
+      "leavers": 156,
+      "rate": 14.96
+    },
+    {
+      "business_travel": "Travel Frequently",
+      "headcount": 277,
+      "leavers": 69,
+      "rate": 24.91
+    }
+  ],
+  "overtime_chi2": {
+    "chi2": 87.56,
+    "p_value": 8.16e-21,
+    "cramers_v": 0.244
+  },
+  "experience_rates": {
+    "score 1": {
+      "job_satisfaction": 22.84,
+      "environment_satisfaction": 25.35,
+      "relationship_satisfaction": 20.65,
+      "work_life_balance": 31.25,
+      "job_involvement": 33.73
+    },
+    "score 2": {
+      "job_satisfaction": 16.43,
+      "environment_satisfaction": 14.98,
+      "relationship_satisfaction": 14.85,
+      "work_life_balance": 16.86,
+      "job_involvement": 18.93
+    },
+    "score 3": {
+      "job_satisfaction": 16.52,
+      "environment_satisfaction": 13.69,
+      "relationship_satisfaction": 15.47,
+      "work_life_balance": 14.22,
+      "job_involvement": 14.4
+    },
+    "score 4": {
+      "job_satisfaction": 11.33,
+      "environment_satisfaction": 13.45,
+      "relationship_satisfaction": 14.81,
+      "work_life_balance": 17.65,
+      "job_involvement": 9.03
+    }
+  },
+  "satisfaction_index_leavers": 2.511,
+  "satisfaction_index_stayers": 2.761,
+  "training": [
+    {
+      "training_times_last_year": 0,
+      "headcount": 54,
+      "leavers": 15,
+      "rate": 27.78
+    },
+    {
+      "training_times_last_year": 1,
+      "headcount": 71,
+      "leavers": 9,
+      "rate": 12.68
+    },
+    {
+      "training_times_last_year": 2,
+      "headcount": 547,
+      "leavers": 98,
+      "rate": 17.92
+    },
+    {
+      "training_times_last_year": 3,
+      "headcount": 491,
+      "leavers": 69,
+      "rate": 14.05
+    },
+    {
+      "training_times_last_year": 4,
+      "headcount": 123,
+      "leavers": 26,
+      "rate": 21.14
+    },
+    {
+      "training_times_last_year": 5,
+      "headcount": 119,
+      "leavers": 14,
+      "rate": 11.76
+    },
+    {
+      "training_times_last_year": 6,
+      "headcount": 65,
+      "leavers": 6,
+      "rate": 9.23
+    }
+  ],
+  "training_spearman": {
+    "rho": -0.052,
+    "p_value": 0.0473
+  },
+  "top_segments": [
+    {
+      "tenure_grp": "0-2 yrs",
+      "overtime": "Yes",
+      "job_level": 1,
+      "headcount": 65,
+      "leavers": 40,
+      "rate": 61.5
+    },
+    {
+      "tenure_grp": "3+ yrs",
+      "overtime": "Yes",
+      "job_level": 1,
+      "headcount": 91,
+      "leavers": 42,
+      "rate": 46.2
+    },
+    {
+      "tenure_grp": "0-2 yrs",
+      "overtime": "Yes",
+      "job_level": 2,
+      "headcount": 23,
+      "leavers": 9,
+      "rate": 39.1
+    },
+    {
+      "tenure_grp": "0-2 yrs",
+      "overtime": "No",
+      "job_level": 1,
+      "headcount": 150,
+      "leavers": 39,
+      "rate": 26.0
+    },
+    {
+      "tenure_grp": "3+ yrs",
+      "overtime": "Yes",
+      "job_level": 3,
+      "headcount": 54,
+      "leavers": 10,
+      "rate": 18.5
+    }
+  ],
+  "correlations": {
+    "total_working_years": -0.171,
+    "job_level": -0.169,
+    "years_in_current_role": -0.161,
+    "monthly_income": -0.16,
+    "age": -0.159,
+    "years_with_curr_manager": -0.156,
+    "satisfaction_index": -0.147,
+    "stock_option_level": -0.137,
+    "years_at_company": -0.134,
+    "job_involvement": -0.13,
+    "work_life_balance": -0.064,
+    "training_times_last_year": -0.059,
+    "internal_pay_ratio": -0.044,
+    "years_since_last_promotion": -0.033,
+    "percent_salary_hike": -0.013,
+    "performance_rating": 0.003,
+    "num_companies_worked": 0.043,
+    "distance_from_home": 0.078
+  }
+}
