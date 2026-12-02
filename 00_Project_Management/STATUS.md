@@ -1,4 +1,15 @@
-# TalentIQ STATUS | Checkpoint 2 | 2 Dec 2026, ~18:20 Dubai time
+# TalentIQ STATUS | Checkpoint 2 (+ team update 21:45) | 2 Dec 2026
+
+## Team update (2 Dec, 21:45)
+TalentIQ is now a **three-member team: Shambhavi Jha, Jessica Thomas and Siddhi Mishra**. Single source of truth: `00_Project_Management/team.json`.
+- **Siddhi Mishra:** professional background and contributions are **pending**; nothing has been invented or attributed. Artifacts show "to be confirmed".
+- **Registration:** the official brief (11 pages) contains **no team-size, team-composition or registration rules**, so it neither permits nor forbids three members.
+  **Action:** confirm the change from two to three members with the Techoholic programme coordinators (and update any registration form) before submission.
+- Updated: deck (title, motivation slide, provisional presenter on every slide's notes, 6 slides each), speaker script and viva, executive summary
+  (still 2 pages), problem statement and governance docs, README, portfolio case studies, LinkedIn drafts, carousel, CV entries, storyboard, publication checklist, trackers.
+- New: `Contribution_Register.xlsx` (who implemented and who validated each of 23 workstreams; all member validations "Pending" until recorded), presentation allocation sheet.
+- Technical implementation unchanged; tests now 49/49 (two new team tests).
+
 
 ## Summary
 Mandatory: **11 of 13 deliverables verified**. D10 Power BI is **blocked on a human step** (computer use is disabled for the organisation, so
@@ -33,15 +44,13 @@ Trackers: `TalentIQ_Compliance_Tracker.xlsx` (Mandatory_Compliance and Portfolio
    `07_PowerBI/verification.json`, and regenerates the deck and summary with real screenshots.
 2. **Fabric (bonus):** name a personal/university account and sign in at app.fabric.microsoft.com in the Claude app's built-in browser.
 3. **Publication:** choose a code licence; approve any GitHub push (needed to run CI on Windows).
-4. **Contribution log:** both students record actual contributions below.
+4. **Contribution register:** all three members record actual work and reviews; Siddhi's background to be provided.
+5. **Registration:** confirm the three-member team with the programme coordinators.
 
 ## Resume instructions
 `pip install -r requirements.txt && python run_all.py`; app: `streamlit run app/TalentIQ.py`; trackers: `python 00_Project_Management/build_trackers.py`;
 deck: `node 11_Presentation/build/build_deck.js` (env PPTX_SKILL for theme helper); summary: `node 12_Final_Submission/build/build_exec_summary.js`.
 
-## Contribution log (actual, to be completed honestly)
-| Date | Who | Work | Review |
-|---|---|---|---|
-| 2 Dec | Claude (AI, authorised) | v1.0 build; v1.1 training demo, audit fixes, assistant, app, docs, trackers, portfolio drafts | Pending: Shambhavi, Jessica |
-| | Shambhavi | | |
-| | Jessica | | |
+## Contribution register
+Maintained in `00_Project_Management/Contribution_Register.xlsx` (23 workstreams). Implementation to date: Claude (AI, authorised by the programme).
+Validation by Shambhavi Jha, Jessica Thomas and Siddhi Mishra: **Pending** for every workstream until each member records date and evidence.

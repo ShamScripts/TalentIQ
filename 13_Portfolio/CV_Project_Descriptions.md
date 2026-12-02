@@ -3,7 +3,7 @@
 **Rule:** keep only the bullets that describe work you personally did or reviewed (see the contribution log in `00_Project_Management/STATUS.md`).
 The project was built with AI assistance (Claude), as permitted by the programme; say so if asked. No em dashes used.
 
-## Team entry (both)
+## Team entry (all three members)
 **TalentIQ: Workforce Intelligence and Retention Analytics (Capstone, Dec 2026)** | Python, SQL (DuckDB), scikit-learn, Power BI, Streamlit
 - Built a hash-verified Bronze/Silver/Gold pipeline and star-schema warehouse for 1,470 fictional IBM employee records with 28 automated data-quality checks.
 - Developed a leakage-safe attrition classifier (held-out ROC-AUC 0.804, PR-AUC 0.592 vs 0.160 baseline) with out-of-fold retention risk bands.
@@ -19,3 +19,6 @@ The project was built with AI assistance (Claude), as permitted by the programme
 - Designed the dimensional model, SQL analytics and data-quality framework.
 - Built and reconciled the Power BI semantic model and dashboard against SQL outputs.
 - Led technical review of the pipeline, model validation and reproducibility.
+
+## Siddhi Mishra (pending)
+Background and contributions not yet provided. No bullets are drafted until Siddhi records Siddhi's actual work and reviews in `00_Project_Management/Contribution_Register.xlsx`.

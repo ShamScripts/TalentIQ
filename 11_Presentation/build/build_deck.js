@@ -8,6 +8,10 @@ const { applyTheme } = require(path.join(SKILL, "scripts/apply_theme.js"));
 const D = JSON.parse(fs.readFileSync("11_Presentation/build/deck_data.json"));
 const F = D.facts;
 const OUT = "11_Presentation/TalentIQ_Final_Presentation.pptx";
+const TEAM = JSON.parse(fs.readFileSync("00_Project_Management/team.json"));
+const PRESENTERS = JSON.parse(fs.readFileSync("11_Presentation/build/presenters.json"));
+const NAMES = TEAM.members.map(m => m.name);
+const PERSPECTIVES = TEAM.members.map(m => m.name + ": " + (m.background_confirmed ? m.background : "perspective to be confirmed")).join(". ") + ".";
 const PBI_DIR = "07_PowerBI/exports";
 const PBI_PAGES = fs.existsSync(PBI_DIR) ? fs.readdirSync(PBI_DIR).filter(f => /^page-\d+\.png$/.test(f)).sort() : [];
 const PBI_OK = PBI_PAGES.length > 0 && fs.existsSync("07_PowerBI/verification.json") && JSON.parse(fs.readFileSync("07_PowerBI/verification.json")).status === "verified";
@@ -21,7 +25,12 @@ const pres = new pptxgen();
 pres.layout = "LAYOUT_16x9";
 pres.theme = { headFontFace: THEME.headFontFace, bodyFontFace: THEME.bodyFontFace };
 pres.title = "TalentIQ: Workforce Intelligence & Retention Analytics";
-pres.author = "Shambhavi Jha and Jessica Thomas";
+pres.author = NAMES.slice(0, -1).join(", ") + " and " + NAMES[NAMES.length - 1];
+let SLIDE_NO = 0;
+const _addSlide = pres.addSlide.bind(pres);
+pres.addSlide = (o) => { SLIDE_NO++; const no = SLIDE_NO; const sl = _addSlide(o); const _n = sl.addNotes.bind(sl);
+  sl.addNotes = (t) => _n("Presenter (provisional, see Contribution_Register.xlsx): " + (PRESENTERS[no] || "to be assigned") + ". " + t.replace(/^Suggested speakers?:[^.]*\.\s*/, ""));
+  return sl; };
 const C = pres.SchemeColor;
 
 pres.defineSlideMaster({ title: "DARK", background: { color: HEX.navy },
@@ -62,14 +71,14 @@ let s = pres.addSlide({ masterName: "DARK", sectionTitle: "Introduction" });
 s.addText("TalentIQ", { placeholder: "title" });
 s.addText([{ text: "AI-Powered Workforce Intelligence & Retention Analytics Platform", options: { breakLine: true, bold: true, color: "FFFFFF" } },
            { text: "Techoholic Capstone | Project 9: Workforce Analytics & Employee Attrition Prediction", options: { breakLine: true } },
-           { text: "Shambhavi Jha (HR & AI-HCM)  |  Jessica Thomas (Data Analytics)  |  December 2026" }], { placeholder: "body" });
+           { text: NAMES.join("  |  ") + "  |  December 2026" }], { placeholder: "body" });
 s.addNotes("Suggested speaker: Shambhavi. Introduce TalentIQ in one line: a workforce intelligence prototype that helps HR leaders understand attrition and act supportively. State up front that it uses a fictional public IBM dataset.");
 
 // 2 Why
 s = content("Introduction", "Why we chose this project",
-  "Suggested speakers: both. Acknowledge that attrition prediction is a common topic; explain we chose it because it connects our professional backgrounds (HR and AI-HCM; data analytics), builds both portfolios, and let us learn data engineering, ML and AI on a real workforce problem. Close on the philosophy.");
-const why = [["A familiar topic, chosen deliberately", "Attrition prediction is a commonly explored problem. We chose it because it is directly relevant to both our professional backgrounds."],
-             ["Two perspectives", "Shambhavi Jha: Human Resources and AI-enabled HCM. Jessica Thomas: Data Analytics. Together: HR judgement plus data engineering, ML and AI."],
+  "Suggested speakers: both. Acknowledge that attrition prediction is a common topic; explain we chose it because it combines our three perspectives (each member introduces their own; Siddhi's to be confirmed), builds our portfolios, and let us learn data engineering, ML and AI on a real workforce problem. Close on the philosophy.");
+const why = [["A familiar topic, chosen deliberately", "Attrition prediction is a commonly explored problem. We chose it because it brings together our team's professional interests and technical perspectives."],
+             ["Three perspectives", PERSPECTIVES],
              ["Our philosophy", "Predictive analytics should help organizations understand and support their employees, not simply predict who might leave."]];
 why.forEach((w, i) => { card(s, 0.5 + i * 3.05, 1.25, 2.85, 3.6); txt(s, w[0], { x: 0.7 + i * 3.05, y: 1.45, w: 2.45, h: 0.8, fontSize: 17, bold: true, color: i == 2 ? HEX.teal : HEX.navy, fontFace: "Cambria" });
   txt(s, w[1], { x: 0.7 + i * 3.05, y: 2.35, w: 2.45, h: 2.4, fontSize: 14 }); });

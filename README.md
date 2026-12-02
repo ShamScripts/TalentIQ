@@ -1,12 +1,12 @@
 # TalentIQ: AI-Powered Workforce Intelligence & Retention Analytics Platform
 
 **Prototype v1.1 | Techoholic Capstone, Project 9 (Workforce Analytics & Employee Attrition Prediction)**
-Shambhavi Jha (Human Resources and AI-enabled HCM) and Jessica Thomas (Data Analytics)
+Shambhavi Jha (Human Resources and AI-enabled Human Capital Management); Jessica Thomas (Data Analytics); Siddhi Mishra (background to be confirmed)  
+*Team updated from two to three members on 2 Dec 2026; registration change to be confirmed with the programme (see `00_Project_Management/STATUS.md`).*
 
 > Predictive analytics should help organizations understand and support their employees, not simply predict who might leave.
 
-Employee attrition prediction is a commonly explored topic. We chose it deliberately because it connects our professional backgrounds,
-strengthens both our portfolios, and let us learn how data engineering, machine learning and AI can address practical workforce challenges.
+Employee attrition prediction is a commonly explored topic. We chose it deliberately because it brings together the professional interests and technical perspectives of our team: Shambhavi Jha works in Human Resources and AI-enabled Human Capital Management; Jessica Thomas works in Data Analytics; Siddhi Mishra's professional perspective is to be confirmed. We wanted to combine these perspectives, strengthen our professional portfolios, and learn how data engineering, machine learning and AI can address practical workforce challenges.
 
 **Data:** IBM HR Analytics Employee Attrition & Performance, a *fictional* dataset created by IBM data scientists (1,470 employees, one
 undated snapshot), obtained from IBM's GitHub repository `IBM/employee-attrition-aif360`, licensed ODbL 1.0 / DbCL 1.0. Not real employee data;

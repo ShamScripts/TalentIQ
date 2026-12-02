@@ -3,9 +3,12 @@ ml_metrics.json and SQL outputs, never typed by hand.  Run:  python 10_Documenta
 import json
 from pathlib import Path
 
+import sys
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+from talentiq import team as TEAM  # noqa: E402
 D = ROOT / "10_Documentation"
 F = json.loads((ROOT / "08_AI_Insights/facts.json").read_text())
 M = json.loads((ROOT / "06_Machine_Learning/ml_metrics.json").read_text())
@@ -29,7 +32,7 @@ trade_tbl = pd.DataFrame(AGE["threshold_tradeoff"]).to_markdown(index=False)
 docs["01_Problem_Statement.md"] = f"""# D01 Problem Statement | TalentIQ
 
 **TalentIQ: AI-Powered Workforce Intelligence & Retention Analytics Platform**
-Team: Shambhavi Jha (HR and AI-HCM) and Jessica Thomas (Data Analytics). Techoholic Capstone, Project 9: Workforce Analytics & Employee Attrition Prediction Platform.
+Team: {TEAM.with_backgrounds()}. Techoholic Capstone, Project 9: Workforce Analytics & Employee Attrition Prediction Platform.
 
 ## Business problem
 Organizations face workforce attrition and talent-retention challenges (official brief, Project 9). Unplanned exits disrupt teams, add hiring and
@@ -58,11 +61,8 @@ action** (not proven interventions, since the data cannot measure intervention e
 **Out of scope:** real employee data, time-series turnover, causal or intervention-effect estimates, external pay benchmarking, production deployment.
 
 ## Why we chose this project
-Employee attrition prediction is a commonly explored topic, and we chose it deliberately because it sits where our two professional
-backgrounds meet. Shambhavi Jha works in Human Resources and AI-enabled Human Capital Management; Jessica Thomas works in Data Analytics.
-We wanted to combine these perspectives, strengthen both our professional portfolios, and learn how data engineering, machine learning
-and AI can address practical workforce challenges. Familiarity with the domain let us spend our effort on doing it rigorously:
-honest data limits, leakage-safe modelling, fairness auditing and governance.
+{TEAM.motivation()} Familiarity with the domain let us spend our effort on doing it rigorously: honest data limits,
+leakage-safe modelling, fairness auditing and governance.
 
 Our guiding philosophy: **predictive analytics should help organizations understand and support their employees, not simply predict
 who might leave.** That is why TalentIQ reports aggregate segments, excludes protected attributes from the model, audits fairness and
@@ -294,7 +294,7 @@ G = ROOT / "09_Governance"
 gov = {}
 gov["Governance_Framework.md"] = f"""# TalentIQ Governance Framework
 
-Applies to v1.0. Owners: Shambhavi Jha (governance, model and AI review) and Jessica Thomas (data and technical review). Both review before release.
+Applies to v1.0 and v1.1. Team: {TEAM.names_text()}. Review responsibilities are assigned in `00_Project_Management/Contribution_Register.xlsx`; all three members review before release.
 
 ## 1. Data
 | Principle | TalentIQ practice |
@@ -304,7 +304,7 @@ Applies to v1.0. Owners: Shambhavi Jha (governance, model and AI review) and Jes
 | Minimisation | No names or contact data exist. Constant and undocumented fields are dropped before Gold. Public demos show aggregate segments only. |
 | Lineage | Bronze -> Silver -> Gold -> outputs, documented in the data-flow diagram, STTM and SQL scripts (`lineage.md`). |
 | Quality | 28 automated checks plus negative tests; the pipeline exits non-zero on any failure. |
-| Access | Local repository; raw data and warehouse are re-creatable from the hashed source. Publication needs both students' approval. |
+| Access | Local repository; raw data and warehouse are re-creatable from the hashed source. Publication needs all three team members' approval. |
 
 ## 2. Model
 - Model card: `Model_Card.md`. Protected attributes (gender, age, marital status) excluded from inputs, retained only for fairness audit.
@@ -329,7 +329,7 @@ This project was built with AI assistance (Claude, Anthropic) as permitted by th
 was produced by executed code with saved evidence. Individual contributions are recorded in `00_Project_Management/STATUS.md`, not inferred.
 
 ## 7. Release controls
-Public release (GitHub, LinkedIn) requires both students' approval, a secrets scan (automated test), licence attribution and accurate labelling:
+Public release (GitHub, LinkedIn) requires all three team members' approval, a secrets scan (automated test), licence attribution and accurate labelling:
 prototype status, fictional data, actual results, AI assistance, no employer endorsement, no production deployment.
 """
 gov["Model_Card.md"] = f"""# Model Card: TalentIQ attrition classifier `{M['model_version']}`

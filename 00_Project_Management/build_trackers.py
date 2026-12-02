@@ -44,6 +44,9 @@ M = [
  ("T3", "Task", "Develop attrition risk model", "See ML1/ML2", "06_Machine_Learning", "Executed", "Pass", V, ""),
  ("T4", "Task", "Build CHRO dashboard", "See D10", "07_PowerBI", "See D10", PBI.get("status", "not opened"), pbi_status, "See D10"),
 ]
+M.append(("TM1", "Administration", "Team composition and registration (now three members)", "team.json; Contribution_Register.xlsx; all artifacts list three members",
+          "00_Project_Management/team.json", "Official brief searched for team-size/registration rules", "No rule found in the 11-page brief",
+          "Action required: confirm with programme", "Siddhi Mishra background and contributions pending"))
 RUBRIC = [("R01", "Business Understanding & Problem Definition", 10, "D01, D13", V), ("R02", "Data Acquisition & Engineering", 15, "D02, D03, D07, D08", V),
           ("R03", "Data Quality & Data Preparation", 10, "D04, D05", V), ("R04", "Data Modeling & SQL Analytics", 10, "D06, D07", V),
           ("R05", "Exploratory Data Analysis", 10, "D08", V), ("R06", "Machine Learning Implementation", 15, "D08, D09", V),

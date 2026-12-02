@@ -1,31 +1,31 @@
 # TalentIQ | Speaker script, demo plan and viva preparation
 
-Speaker allocation is a **proposal** based on the roles in the delivery plan (Shambhavi: HR, business, model/AI review, governance; Jessica: engineering, modelling, BI, technical review). Adjust to what each of you actually built and reviewed. Target: about 20 minutes for 20 slides plus a 4-minute live demo.
+Speaker allocation is a **provisional proposal for three presenters** (Shambhavi Jha, Jessica Thomas, Siddhi Mishra), balanced at six slides each with slides 2 and 20 shared. It mirrors `00_Project_Management/Contribution_Register.xlsx` (Presentation_Allocation sheet) and must be adjusted so each person presents work they actually performed or validated. Siddhi Mishra's background and contributions are pending, so Siddhi's allocation is provisional.
 
-## Speaking script (balanced: about 9 slides each)
+## Speaking script (provisional: six slides each)
 
 | # | Slide | Speaker | Key line (say in your own words) |
 |---|---|---|---|
-| 1 | Title | Shambhavi | TalentIQ is a workforce intelligence prototype built on fictional public IBM data. |
-| 2 | Why we chose this project | Both | A commonly explored topic, chosen because it connects HR and AI-HCM with data analytics; our philosophy is to understand and support employees. |
-| 3 | Business problem | Shambhavi | We answer "who" at segment level and "what actions" as testable hypotheses. |
-| 4 | Scope and status | Jessica | Mandatory tasks and their verification status; training effectiveness shown on a labelled synthetic demo. |
-| 5 | Dataset | Jessica | 1,470 fictional employees, one snapshot, ODbL, hash-verified; gaps stated, not filled. |
-| 6 | Architecture | Jessica | Local medallion pipeline in DuckDB; Fabric was not verified, so we did not claim it. |
-| 7 | Data flow | Jessica | Trace OverTime from Bronze to the dashboard and the model. |
-| 8 | Data quality | Jessica | 28 checks, 0 failures, and negative tests that prove the checks work. |
-| 9 | Dimensional model | Jessica | One row per employee; no date dimension because inventing dates would fabricate history. |
-| 10 | Tenure and level | Shambhavi | First-year attrition is 34.9%; part of this is how tenure is recorded for leavers. |
-| 11 | Workload and role | Shambhavi | Overtime: 30.5% vs 10.4%; the highest segment is 61.5%. These are associations. |
-| 12 | Training effectiveness | Shambhavi | Observed: not measurable. Synthetic demo shows the capability; never used by the model. |
-| 13 | ML method | Jessica | Split first, pipelines, threshold on development data, test used once. |
-| 14 | Evaluation | Jessica | ROC-AUC 0.804, PR-AUC 0.592 vs 0.160; accuracy is not our selection metric. |
-| 15 | Risk and explainability | Shambhavi | High band observed attrition 52.6% vs 6.4% Low; overtime is the top driver. |
-| 16 | Power BI | Jessica | Live demo (below). |
-| 17 | AI insights and governance | Shambhavi | Every AI-drafted number is machine-checked; unsupported questions are refused. |
-| 18 | Web app and AI assistant | Jessica, then Shambhavi | Same warehouse and model; assistant answers only via guarded tools; honest hold-out results. |
-| 19 | Recommendations and roadmap | Shambhavi, then Jessica | Actions to pilot; v1.1 and v2.0 scope. |
-| 20 | Conclusion | Both | Understand, then support; state the limits plainly. |
+| 1 | Title | Shambhavi Jha | TalentIQ is a workforce intelligence prototype built on fictional public IBM data. |
+| 2 | Why we chose this project | All three | A commonly explored topic, chosen because it combines our three perspectives; each member introduces their own (Siddhi's to be confirmed). |
+| 3 | Business problem | Shambhavi Jha | We answer "who" at segment level and "what actions" as testable hypotheses. |
+| 4 | Scope and status | Shambhavi Jha | Mandatory tasks and their verification status; training effectiveness shown on a labelled synthetic demo. |
+| 5 | Dataset | Jessica Thomas | 1,470 fictional employees, one snapshot, ODbL, hash-verified; gaps stated, not filled. |
+| 6 | Architecture | Jessica Thomas | Local medallion pipeline in DuckDB; Fabric was not verified, so we did not claim it. |
+| 7 | Data flow | Jessica Thomas | Trace OverTime from Bronze to the dashboard and the model. |
+| 8 | Data quality | Jessica Thomas | 28 checks, 0 failures, and negative tests that prove the checks work. |
+| 9 | Dimensional model | Jessica Thomas | One row per employee; no date dimension because inventing dates would fabricate history. |
+| 10 | Tenure and level | Siddhi Mishra | First-year attrition is 34.9%; part of this is how tenure is recorded for leavers. |
+| 11 | Workload and role | Siddhi Mishra | Overtime: 30.5% vs 10.4%; the highest segment is 61.5%. These are associations. |
+| 12 | Training effectiveness | Shambhavi Jha | Observed: not measurable. Synthetic demo shows the capability; never used by the model. |
+| 13 | ML method | Siddhi Mishra | Split first, pipelines, threshold on development data, test used once. |
+| 14 | Evaluation | Siddhi Mishra | ROC-AUC 0.804, PR-AUC 0.592 vs 0.160; accuracy is not our selection metric. |
+| 15 | Risk and explainability | Siddhi Mishra | High band observed attrition 52.6% vs 6.4% Low; overtime is the top driver. |
+| 16 | Power BI | Jessica Thomas | Live demo (below). |
+| 17 | AI insights and governance | Shambhavi Jha | Every AI-drafted number is machine-checked; unsupported questions are refused. |
+| 18 | Web app and AI assistant | Siddhi Mishra | Same warehouse and model; assistant answers only via guarded tools; honest hold-out results. |
+| 19 | Recommendations and roadmap | Shambhavi Jha | Actions to pilot; v1.1 and v2.0 scope. |
+| 20 | Conclusion | All three | Understand, then support; state the limits plainly. |
 
 ## Live demo plan (4 minutes)
 1. `python run_all.py` output already captured: show the "ALL STEPS OK" log and the DQ table (30 s).
@@ -67,4 +67,5 @@ Speaker allocation is a **proposal** based on the roles in the delivery plan (Sh
 25. *Why is the assistant rule-based?* No LLM API was approved for cost; the rule planner is deterministic and honest about it. An optional Claude tool-use planner exists under the same guardrails but was only tested with mocks.
 22. *Did you use Microsoft Fabric?* No. Access was not verified on a non-employer tenant, so we implemented and documented a local fallback rather than claim it.
 23. *What would you do with real data?* Fresh privacy, legal and fairness assessment, employee consultation, dated data, temporal validation and monitoring before any use.
-24. *What did each of you contribute?* Answer from STATUS.md's contribution log, which records actual work and reviews.
+24. *What did each of you contribute?* Answer only from `Contribution_Register.xlsx`, which records who built and who validated each workstream, with dates and evidence. Be explicit that implementation was AI-assisted, as the programme permits.
+26. *Your team grew from two to three members. How did you divide the work?* Answer from the contribution register; do not claim work that is not recorded there.

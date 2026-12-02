@@ -7,6 +7,10 @@ const F = JSON.parse(fs.readFileSync("08_AI_Insights/facts.json"));
 const PBI_OK = fs.existsSync("07_PowerBI/verification.json") && JSON.parse(fs.readFileSync("07_PowerBI/verification.json")).status === "verified";
 const PBI_TXT = PBI_OK ? ", with KPIs reconciled to SQL." : "; its Desktop refresh and KPI reconciliation are being completed.";
 const TD = require("child_process").execSync("python3 -c \"import pandas as pd;r=pd.read_csv('04_SQL_Analytics/output/q18_training_demo_kpis.csv').iloc[0];print(r.completion_rate_pct, r.pass_rate_pct_of_completers, r.avg_learning_gain)\"").toString().trim().split(" ");
+const TEAM = JSON.parse(fs.readFileSync("00_Project_Management/team.json"));
+const NAMES = TEAM.members.map(m => m.name);
+const NAMES_TXT = NAMES.slice(0, -1).join(", ") + " and " + NAMES[NAMES.length - 1];
+const PERSP = TEAM.members.map(m => m.name.split(" ")[0] + ": " + (m.background_confirmed ? m.background.replace("Human Capital Management", "HCM") : "perspective to be confirmed")).join("; ");
 const NAVY = "14324F", TEAL = "1A9E8F", MUTED = "5B6B7F";
 
 const p = (text, o = {}) => new Paragraph({ spacing: { after: 100 }, ...o, children: (Array.isArray(text) ? text : [text]).map(t => typeof t === "string" ? new TextRun(t) : t) });
@@ -41,11 +45,11 @@ const kpiTable = new Table({ width: { size: 9026, type: WidthType.DXA }, columnW
 const children = [
   new Paragraph({ spacing: { after: 40 }, children: [new TextRun({ text: "TalentIQ  |  Executive Summary", bold: true, size: 36, color: NAVY, font: "Cambria" })] }),
   new Paragraph({ spacing: { after: 160 }, border: { bottom: { style: BorderStyle.SINGLE, size: 6, color: TEAL, space: 4 } },
-    children: [new TextRun({ text: "AI-Powered Workforce Intelligence & Retention Analytics Platform. Techoholic Capstone, Project 9. Shambhavi Jha and Jessica Thomas, December 2026.", color: MUTED, size: 20 })] }),
+    children: [new TextRun({ text: "AI-Powered Workforce Intelligence & Retention Analytics Platform. Techoholic Capstone, Project 9. " + NAMES_TXT + ", December 2026.", color: MUTED, size: 20 })] }),
 
   h("Problem and approach"),
   p(["Organizations face workforce attrition and talent-retention challenges. The brief asks: ", b("which employees are likely to leave, and what actions can prevent it?"),
-     " TalentIQ answers the first part at segment level with a validated, explainable model, and the second with evidence-linked actions to test. Attrition prediction is a commonly explored topic; we chose it deliberately because it connects our backgrounds (Shambhavi: HR and AI-enabled HCM; Jessica: data analytics). Our philosophy: predictive analytics should help organizations understand and support their employees, not simply predict who might leave."]),
+     " TalentIQ answers the first part at segment level with a validated, explainable model, and the second with evidence-linked actions to test. Attrition prediction is a commonly explored topic; we chose it deliberately because it combines our three perspectives (" + PERSP + "). Our philosophy: predictive analytics should help organizations understand and support their employees, not simply predict who might leave."]),
   p(["We used the IBM HR Analytics Attrition dataset: ", b("fictional data created by IBM data scientists"), " (" + F.headcount + " employees, one undated snapshot, ODbL licence), split into HRMS, payroll, performance, survey, training and exit extracts from one common file. A Python and DuckDB pipeline lands hash-verified Bronze data, standardises it in Silver and builds a Gold star schema (6 dimensions, 2 facts). ",
      "28 automated data-quality checks run on every load: 27 pass, 1 is informational, 0 fail; injected defects were caught in negative tests. A native Power BI project (6 pages, 27 DAX measures) serves the CHRO view" + PBI_TXT + " A Streamlit web app and a guarded AI assistant reuse the same warehouse and model."]),
 

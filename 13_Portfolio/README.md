@@ -1,6 +1,6 @@
 # TalentIQ portfolio package (v1.1, private until approved)
 
-Every claim here is backed by an artifact in this repository. Nothing here may be published until both authors approve.
+Every claim here is backed by an artifact in this repository. Nothing here may be published until all three team members approve.
 
 | File | Purpose |
 |---|---|
@@ -10,7 +10,7 @@ Every claim here is backed by an artifact in this repository. Nothing here may b
 | `LinkedIn_Carousel_Outline.md` | 10-slide carousel outline |
 | `Demo_Video_Storyboard.md` | 3-minute demo script and shot list |
 | `Demo_Guide.md` | How to run and present the demo live |
-| `CV_Project_Descriptions.md` | CV entries for both authors (to be edited to actual contributions) |
+| `CV_Project_Descriptions.md` | CV entries for all three members (to be edited to actual contributions; Siddhi Mishra's pending) |
 | `Interview_Prep_Technical.md` / `Interview_Prep_Business.md` | Question banks with evidence-based answers |
 | `Licensing_Options.md` | Code licence options and data attribution |
 | `Publication_Checklist.md` | Pre-publication checks (secrets, paths, links, licences, claims) |

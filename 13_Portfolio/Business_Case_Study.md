@@ -1,7 +1,6 @@
 # TalentIQ: People Analytics case study
 
-**Why this project.** Attrition prediction is a familiar topic. We chose it because it connects HR and AI-enabled HCM practice
-(Shambhavi Jha) with data analytics (Jessica Thomas). Our philosophy: predictive analytics should help organizations understand and
+**Why this project.** Employee attrition prediction is a commonly explored topic. We chose it deliberately because it brings together the professional interests and technical perspectives of our team: Shambhavi Jha works in Human Resources and AI-enabled Human Capital Management; Jessica Thomas works in Data Analytics; Siddhi Mishra's professional perspective is to be confirmed. We wanted to combine these perspectives, strengthen our professional portfolios, and learn how data engineering, machine learning and AI can address practical workforce challenges. Our philosophy: predictive analytics should help organizations understand and
 support their employees, not simply predict who might leave.
 
 **What the data says (fictional IBM data; associations, not causes).**

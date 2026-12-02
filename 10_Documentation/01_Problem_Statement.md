@@ -1,7 +1,7 @@
 # D01 Problem Statement | TalentIQ
 
 **TalentIQ: AI-Powered Workforce Intelligence & Retention Analytics Platform**
-Team: Shambhavi Jha (HR and AI-HCM) and Jessica Thomas (Data Analytics). Techoholic Capstone, Project 9: Workforce Analytics & Employee Attrition Prediction Platform.
+Team: Shambhavi Jha (Human Resources and AI-enabled Human Capital Management); Jessica Thomas (Data Analytics); Siddhi Mishra (background to be confirmed). Techoholic Capstone, Project 9: Workforce Analytics & Employee Attrition Prediction Platform.
 
 ## Business problem
 Organizations face workforce attrition and talent-retention challenges (official brief, Project 9). Unplanned exits disrupt teams, add hiring and
@@ -30,11 +30,8 @@ action** (not proven interventions, since the data cannot measure intervention e
 **Out of scope:** real employee data, time-series turnover, causal or intervention-effect estimates, external pay benchmarking, production deployment.
 
 ## Why we chose this project
-Employee attrition prediction is a commonly explored topic, and we chose it deliberately because it sits where our two professional
-backgrounds meet. Shambhavi Jha works in Human Resources and AI-enabled Human Capital Management; Jessica Thomas works in Data Analytics.
-We wanted to combine these perspectives, strengthen both our professional portfolios, and learn how data engineering, machine learning
-and AI can address practical workforce challenges. Familiarity with the domain let us spend our effort on doing it rigorously:
-honest data limits, leakage-safe modelling, fairness auditing and governance.
+Employee attrition prediction is a commonly explored topic. We chose it deliberately because it brings together the professional interests and technical perspectives of our team: Shambhavi Jha works in Human Resources and AI-enabled Human Capital Management; Jessica Thomas works in Data Analytics; Siddhi Mishra's professional perspective is to be confirmed. We wanted to combine these perspectives, strengthen our professional portfolios, and learn how data engineering, machine learning and AI can address practical workforce challenges. Familiarity with the domain let us spend our effort on doing it rigorously: honest data limits,
+leakage-safe modelling, fairness auditing and governance.
 
 Our guiding philosophy: **predictive analytics should help organizations understand and support their employees, not simply predict
 who might leave.** That is why TalentIQ reports aggregate segments, excludes protected attributes from the model, audits fairness and

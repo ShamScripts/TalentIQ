@@ -1,5 +1,7 @@
 # Publication checklist (run before any public release)
-- [ ] Both authors approve; contribution log completed honestly
+- [ ] All three members approve; Contribution_Register.xlsx completed honestly
+- [ ] Team registration change (2 to 3 members) confirmed with the programme
+- [ ] Siddhi Mishra's background and contributions confirmed by Siddhi before anything public mentions them
 - [ ] Choose a code licence (`Licensing_Options.md`) and add LICENSE; keep ODbL attribution for data
 - [ ] `python run_all.py` passes; CI green on Linux and Windows after push
 - [ ] Secret scan passes (tests + CI); no .env or keys

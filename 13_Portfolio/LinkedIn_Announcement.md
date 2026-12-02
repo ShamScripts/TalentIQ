@@ -1,9 +1,9 @@
-# LinkedIn announcement drafts (do not post until both authors approve)
+# LinkedIn announcement drafts (do not post until all three members approve)
 
 ## Version A (team post)
-Jessica Thomas and I have completed TalentIQ, our capstone on workforce attrition analytics.
+Jessica Thomas, Siddhi Mishra and I have completed TalentIQ, our capstone on workforce attrition analytics.
 
-Attrition prediction is a well-explored topic. We chose it on purpose: it sits where HR and AI-enabled HCM (my background) meets data analytics (Jessica's).
+Attrition prediction is a well-explored topic. We chose it on purpose because it brings our perspectives together: HR and AI-enabled HCM (mine), data analytics (Jessica's) and [Siddhi's perspective: to be confirmed by Siddhi before posting].
 
 What we built, on IBM's public, fictional HR dataset:
 - A DuckDB warehouse with 28 automated data-quality checks
@@ -19,4 +19,4 @@ Built with AI assistance (Claude), which our programme permits. Prototype only; 
 #PeopleAnalytics #HRTech #DataAnalytics #ResponsibleAI
 
 ## Version B (short)
-TalentIQ: our capstone on understanding attrition responsibly. A warehouse, an explainable model, a fairness audit that reports its own gaps, and a Power BI dashboard, all on public fictional data. Analytics should help organizations support people, not just predict exits.
+TalentIQ: our three-member capstone on understanding attrition responsibly. A warehouse, an explainable model, a fairness audit that reports its own gaps, and a Power BI dashboard, all on public fictional data. Analytics should help organizations support people, not just predict exits.

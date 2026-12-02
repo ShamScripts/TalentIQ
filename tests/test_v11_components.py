@@ -131,3 +131,28 @@ def test_model_loads_and_scores_outside_notebook():
     base = pd.read_parquet(ROOT / "data/silver/employee_model_base.parquet").head(5)
     p = m.predict_proba(base)[:, 1]
     assert ((p >= 0) & (p <= 1)).all()
+
+
+# ---------- team details (three members; pending fields must stay pending) ----------
+def test_team_pending_fields_not_invented():
+    import json, re
+    team = json.loads((ROOT / "00_Project_Management/team.json").read_text())
+    assert [m["name"] for m in team["members"]] == ["Shambhavi Jha", "Jessica Thomas", "Siddhi Mishra"]
+    sid = team["members"][2]
+    if not sid["background_confirmed"]:
+        assert sid["background"] is None
+        for p in list((ROOT / "10_Documentation").glob("*.md")) + [ROOT / "README.md"] + list((ROOT / "13_Portfolio").glob("*.md")):
+            for m in re.finditer(r"Siddhi Mishra \(([^)]*)\)", p.read_text()):
+                assert "to be confirmed" in m.group(1) or "pending" in m.group(1), (p, m.group(0))
+
+
+def test_presentation_allocation_balanced_and_matches_deck_notes():
+    import json
+    from pptx import Presentation
+    alloc = json.loads((ROOT / "11_Presentation/build/presenters.json").read_text())
+    deck = Presentation(ROOT / "11_Presentation/TalentIQ_Final_Presentation.pptx")
+    assert len(deck.slides) == len(alloc) == 20
+    for i, sl in enumerate(deck.slides, start=1):
+        assert alloc[str(i)] in sl.notes_slide.notes_text_frame.text
+    counts = {n: list(alloc.values()).count(n) for n in ["Shambhavi Jha", "Jessica Thomas", "Siddhi Mishra"]}
+    assert max(counts.values()) - min(counts.values()) <= 1
