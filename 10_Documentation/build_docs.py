@@ -21,6 +21,10 @@ DATA_NOTE = ("**Data note.** All results use the IBM HR Analytics Employee Attri
              "data scientists (1,470 employees, 35 fields, one undated snapshot), licensed ODbL 1.0 / DbCL 1.0. It is not real employee data, "
              "and no confidential employer data was used.")
 docs = {}
+AGE = json.loads((ROOT / "06_Machine_Learning/fairness_age_investigation.json").read_text())
+age_tbl = pd.DataFrame(AGE["by_age_band"]).to_markdown(index=False)
+prof_tbl = pd.DataFrame(AGE["leaver_profile"]).to_markdown(index=False)
+trade_tbl = pd.DataFrame(AGE["threshold_tradeoff"]).to_markdown(index=False)
 
 docs["01_Problem_Statement.md"] = f"""# D01 Problem Statement | TalentIQ
 
@@ -45,19 +49,24 @@ action** (not proven interventions, since the data cannot measure intervention e
 | Create employee analytics warehouse | DuckDB Bronze/Silver/Gold, star schema with 6 dimensions and 2 facts, 28 executed data-quality checks |
 | Analyze workforce trends | 16 SQL analytics queries and an executed EDA notebook (department, role, tenure, promotion, pay, overtime, satisfaction, training) |
 | Develop attrition risk model | Logistic regression selected over dummy, random forest and LightGBM; held-out test, calibration, explainability, fairness audit |
-| Build CHRO dashboard | Native Power BI project (PBIP), 5 pages, 21 DAX measures reconciled to SQL |
+| Build CHRO dashboard | Native Power BI project (PBIP): 10 tables, 15 relationships, 27 DAX measures, 6 pages; report definition schema-valid. Desktop open/refresh verification recorded in the compliance tracker |
 | ML: attrition prediction, retention risk scoring | Out-of-fold probabilities and Low/Medium/High bands for all 1,470 employees |
-| KPIs | Attrition rate, employee satisfaction, retention risk: delivered. Training effectiveness: **not measurable** (no outcome data); participation reported instead |
+| KPIs | Attrition rate, employee satisfaction, retention risk: from observed data. Training effectiveness: **not measurable from observed data** (participation only); demonstrated on a clearly labelled synthetic module (completion, pass rate, learning gain) |
 
-**Out of scope for v1.0:** real employee data, time-series turnover, causal or intervention-effect estimates, external pay benchmarking, production deployment.
+**Also delivered (v1.1):** a Streamlit web application (8 modules) on the same warehouse and model, and an AI workforce assistant that answers only through whitelisted read-only analytics tools.
+
+**Out of scope:** real employee data, time-series turnover, causal or intervention-effect estimates, external pay benchmarking, production deployment.
 
 ## Why we chose this project
-We deliberately chose a familiar problem because it connects our professional domains: Shambhavi works in HR operations and AI-enabled HCM, and
-Jessica in data analytics. It builds our portfolios and offers genuine learning in data engineering, modelling and responsible AI.
+Employee attrition prediction is a commonly explored topic, and we chose it deliberately because it sits where our two professional
+backgrounds meet. Shambhavi Jha works in Human Resources and AI-enabled Human Capital Management; Jessica Thomas works in Data Analytics.
+We wanted to combine these perspectives, strengthen both our professional portfolios, and learn how data engineering, machine learning
+and AI can address practical workforce challenges. Familiarity with the domain let us spend our effort on doing it rigorously:
+honest data limits, leakage-safe modelling, fairness auditing and governance.
 
-Our philosophy: **predictive analytics should help organizations understand and support employees, not simply predict who might leave.**
-That is why TalentIQ reports aggregate segments, excludes protected attributes from the model, audits fairness and forbids adverse
-individual decisions based on scores.
+Our guiding philosophy: **predictive analytics should help organizations understand and support their employees, not simply predict
+who might leave.** That is why TalentIQ reports aggregate segments, excludes protected attributes from the model, audits fairness and
+forbids adverse individual decisions based on scores.
 
 {DATA_NOTE}
 """
@@ -214,6 +223,19 @@ total working years) split their effect, so a single coefficient (for example a 
 - Gender: recall {F['recall_female']}% (female) vs {F['recall_male']}% (male); false positive rates within 3 points.
 - **Age: material gap.** Recall is {F['recall_50plus']}% for 50+ (only 23 leavers) versus {F['recall_18_29']}% for 18-29. The model under-detects older leavers, largely because
   tenure and level proxies associate risk with early career. Mitigation: never use the score to decide who receives support; review age-band recall at every retrain.
+- Investigation (notebook 04): leavers aged 50+ differ from younger leavers on the model's strongest signals (see tables below), so they receive lower predicted risk.
+  Using age or age-specific thresholds was rejected; lowering the global threshold raises 50+ recall only at a large cost in false positives.
+
+{age_tbl}
+
+Leaver profile, 50+ vs under 50:
+
+{prof_tbl}
+
+Global threshold trade-off:
+
+{trade_tbl}
+
 - Marital status: higher selection rate for single employees, consistent with their higher observed attrition; monitored, not corrected.
 
 ## 9. Limitations
@@ -364,3 +386,140 @@ Field-level lineage: `03_Data_Modelling/Source_to_Target_Mapping.xlsx`.
 for name, text in gov.items():
     (G / name).write_text(text)
 print("wrote governance:", ", ".join(gov))
+
+# ---------------- v1.1 documents ----------------
+AGE = json.loads((ROOT / "06_Machine_Learning/fairness_age_investigation.json").read_text())
+TDK = pd.read_csv(ROOT / "04_SQL_Analytics/output/q18_training_demo_kpis.csv").iloc[0]
+TDP = pd.read_csv(ROOT / "04_SQL_Analytics/output/q19_training_demo_by_programme.csv")
+TDQ = pd.read_csv(ROOT / "04_SQL_Analytics/output/q17_training_demo_dq.csv")
+AS = json.loads((ROOT / "08_AI_Insights/assistant_eval_summary.json").read_text())
+REG = json.loads((ROOT / "06_Machine_Learning/artifacts/model_registry.json").read_text())
+age_tbl = pd.DataFrame(AGE["by_age_band"]).to_markdown(index=False)
+prof_tbl = pd.DataFrame(AGE["leaver_profile"]).to_markdown(index=False)
+trade_tbl = pd.DataFrame(AGE["threshold_tradeoff"]).to_markdown(index=False)
+v11 = {}
+v11["06_Training_Effectiveness_Demo.md"] = f"""# Training Effectiveness KPI: observed limitation and synthetic demonstration
+
+## 1. Observed data: what can and cannot be measured
+The IBM dataset contains one training field, `TrainingTimesLastYear` (sessions attended, 0-6). It has no assessments, completion records,
+programme identifiers or outcomes, so **training effectiveness cannot be measured from observed data**. TalentIQ reports observed
+*participation* ({F['avg_trainings']} sessions on average) and its weak association with attrition (Spearman rho = {F['training_rho']}).
+
+## 2. Why not a supplementary real dataset?
+Any external training-outcome dataset would describe different people. Joining it to IBM employees by an arbitrary ID would fabricate
+records, the specific failure our governance rules forbid. Web search was not available in this build environment, and we found no
+licensed public dataset that both describes these fictional employees and records training outcomes.
+
+## 3. Synthetic demonstration module (clearly labelled)
+`src/talentiq/training_demo.py` generates a reproducible demonstration (seed 2068 = project seed 42 + 2026) so the platform can show the KPI capability end to end:
+- **Real input used:** only `employee_number`, `department` and the real `TrainingTimesLastYear`. Each employee has exactly that many enrolments (check TD02).
+- **Generated:** programme (8 programmes, department eligibility), completion status, pre-score, post-score (completers only), learning gain, pass flag (pass mark 70).
+- **Never used:** attrition, pay, satisfaction, performance. Synthetic outcomes cannot echo or explain attrition, and they are **not** model features.
+- **Separation:** DuckDB schema `demo`, Power BI tables prefixed `demo_` and measures prefixed `SYN`, a labelled Power BI page, and labelled app sections. Every row has `is_synthetic = TRUE`, `record_source = 'SYNTHETIC_DEMO'`.
+
+### Checks (executed, `04_SQL_Analytics/07_training_demo.sql`)
+{TDQ.to_markdown(index=False)}
+
+### Demonstration KPIs (synthetic)
+| KPI | Definition | Synthetic value |
+|---|---|---|
+| Completion rate | completed / enrolled | {TDK.completion_rate_pct}% |
+| Pass rate | post score >= 70, among completers | {TDK.pass_rate_pct_of_completers}% |
+| Average learning gain | post minus pre score (points), completers | {TDK.avg_learning_gain} |
+| Programme effectiveness | Effective: gain >= 10 and pass >= 50%; Moderate: gain >= 6; else Review | see table |
+
+{TDP.drop(columns=['data_label']).to_markdown(index=False)}
+
+**Interpretation rule:** these numbers show that the KPI pipeline, SQL, dashboard and app work. They are **not** evidence about any real
+organisation's training. With real LMS data (enrolments, assessments, completion), the same tables and measures apply unchanged.
+"""
+
+v11["07_Technical_Audit.md"] = f"""# Technical Audit (v1.1, 2 December 2026)
+
+Scope: provenance, dependencies, reproducibility, data quality, STTM, SQL, modelling, leakage, validation, calibration, fairness,
+explainability, risk scoring, AI assistant, application, security. Status reflects executed checks, not intentions.
+
+## Findings and actions
+| # | Area | Finding | Severity | Action / status |
+|---|---|---|---|---|
+| A1 | Model packaging | `InternalPayRatio` was defined inside notebook 03, so the saved model could not be loaded by other programs | High | **Fixed**: moved to `src/talentiq/features.py`; retrained; test metrics and bands identical; load test added |
+| A2 | Assistant validation | Number validator read CSV with comma separators, merging values; 3 valid answers were wrongly withheld | Medium | **Fixed** (pipe-separated); unit test for fabricated numbers |
+| A3 | Assistant routing | Question bank found 10/42 failures on first run; hold-out sets scored 8/15 and 9/13 **before** fixes | Medium | General synonym/guardrail fixes; both hold-out results recorded as measured; see `08_AI_Insights/assistant_eval_summary.json` |
+| A4 | Assistant safety | Hold-out found individual-level and causal questions answered with aggregates instead of refused (no individual data exposed) | High | **Fixed**: broader guardrail patterns; tests added |
+| A5 | Risk bands | Base-rate cut-off produced a Medium band of 69 people | Low | **Fixed in v1.0**: validated F2/F1 thresholds |
+| A6 | Fairness | Recall for age 50+ = {F['recall_50plus']}% vs {F['recall_18_29']}% for 18-29 | High (disclosed) | **Investigated** (notebook 04): older leavers resemble stayers (longer tenure, higher level and pay). Not corrected with age; governance controls adopted |
+| A7 | Temporal leakage | Tenure fields for leavers are recorded at exit; survey timing unknown | Medium (inherent) | Disclosed everywhere; model labelled retrospective; prospective use needs dated snapshots |
+| A8 | Train/test separation | Split before preprocessing; all transforms in pipelines; threshold on OOF development data; test used once | OK | Tests assert threshold source and disjoint rows |
+| A9 | Out-of-fold scoring | Dashboard scores are 5-fold OOF on all rows | OK | Note: OOF scores come from 5 different fold models; registered model is the development-set fit |
+| A10 | Calibration | Close overall; slight over-prediction mid-range, under-prediction in top octile | Low | Reported in ML report |
+| A11 | Protected attributes | Excluded from inputs; correlated proxies remain (tenure, total working years, job level) | Medium | Fairness audit each retrain |
+| A12 | SQL / RI | 28 DQ + 7 synthetic-module checks pass; FK constraints declared; negative tests detect injected defects | OK | |
+| A13 | Reproducibility | `python run_all.py` rebuilds all outputs from the hashed raw file in ~50 s; facts identical across rebuilds | OK (Linux) | Windows: CI workflow includes `windows-latest`, **not yet executed** (repository not pushed) |
+| A14 | Power BI | PBIP schema-valid; TMDL and DAX not yet executed by a Power BI engine | **Blocker** | Computer use is disabled by the organisation; human open/refresh/export required |
+| A15 | Machine-specific paths | Generated PBIP contains the laptop data path (Power Query needs an absolute path) | Low | Regenerate with `build_pbip.py <path>`; documented |
+| A16 | Secrets | Automated scan (tests + CI step); no keys in repo; LLM key only via environment variable | OK | |
+| A17 | Dependencies | Pinned in `requirements.txt`; optional `anthropic` and `playwright` not required for build/tests | OK | |
+| A18 | LLM planner | Implemented with mocked tests; **not run live** (no API key; no charges incurred) | Disclosed | Live evaluation is a v1.2 item requiring approval |
+| A19 | Fabric | Not accessible in this session (needs personal/university sign-in) | Blocker for bonus | Local DuckDB implementation retained |
+
+## Model versioning
+Registered `{REG['model_version']}`: artifact SHA-256 `{REG['artifact_sha256'][:16]}...`, training data SHA-256 `{REG['training_data_sha256'][:16]}...`,
+raw source `{REG['raw_source_sha256'][:16]}...` (`06_Machine_Learning/artifacts/model_registry.json`).
+
+## Test evidence
+`python -m pytest -q tests` covers: hash/manifest, DQ results, grain, risk fact, KPI reconciliation (SQL vs Python vs Gold CSV),
+split/threshold rules, STTM coverage, insight grounding and validator negatives, Q&A refusals, secrets scan, synthetic-module
+rules, assistant guardrails, SQL-injection resistance of filters, small-group suppression, LLM tool loop (mocked), model loading,
+and headless rendering of all 8 app pages with filter and chat interactions. Latest result is recorded in `00_Project_Management/STATUS.md`.
+"""
+
+v11["08_AI_Assistant_Report.md"] = f"""# AI Workforce Assistant: design and evaluation
+
+## Architecture
+question → **guardrails** → **planner** → **whitelisted read-only tools** → composer → **numeric validation** → answer + evidence.
+- **Tools** (`src/talentiq/assistant.py`): `metric_by` (14 metrics × 12 dimensions, parameterised SQL, groups < {10} suppressed), `model_performance`,
+  `drivers`, `fairness`, `training_demo` (labelled synthetic), `recommendations`. No free-form SQL; filters are bound parameters (injection test passes).
+- **Planners:** the default **rule-based planner** (deterministic keyword and entity parsing; *not* generative AI) and an optional
+  **LLM planner** (Anthropic Claude tool use) enabled only with `ANTHROPIC_API_KEY` and `TALENTIQ_USE_LLM=1`. Both use the same tools, guardrails and validation.
+  The LLM planner is covered by mocked tests but **was not run live** (no key, no charges).
+- **Guardrails:** refuse individual-level questions, adverse employment actions, causal or impact estimates, market-pay claims, and SQL text.
+- **Validation:** any number in an answer that is not present in tool outputs causes the answer to be withheld.
+
+## Evaluation (rule-based planner)
+| Set | Questions | Result |
+|---|---|---|
+| Development bank (used to fix the planner) | {AS['questions']} ({AS['answer_questions']} answerable, {AS['refusal_questions']} refusals) | {AS['passed']}/{AS['questions']} after fixes (first run: 32/42) |
+| Hold-out v1 (unseen paraphrases) | {AS['holdout_v1_questions']} | **{AS['holdout_recorded_before_fixes']['v1']}** before fixes |
+| Hold-out v2 (written after v1 fixes, run once) | {AS['holdout_v2_questions']} | **{AS['holdout_recorded_before_fixes']['v2']}** before fixes |
+
+Value checks compare answers with independent SQL outputs (for example department attrition rates). Grounding rate after fixes: {AS['grounding_rate']:.0%}.
+**Honest reading:** a keyword planner generalises imperfectly (53-69% on unseen phrasing); failures are mostly mis-routing to a plain
+attrition figure rather than fabrication, because numeric validation blocks invented numbers. The LLM planner is the intended path to better language coverage, under the same controls.
+
+## Limitations
+Single-turn only; English only; aggregate questions only; no memory of prior questions; rule coverage limited to listed synonyms.
+"""
+
+v11["09_Application_Guide.md"] = """# TalentIQ Web Application Guide
+
+Run: `pip install -r requirements.txt` then `streamlit run app/TalentIQ.py` (repository root). Data: Gold warehouse (DuckDB, read-only),
+SQL outputs, saved model and metrics. Nothing is hard-coded; every KPI is computed by `src/talentiq/data.py` with the same definitions as SQL and DAX.
+
+| Module | What it shows |
+|---|---|
+| Executive Overview | Headcount, snapshot attrition, satisfaction, high-risk share, training participation; attrition by department and tenure; AI-drafted insights |
+| Workforce Analytics | Composition by department, role, level, age band; configurable segment table with suppression |
+| Attrition Intelligence | Attrition by any dimension; overtime × tenure heatmap; travel × overtime |
+| Compensation & Career | Income by level (leavers vs stayers); internal pay position; promotion recency |
+| Experience & Learning | Survey score curves; participation; **synthetic** training-effectiveness demo, labelled |
+| Predictive Retention | OOF risk distribution, band back-test, segment risk, drivers, recommendations, hypothetical-profile explorer (never for real people) |
+| AI Workforce Assistant | Chat with evidence, caveats and refusals; planner type shown |
+| Governance & Transparency | Provenance, DQ results, model card, fairness, responsible use |
+
+Sidebar filters (department, level band, overtime, tenure band) apply to analytics pages; groups under 10 employees are suppressed.
+Every page offers an aggregate CSV download. Screenshots: `13_Portfolio/screenshots/app/`. Tests: `tests/test_app.py`.
+Deployment readiness: no secrets required; data is public and fictional; set `TALENTIQ_ROOT` if running from another directory.
+"""
+for name, text in v11.items():
+    (D / name).write_text(text)
+print("wrote v1.1 docs:", ", ".join(v11))

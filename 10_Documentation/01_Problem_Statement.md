@@ -21,18 +21,23 @@ action** (not proven interventions, since the data cannot measure intervention e
 | Create employee analytics warehouse | DuckDB Bronze/Silver/Gold, star schema with 6 dimensions and 2 facts, 28 executed data-quality checks |
 | Analyze workforce trends | 16 SQL analytics queries and an executed EDA notebook (department, role, tenure, promotion, pay, overtime, satisfaction, training) |
 | Develop attrition risk model | Logistic regression selected over dummy, random forest and LightGBM; held-out test, calibration, explainability, fairness audit |
-| Build CHRO dashboard | Native Power BI project (PBIP), 5 pages, 21 DAX measures reconciled to SQL |
+| Build CHRO dashboard | Native Power BI project (PBIP): 10 tables, 15 relationships, 27 DAX measures, 6 pages; report definition schema-valid. Desktop open/refresh verification recorded in the compliance tracker |
 | ML: attrition prediction, retention risk scoring | Out-of-fold probabilities and Low/Medium/High bands for all 1,470 employees |
-| KPIs | Attrition rate, employee satisfaction, retention risk: delivered. Training effectiveness: **not measurable** (no outcome data); participation reported instead |
+| KPIs | Attrition rate, employee satisfaction, retention risk: from observed data. Training effectiveness: **not measurable from observed data** (participation only); demonstrated on a clearly labelled synthetic module (completion, pass rate, learning gain) |
 
-**Out of scope for v1.0:** real employee data, time-series turnover, causal or intervention-effect estimates, external pay benchmarking, production deployment.
+**Also delivered (v1.1):** a Streamlit web application (8 modules) on the same warehouse and model, and an AI workforce assistant that answers only through whitelisted read-only analytics tools.
+
+**Out of scope:** real employee data, time-series turnover, causal or intervention-effect estimates, external pay benchmarking, production deployment.
 
 ## Why we chose this project
-We deliberately chose a familiar problem because it connects our professional domains: Shambhavi works in HR operations and AI-enabled HCM, and
-Jessica in data analytics. It builds our portfolios and offers genuine learning in data engineering, modelling and responsible AI.
+Employee attrition prediction is a commonly explored topic, and we chose it deliberately because it sits where our two professional
+backgrounds meet. Shambhavi Jha works in Human Resources and AI-enabled Human Capital Management; Jessica Thomas works in Data Analytics.
+We wanted to combine these perspectives, strengthen both our professional portfolios, and learn how data engineering, machine learning
+and AI can address practical workforce challenges. Familiarity with the domain let us spend our effort on doing it rigorously:
+honest data limits, leakage-safe modelling, fairness auditing and governance.
 
-Our philosophy: **predictive analytics should help organizations understand and support employees, not simply predict who might leave.**
-That is why TalentIQ reports aggregate segments, excludes protected attributes from the model, audits fairness and forbids adverse
-individual decisions based on scores.
+Our guiding philosophy: **predictive analytics should help organizations understand and support their employees, not simply predict
+who might leave.** That is why TalentIQ reports aggregate segments, excludes protected attributes from the model, audits fairness and
+forbids adverse individual decisions based on scores.
 
 **Data note.** All results use the IBM HR Analytics Employee Attrition & Performance dataset: a *fictional* dataset created by IBM data scientists (1,470 employees, 35 fields, one undated snapshot), licensed ODbL 1.0 / DbCL 1.0. It is not real employee data, and no confidential employer data was used.

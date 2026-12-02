@@ -100,6 +100,33 @@ total working years) split their effect, so a single coefficient (for example a 
 - Gender: recall 75% (female) vs 69% (male); false positive rates within 3 points.
 - **Age: material gap.** Recall is 44% for 50+ (only 23 leavers) versus 84% for 18-29. The model under-detects older leavers, largely because
   tenure and level proxies associate risk with early career. Mitigation: never use the score to decide who receives support; review age-band recall at every retrain.
+- Investigation (notebook 04): leavers aged 50+ differ from younger leavers on the model's strongest signals (see tables below), so they receive lower predicted risk.
+  Using age or age-specific thresholds was rejected; lowering the global threshold raises 50+ recall only at a large cost in false positives.
+
+| age_band   |   employees |   leavers |   observed_rate |   mean_predicted |   recall |   recall_ci_low |   recall_ci_high |   fpr |   roc_auc |   brier |
+|:-----------|------------:|----------:|----------------:|-----------------:|---------:|----------------:|-----------------:|------:|----------:|--------:|
+| 18-29      |         326 |        91 |           0.279 |            0.239 |    0.835 |           0.758 |            0.912 | 0.26  |     0.864 |  0.13   |
+| 30-39      |         622 |        89 |           0.143 |            0.152 |    0.708 |           0.607 |            0.798 | 0.182 |     0.835 |  0.0839 |
+| 40-49      |         349 |        34 |           0.097 |            0.127 |    0.588 |           0.412 |            0.735 | 0.165 |     0.769 |  0.0736 |
+| 50+        |         173 |        23 |           0.133 |            0.112 |    0.435 |           0.261 |            0.652 | 0.147 |     0.734 |  0.1018 |
+
+Leaver profile, 50+ vs under 50:
+
+| group       |   n |   overtime_pct |   median_tenure |   median_total_years |   level1_pct |   median_income |   job_sat |   mean_risk |   flagged_pct |
+|:------------|----:|---------------:|----------------:|---------------------:|-------------:|----------------:|----------:|------------:|--------------:|
+| 50+ leavers |  23 |          56.52 |               6 |                   15 |        30.43 |            6796 |      2.78 |        0.26 |         43.48 |
+| <50 leavers | 214 |          53.27 |               3 |                    6 |        63.55 |            3007 |      2.43 |        0.42 |         74.3  |
+
+Global threshold trade-off:
+
+|   global_threshold |   flag_rate_all |   recall_all |   recall_50plus |   recall_18_29 |   fpr_all |
+|-------------------:|----------------:|-------------:|----------------:|---------------:|----------:|
+|               0.1  |           0.441 |        0.831 |           0.609 |          0.923 |     0.367 |
+|               0.15 |           0.343 |        0.772 |           0.522 |          0.857 |     0.26  |
+|               0.2  |           0.273 |        0.713 |           0.435 |          0.835 |     0.188 |
+|               0.25 |           0.218 |        0.667 |           0.304 |          0.791 |     0.132 |
+|               0.3  |           0.181 |        0.591 |           0.304 |          0.714 |     0.102 |
+
 - Marital status: higher selection rate for single employees, consistent with their higher observed attrition; monitored, not corrected.
 
 ## 9. Limitations
