@@ -10,21 +10,21 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from talentiq import team as TEAM  # noqa: E402
 D = ROOT / "10_Documentation"
-F = json.loads((ROOT / "08_AI_Insights/facts.json").read_text())
-M = json.loads((ROOT / "06_Machine_Learning/ml_metrics.json").read_text())
+F = json.loads((ROOT / "08_AI_Insights/facts.json").read_text(encoding="utf-8"))
+M = json.loads((ROOT / "06_Machine_Learning/ml_metrics.json").read_text(encoding="utf-8"))
 DQ = pd.read_csv(ROOT / "04_SQL_Analytics/output/dq_results.csv")
 CV = pd.read_csv(ROOT / "06_Machine_Learning/cv_model_comparison.csv")
 FAIR = pd.read_csv(ROOT / "06_Machine_Learning/fairness_audit_oof.csv")
 IMP = pd.read_csv(ROOT / "06_Machine_Learning/permutation_importance_test.csv")
-MAN = json.loads((ROOT / "data/bronze/_manifest.json").read_text())
-INS = {i["id"]: i for i in json.loads((ROOT / "08_AI_Insights/insights.json").read_text())["insights"]}
+MAN = json.loads((ROOT / "data/bronze/_manifest.json").read_text(encoding="utf-8"))
+INS = {i["id"]: i for i in json.loads((ROOT / "08_AI_Insights/insights.json").read_text(encoding="utf-8"))["insights"]}
 T = M["test"]["selected_threshold_F2"]; T1 = M["test"]["F1_threshold"]; T5 = M["test"]["default_0.5"]
 BANDS = pd.DataFrame(M["risk_bands"]["table"])
 DATA_NOTE = ("**Data note.** All results use the IBM HR Analytics Employee Attrition & Performance dataset: a *fictional* dataset created by IBM "
              "data scientists (1,470 employees, 35 fields, one undated snapshot), licensed ODbL 1.0 / DbCL 1.0. It is not real employee data, "
              "and no confidential employer data was used.")
 docs = {}
-AGE = json.loads((ROOT / "06_Machine_Learning/fairness_age_investigation.json").read_text())
+AGE = json.loads((ROOT / "06_Machine_Learning/fairness_age_investigation.json").read_text(encoding="utf-8"))
 age_tbl = pd.DataFrame(AGE["by_age_band"]).to_markdown(index=False)
 prof_tbl = pd.DataFrame(AGE["leaver_profile"]).to_markdown(index=False)
 trade_tbl = pd.DataFrame(AGE["threshold_tradeoff"]).to_markdown(index=False)
@@ -50,7 +50,7 @@ action** (not proven interventions, since the data cannot measure intervention e
 | Mandatory task (brief) | TalentIQ implementation |
 |---|---|
 | Create employee analytics warehouse | DuckDB Bronze/Silver/Gold, star schema with 6 dimensions and 2 facts, 28 executed data-quality checks |
-| Analyze workforce trends | 16 SQL analytics queries and an executed EDA notebook (department, role, tenure, promotion, pay, overtime, satisfaction, training) |
+| Analyze workforce trends | 20 SQL analytics queries and 4 executed notebooks, including EDA (department, role, tenure, promotion, pay, overtime, satisfaction, training) |
 | Develop attrition risk model | Logistic regression selected over dummy, random forest and LightGBM; held-out test, calibration, explainability, fairness audit |
 | Build CHRO dashboard | Native Power BI project (PBIP): 10 tables, 15 relationships, 27 DAX measures, 6 pages; report definition schema-valid. Desktop open/refresh verification recorded in the compliance tracker |
 | ML: attrition prediction, retention risk scoring | Out-of-fold probabilities and Low/Medium/High bands for all 1,470 employees |
@@ -136,6 +136,8 @@ Both facts share the same conformed dimensions, so one slicer filters both in Po
 | dim_work_pattern | Junk dimension | work_pattern_key | 6 | overtime x business_travel combinations |
 | fact_workforce_snapshot | Fact | employee_key | 1,470 | Additive: headcount, attrition_flag; semi/non-additive: pay, tenure, survey scores |
 | fact_retention_risk | Fact | employee_key | 1,470 | risk_probability, risk_band; attrition_flag kept only for back-testing |
+| demo.dim_training_programme | Dimension (SYNTHETIC) | programme_key | 8 | Programme catalogue for the training-effectiveness demonstration |
+| demo.fact_training_enrolment | Fact (SYNTHETIC) | enrolment_id | 4,115 | Grain: one row per enrolment. FKs: employee_key, department_key, programme_key. Never joined to the model |
 
 ## Design decisions
 1. **Star, not snowflake.** Dimensions are small and flat; a star keeps DAX simple and fast.
@@ -143,6 +145,8 @@ Both facts share the same conformed dimensions, so one slicer filters both in Po
 3. **Payroll, performance, survey and training share the employee grain**, so they are measures on one snapshot fact rather than separate facts at a fake grain.
 4. **Derived measures** `internal_pay_ratio` (income / median of same role and level) and `satisfaction_index` (mean of three satisfaction items) are computed once in SQL and reused by Python and DAX.
 5. **Referential integrity** is enforced by DDL foreign keys and re-checked (DQ24).
+6. **Synthetic demo tables live in a separate `demo` schema** (`04_SQL_Analytics/07_training_demo.sql`) with their own grain (one row per enrolment)
+   and 7 checks (TD01-TD07). They reuse the conformed employee and department dimensions so the Power BI department slicer works, and every row has `is_synthetic = TRUE`.
 
 {DATA_NOTE}
 """
@@ -286,7 +290,7 @@ Fictional single-snapshot data; associations not causes; risk scores are retrosp
 """
 
 for name, text in docs.items():
-    (D / name).write_text(text)
+    (D / name).write_text(text, encoding="utf-8")
 print("wrote:", ", ".join(docs))
 
 # ---------------- Governance pack (09_Governance) ----------------
@@ -384,16 +388,16 @@ emp_attrition.csv (sha256-verified)
 Field-level lineage: `03_Data_Modelling/Source_to_Target_Mapping.xlsx`.
 """
 for name, text in gov.items():
-    (G / name).write_text(text)
+    (G / name).write_text(text, encoding="utf-8")
 print("wrote governance:", ", ".join(gov))
 
 # ---------------- v1.1 documents ----------------
-AGE = json.loads((ROOT / "06_Machine_Learning/fairness_age_investigation.json").read_text())
+AGE = json.loads((ROOT / "06_Machine_Learning/fairness_age_investigation.json").read_text(encoding="utf-8"))
 TDK = pd.read_csv(ROOT / "04_SQL_Analytics/output/q18_training_demo_kpis.csv").iloc[0]
 TDP = pd.read_csv(ROOT / "04_SQL_Analytics/output/q19_training_demo_by_programme.csv")
 TDQ = pd.read_csv(ROOT / "04_SQL_Analytics/output/q17_training_demo_dq.csv")
-AS = json.loads((ROOT / "08_AI_Insights/assistant_eval_summary.json").read_text())
-REG = json.loads((ROOT / "06_Machine_Learning/artifacts/model_registry.json").read_text())
+AS = json.loads((ROOT / "08_AI_Insights/assistant_eval_summary.json").read_text(encoding="utf-8"))
+REG = json.loads((ROOT / "06_Machine_Learning/artifacts/model_registry.json").read_text(encoding="utf-8"))
 age_tbl = pd.DataFrame(AGE["by_age_band"]).to_markdown(index=False)
 prof_tbl = pd.DataFrame(AGE["leaver_profile"]).to_markdown(index=False)
 trade_tbl = pd.DataFrame(AGE["threshold_tradeoff"]).to_markdown(index=False)
@@ -521,5 +525,5 @@ Every page offers an aggregate CSV download. Screenshots: `13_Portfolio/screensh
 Deployment readiness: no secrets required; data is public and fictional; set `TALENTIQ_ROOT` if running from another directory.
 """
 for name, text in v11.items():
-    (D / name).write_text(text)
+    (D / name).write_text(text, encoding="utf-8")
 print("wrote v1.1 docs:", ", ".join(v11))

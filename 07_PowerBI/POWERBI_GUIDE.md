@@ -5,12 +5,12 @@
 2. Regenerate the project with your local path to the Gold CSVs (note the trailing backslash):
    `python 07_PowerBI/build_pbip.py "C:\\Users\\<you>\\Documents\\TalentIQ\\data\\gold\\"`
 3. Open `07_PowerBI/TalentIQ/TalentIQ.pbip`, then **Refresh**. If the path is wrong: *Transform data > Edit parameters > DataFolder*.
-4. Verify against SQL (`04_SQL_Analytics/output/q01_headline_kpis.csv`): Headcount 1,470; Leavers 237; Attrition Rate 16.1%; Avg Satisfaction Index 2.72; High Risk % 18.1%.
+4. Verify against SQL (then run `python tools/verify_powerbi_export.py 07_PowerBI/exports/TalentIQ_report.pdf --sales <value> --overtime <value>`) (`04_SQL_Analytics/output/q01_headline_kpis.csv`): Headcount 1,470; Leavers 237; Attrition Rate 16.1%; Avg Satisfaction Index 2.72; High Risk % 18.1%.
 5. Test slicers: Department = Sales should show attrition 20.6% (SQL q02). Overtime = Yes should show 30.5%.
 6. *File > Save as* `TalentIQ.pbix` too, and export each page to PDF/PNG for the deck (slide 15) and portfolio.
 
 ## Option B (fallback): build by hand from the same assets
-1. *Get data > Text/CSV* for each file in `data/gold/` (8 tables). Check types (keys whole number; `risk_probability`, `internal_pay_ratio`, `satisfaction_index` decimal).
+1. *Get data > Text/CSV* for each of the 10 files in `data/gold/` (8 observed tables plus `demo_dim_training_programme.csv` and `demo_fact_training_enrolment.csv`, SYNTHETIC). Check types (keys whole number; `risk_probability`, `internal_pay_ratio`, `satisfaction_index` decimal).
 2. Create the relationships (Model view):
 
 | From (many) | To (one) | Cardinality |
@@ -27,11 +27,14 @@
 | fact_retention_risk[job_level_key] | dim_job_level[job_level_key] | Many-to-one, single direction |
 | fact_retention_risk[tenure_band_key] | dim_tenure_band[tenure_band_key] | Many-to-one, single direction |
 | fact_retention_risk[work_pattern_key] | dim_work_pattern[work_pattern_key] | Many-to-one, single direction |
+| demo_fact_training_enrolment[employee_key] | dim_employee[employee_key] | Many-to-one, single direction |
+| demo_fact_training_enrolment[department_key] | dim_department[department_key] | Many-to-one, single direction |
+| demo_fact_training_enrolment[programme_key] | demo_dim_training_programme[programme_key] | Many-to-one, single direction |
 
 3. Hide key columns; set `tenure_band` sort-by `tenure_band_key` and `risk_band` sort-by `risk_band_order`.
 4. Create the measures from `TalentIQ_Measures.dax` (Table and format noted for each).
 5. *View > Themes > Browse for themes*: `TalentIQ_Theme.json`.
-6. Build the five pages listed in `build_pbip.py` (`build_report`): Executive Workforce Overview, Attrition Intelligence, Compensation & Career Growth, Employee Experience & Development, Predictive Retention Intelligence; add slicers for department, level band, overtime, tenure band on each page.
+6. Build the six pages listed in `build_pbip.py` (`build_report`): Executive Workforce Overview, Attrition Intelligence, Compensation & Career Growth, Employee Experience & Development, Predictive Retention Intelligence, Training Effectiveness (Synthetic Demo); add slicers for department, level band, overtime, tenure band on each page.
 7. Optional drill-through: on a "Department detail" page, add `dim_department[department_name]` to Drill-through fields.
 
 ## Verification status

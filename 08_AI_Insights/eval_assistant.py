@@ -135,7 +135,7 @@ def main() -> int:
                "grounding_rate": round(df.grounding_ok.mean(), 3), "planner": RulePlanner.name, "llm_tested": False}
     out = ROOT / "08_AI_Insights"
     df.to_csv(out / "assistant_eval_results.csv", index=False)
-    (out / "assistant_eval_summary.json").write_text(json.dumps(summary, indent=2))
+    (out / "assistant_eval_summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
     ho = run_holdout(a)
     ho.to_csv(out / "assistant_eval_holdout.csv", index=False)
     summary["holdout_v1_questions"], summary["holdout_v1_passed"] = len(ho), int(ho["pass"].sum())
@@ -144,7 +144,7 @@ def main() -> int:
     summary["holdout_v2_questions"], summary["holdout_v2_passed"] = len(ho2), int(ho2["pass"].sum())
     summary["holdout_recorded_before_fixes"] = {"v1": "8/15 (53%)", "v2": "9/13 (69%)"}
     print("HOLDOUT2 failures:"); print(ho2[~ho2["pass"]][["question", "expected", "got"]].to_string())
-    (out / "assistant_eval_summary.json").write_text(json.dumps(summary, indent=2))
+    (out / "assistant_eval_summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
     print(json.dumps(summary, indent=2)); print(df[~df["pass"]][["question", "expected", "status", "answer"]].to_string())
     print("HOLDOUT failures:"); print(ho[~ho["pass"]][["question", "expected", "got"]].to_string())
     return 0 if summary["passed"] == summary["questions"] else 1

@@ -100,7 +100,7 @@ def main():
           f"{(~loaded).sum()} intentionally not loaded (3 constants, 3 undocumented rate fields).", "",
           "fact = gold.fact_workforce_snapshot. Spreadsheet version: `Source_to_Target_Mapping.xlsx`.", "", df.drop(columns=["Provenance"]).to_markdown(index=False),
           "", "## Derived fields", "", derived.to_markdown(index=False)]
-    (out / "Source_to_Target_Mapping.md").write_text("\n".join(md))
+    (out / "Source_to_Target_Mapping.md").write_text("\n".join(md), encoding="utf-8")
     print(f"STTM: {len(df)} rows, {loaded.sum()} loaded with verified types, {(~loaded).sum()} not loaded")
 
 

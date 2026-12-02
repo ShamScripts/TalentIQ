@@ -29,7 +29,7 @@ assert res.returncode == 0
 # ## 2. Bronze ingestion manifest (provenance and hash verification)
 
 # %%
-manifest = json.loads((ROOT / "data/bronze/_manifest.json").read_text())
+manifest = json.loads((ROOT / "data/bronze/_manifest.json").read_text(encoding="utf-8"))
 print(json.dumps({k: v for k, v in manifest.items() if k != "extracts"}, indent=2))
 pd.DataFrame(manifest["extracts"]).T
 

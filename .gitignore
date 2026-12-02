@@ -7,3 +7,6 @@ config.yaml
 warehouse/*.duckdb.wal
 logs/
 .pytest_cache/
+12_Final_Submission/TalentIQ_Submission/
+12_Final_Submission/TalentIQ_Submission.zip
+_sync/

@@ -12,12 +12,12 @@ def fetch(uri):
     f = CACHE / (url.replace("/", "_").replace(":", ""))
     if not f.exists():
         f.write_bytes(urllib.request.urlopen(url).read())
-    return Resource.from_contents(json.loads(f.read_text()), default_specification=DRAFT7)
+    return Resource.from_contents(json.loads(f.read_text(encoding="utf-8")), default_specification=DRAFT7)
 
 registry = Registry(retrieve=fetch)
 root = Path(sys.argv[1]); errors = 0; n = 0
 for p in sorted(root.rglob("*.json")):
-    doc = json.loads(p.read_text())
+    doc = json.loads(p.read_text(encoding="utf-8"))
     if "$schema" not in doc: continue
     schema = fetch(doc["$schema"]).contents
     V = Draft202012Validator if "2020-12" in schema.get("$schema", "") else Draft7Validator

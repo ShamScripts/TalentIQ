@@ -83,7 +83,7 @@ def sql_output(name: str) -> pd.DataFrame:
 
 
 def ml_metrics() -> dict:
-    return json.loads((ML / "ml_metrics.json").read_text())
+    return json.loads((ML / "ml_metrics.json").read_text(encoding="utf-8"))
 
 
 def ml_csv(name: str) -> pd.DataFrame:
@@ -91,11 +91,11 @@ def ml_csv(name: str) -> pd.DataFrame:
 
 
 def insights() -> list[dict]:
-    return json.loads((ROOT / "08_AI_Insights/insights.json").read_text())["insights"]
+    return json.loads((ROOT / "08_AI_Insights/insights.json").read_text(encoding="utf-8"))["insights"]
 
 
 def manifest() -> dict:
-    return json.loads((ROOT / "data/bronze/_manifest.json").read_text())
+    return json.loads((ROOT / "data/bronze/_manifest.json").read_text(encoding="utf-8"))
 
 
 def training_demo(level: str = "programme") -> pd.DataFrame:

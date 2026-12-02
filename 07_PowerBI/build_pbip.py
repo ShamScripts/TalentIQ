@@ -86,16 +86,16 @@ def col_type(s: pd.Series) -> tuple[str, str, str | None]:
 def build_model(base: Path, data_folder: str) -> None:
     d = base / "TalentIQ.SemanticModel"
     (d / "definition/tables").mkdir(parents=True)
-    (d / "definition.pbism").write_text(json.dumps({"version": "4.0", "settings": {}}, indent=2))
-    (d / "definition/database.tmdl").write_text("database\n\tcompatibilityLevel: 1567\n")
+    (d / "definition.pbism").write_text(json.dumps({"version": "4.0", "settings": {}}, indent=2), encoding="utf-8")
+    (d / "definition/database.tmdl").write_text("database\n\tcompatibilityLevel: 1567\n", encoding="utf-8")
     model = ["model Model", "\tculture: en-US", "\tdefaultPowerBIDataSourceVersion: powerBI_V3",
              "\tsourceQueryCulture: en-US", "\tdataAccessOptions", "\t\tlegacyRedirects", "\t\treturnErrorValuesAsNull", ""]
     model += [f"ref table {t}" for t in TABLES] + ["", "ref expression DataFolder", ""]
-    (d / "definition/model.tmdl").write_text("\n".join(model))
+    (d / "definition/model.tmdl").write_text("\n".join(model), encoding="utf-8")
     folder = data_folder.replace('"', '""')
     (d / "definition/expressions.tmdl").write_text(
         f'expression DataFolder = "{folder}" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]\n'
-        f"\tlineageTag: {tag('expr', 'DataFolder')}\n\n\tannotation PBI_ResultType = Text\n")
+        f"\tlineageTag: {tag('expr', 'DataFolder')}\n\n\tannotation PBI_ResultType = Text\n", encoding="utf-8")
     for t in TABLES:
         df = pd.read_csv(GOLD / f"{t}.csv")
         lines = [f"table {t}", f"\tlineageTag: {tag(t)}", ""]
@@ -127,11 +127,11 @@ def build_model(base: Path, data_folder: str) -> None:
             "    Typed",
         ]
         lines += [f"\tpartition {t} = m", "\t\tmode: import", "\t\tsource ="] + [f"\t\t\t\t{x}" for x in m] + [""]
-        (d / f"definition/tables/{t}.tmdl").write_text("\n".join(lines))
+        (d / f"definition/tables/{t}.tmdl").write_text("\n".join(lines), encoding="utf-8")
     rel = []
     for f, k, dim in RELATIONSHIPS:
         rel += [f"relationship {tag('rel', f, k)}", f"\tfromColumn: {f}.{k}", f"\ttoColumn: {dim}.{k}", ""]
-    (d / "definition/relationships.tmdl").write_text("\n".join(rel))
+    (d / "definition/relationships.tmdl").write_text("\n".join(rel), encoding="utf-8")
 
 
 # ---------------- Report (PBIR) ----------------
@@ -219,8 +219,8 @@ class Page:
 def build_report(base: Path) -> None:
     d = base / "TalentIQ.Report"
     (d / "definition/pages").mkdir(parents=True)
-    (d / "definition.pbir").write_text(json.dumps({"version": "4.0", "datasetReference": {"byPath": {"path": "../TalentIQ.SemanticModel"}}}, indent=2))
-    (d / "definition/version.json").write_text(json.dumps({"$schema": f"{SCH}/versionMetadata/1.0.0/schema.json", "version": "2.0.0"}, indent=2))
+    (d / "definition.pbir").write_text(json.dumps({"version": "4.0", "datasetReference": {"byPath": {"path": "../TalentIQ.SemanticModel"}}}, indent=2), encoding="utf-8")
+    (d / "definition/version.json").write_text(json.dumps({"$schema": f"{SCH}/versionMetadata/1.0.0/schema.json", "version": "2.0.0"}, indent=2), encoding="utf-8")
     res = d / "StaticResources/RegisteredResources"; res.mkdir(parents=True)
     shutil.copy(ROOT / "07_PowerBI/TalentIQ_Theme.json", res / "TalentIQ_Theme.json")
     (d / "definition/report.json").write_text(json.dumps({
@@ -229,7 +229,7 @@ def build_report(base: Path) -> None:
         "resourcePackages": [{"name": "RegisteredResources", "type": "RegisteredResources",
                               "items": [{"name": "TalentIQ_Theme.json", "path": "TalentIQ_Theme.json", "type": "CustomTheme"}]}],
         "settings": {"useStylableVisualContainerHeader": True, "defaultDrillFilterOtherVisuals": True, "allowChangeFilterTypes": True,
-                     "useEnhancedTooltips": True}}, indent=2))
+                     "useEnhancedTooltips": True}}, indent=2), encoding="utf-8")
 
     pages = []
     p = Page("p1_overview", "Executive Workforce Overview"); pages.append(p)
@@ -328,12 +328,12 @@ def build_report(base: Path) -> None:
         pd_ = d / "definition/pages" / pg.pid
         (pd_ / "visuals").mkdir(parents=True)
         (pd_ / "page.json").write_text(json.dumps({"$schema": f"{SCH}/page/2.0.0/schema.json", "name": pg.pid, "displayName": pg.name,
-                                                   "displayOption": "FitToPage", "height": 720, "width": 1280}, indent=2))
+                                                   "displayOption": "FitToPage", "height": 720, "width": 1280}, indent=2), encoding="utf-8")
         for v in pg.visuals:
             vd = pd_ / "visuals" / v["name"]; vd.mkdir()
-            (vd / "visual.json").write_text(json.dumps(v, indent=2))
+            (vd / "visual.json").write_text(json.dumps(v, indent=2), encoding="utf-8")
     (d / "definition/pages/pages.json").write_text(json.dumps({"$schema": f"{SCH}/pagesMetadata/1.0.0/schema.json",
-                                                               "pageOrder": [p.pid for p in pages], "activePageName": pages[0].pid}, indent=2))
+                                                               "pageOrder": [p.pid for p in pages], "activePageName": pages[0].pid}, indent=2), encoding="utf-8")
 
 
 def main():
@@ -342,8 +342,8 @@ def main():
         shutil.rmtree(OUT)
     OUT.mkdir(parents=True)
     (OUT / "TalentIQ.pbip").write_text(json.dumps({"version": "1.0", "artifacts": [{"report": {"path": "TalentIQ.Report"}}],
-                                                   "settings": {"enableAutoRecovery": True}}, indent=2))
-    (OUT / ".gitignore").write_text("**/.pbi/localSettings.json\n**/.pbi/cache.abf\n")
+                                                   "settings": {"enableAutoRecovery": True}}, indent=2), encoding="utf-8")
+    (OUT / ".gitignore").write_text("**/.pbi/localSettings.json\n**/.pbi/cache.abf\n", encoding="utf-8")
     build_model(OUT, data_folder)
     build_report(OUT)
     n = sum(1 for _ in OUT.rglob("visual.json"))

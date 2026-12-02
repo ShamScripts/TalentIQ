@@ -98,7 +98,7 @@ def tool_metric_by(metric: str, by: str | None = None, filters: dict | None = No
 
 
 def tool_model_performance() -> ToolResult:
-    m = json.loads((ML / "ml_metrics.json").read_text())
+    m = json.loads((ML / "ml_metrics.json").read_text(encoding="utf-8"))
     t = m["test"]["selected_threshold_F2"]
     df = pd.DataFrame([{"model": m["selected_model"], "test_roc_auc": round(t["roc_auc"], 3), "test_pr_auc": round(t["pr_auc"], 3),
                         "baseline_pr_auc": round(m["test"]["dummy_baseline"]["pr_auc"], 3), "threshold": t["threshold"],
@@ -124,7 +124,7 @@ def tool_training_demo(by: str = "programme") -> ToolResult:
 
 
 def tool_recommendations() -> ToolResult:
-    ins = json.loads((ROOT / "08_AI_Insights/insights.json").read_text())["insights"]
+    ins = json.loads((ROOT / "08_AI_Insights/insights.json").read_text(encoding="utf-8"))["insights"]
     df = pd.DataFrame([{"id": i["id"], "title": i["title"], "text": i["text"]} for i in ins if i["type"] == "recommendation"])
     return ToolResult("recommendations", {}, None, df, "Evidence-linked hypotheses to pilot, not measured effects.")
 

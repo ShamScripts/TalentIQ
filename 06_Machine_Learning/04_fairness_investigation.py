@@ -14,7 +14,7 @@ import viz_style as vs; vs.apply()
 import matplotlib.pyplot as plt
 base = pd.read_parquet("data/silver/employee_model_base.parquet")
 risk = pd.read_csv("06_Machine_Learning/artifacts/retention_risk_scores_oof.csv")
-m = json.loads(Path("06_Machine_Learning/ml_metrics.json").read_text())
+m = json.loads(Path("06_Machine_Learning/ml_metrics.json").read_text(encoding="utf-8"))
 THR = m["threshold"]["selected_F2_oof_dev"]
 df = base.merge(risk[["employee_number", "risk_probability"]], on="employee_number")
 df["age_band"] = pd.cut(df.age, [17, 29, 39, 49, 99], labels=["18-29", "30-39", "40-49", "50+"]).astype(str)
@@ -81,7 +81,7 @@ trade = pd.DataFrame(trade); trade
 # %%
 summary = {"threshold": THR, "by_age_band": rec.to_dict("records"), "leaver_profile": prof.reset_index().to_dict("records"),
            "threshold_tradeoff": trade.to_dict("records")}
-Path("06_Machine_Learning/fairness_age_investigation.json").write_text(json.dumps(summary, indent=2, default=float))
+Path("06_Machine_Learning/fairness_age_investigation.json").write_text(json.dumps(summary, indent=2, default=float), encoding="utf-8")
 print("saved fairness_age_investigation.json")
 
 # %% [markdown]

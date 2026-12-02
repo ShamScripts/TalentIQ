@@ -2,7 +2,8 @@
 Usage: python tools/verify_powerbi_export.py 07_PowerBI/exports/TalentIQ_report.pdf [--sales 20.6] [--overtime 30.5]
 Writes 07_PowerBI/exports/page-N.png and 07_PowerBI/verification.json. Status is 'verified' only if every expected
 value is found on its page and the user-reported slicer checks match SQL."""
-import argparse, json, re, subprocess
+import argparse, json
+import pymupdf  # cross-platform PDF rendering/text (no Poppler needed on Windows)
 from pathlib import Path
 import pandas as pd
 
@@ -23,9 +24,12 @@ SQL_OT = float(q("q05_attrition_by_overtime_travel").groupby("overtime").apply(l
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("pdf"); ap.add_argument("--sales", type=float); ap.add_argument("--overtime", type=float)
     a = ap.parse_args(); pdf = Path(a.pdf); out = pdf.parent
-    subprocess.run(["pdftoppm", "-png", "-r", "110", str(pdf), str(out / "page")], check=True)
+    doc = pymupdf.open(pdf)
+    text = []
+    for i, page in enumerate(doc, start=1):
+        page.get_pixmap(dpi=110).save(str(out / f"page-{i:02d}.png"))
+        text.append(page.get_text())
     pages = sorted(out.glob("page-*.png"))
-    text = subprocess.run(["pdftotext", "-layout", str(pdf), "-"], capture_output=True, text=True, check=True).stdout.split("\f")
     checks = []
     for pg, vals in EXPECT.items():
         t = text[pg - 1] if pg - 1 < len(text) else ""
@@ -37,9 +41,9 @@ def main():
     if a.overtime is not None:
         slicer.append({"check": "Overtime = Yes attrition", "reported": a.overtime, "sql": round(SQL_OT, 1), "match": abs(a.overtime - SQL_OT) < 0.06})
     ok = len(pages) >= 6 and all(c["found"] for c in checks) and len(slicer) == 2 and all(s["match"] for s in slicer)
-    res = {"status": "verified" if ok else "failed", "pdf": str(pdf.relative_to(ROOT)), "pages": len(pages), "value_checks": checks,
+    res = {"status": "verified" if ok else "failed", "pdf": str(pdf), "pages": len(pages), "value_checks": checks,
            "slicer_checks": slicer, "note": "Values read from the Power BI Desktop PDF export; slicer values reported by the user from Desktop."}
-    (ROOT / "07_PowerBI/verification.json").write_text(json.dumps(res, indent=2))
+    (ROOT / "07_PowerBI/verification.json").write_text(json.dumps(res, indent=2), encoding="utf-8")
     print(json.dumps({k: v for k, v in res.items() if k != "value_checks"}, indent=2))
     print("missing:", [c for c in checks if not c["found"]])
 

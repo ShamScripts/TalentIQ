@@ -19,7 +19,7 @@ action** (not proven interventions, since the data cannot measure intervention e
 | Mandatory task (brief) | TalentIQ implementation |
 |---|---|
 | Create employee analytics warehouse | DuckDB Bronze/Silver/Gold, star schema with 6 dimensions and 2 facts, 28 executed data-quality checks |
-| Analyze workforce trends | 16 SQL analytics queries and an executed EDA notebook (department, role, tenure, promotion, pay, overtime, satisfaction, training) |
+| Analyze workforce trends | 20 SQL analytics queries and 4 executed notebooks, including EDA (department, role, tenure, promotion, pay, overtime, satisfaction, training) |
 | Develop attrition risk model | Logistic regression selected over dummy, random forest and LightGBM; held-out test, calibration, explainability, fairness audit |
 | Build CHRO dashboard | Native Power BI project (PBIP): 10 tables, 15 relationships, 27 DAX measures, 6 pages; report definition schema-valid. Desktop open/refresh verification recorded in the compliance tracker |
 | ML: attrition prediction, retention risk scoring | Out-of-fold probabilities and Low/Medium/High bands for all 1,470 employees |

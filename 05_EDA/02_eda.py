@@ -176,7 +176,7 @@ sql = pd.read_csv("04_SQL_Analytics/output/q02_attrition_by_department.csv").set
 py = dept.set_index("department").rate
 assert (sql.sort_index() - py.sort_index()).abs().max() < 0.01, "Python and SQL disagree"
 print("Department attrition rates reconcile between SQL and Python (max diff < 0.01 pp).")
-(ROOT / "05_EDA/eda_summary.json").write_text(json.dumps(summary, indent=2, default=str))
+(ROOT / "05_EDA/eda_summary.json").write_text(json.dumps(summary, indent=2, default=str), encoding="utf-8")
 print("saved 05_EDA/eda_summary.json and", len(list(FIG.glob('*.png'))), "figures")
 
 # %% [markdown]

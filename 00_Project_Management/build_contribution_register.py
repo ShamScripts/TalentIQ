@@ -7,7 +7,7 @@ from openpyxl import load_workbook
 from openpyxl.styles import Alignment, Font, PatternFill
 
 ROOT = Path(__file__).resolve().parents[1]
-TEAM = json.loads((ROOT / "00_Project_Management/team.json").read_text())
+TEAM = json.loads((ROOT / "00_Project_Management/team.json").read_text(encoding="utf-8"))
 NAMES = [m["name"] for m in TEAM["members"]]
 AI = "Claude (AI, authorised by programme)"
 WS = [
@@ -64,6 +64,11 @@ note = pd.DataFrame([
     ("Presentation balance", "Proposed: " + ", ".join(f"{n} {int((alloc['Proposed presenter'] == n).sum())} slides" for n in NAMES) + "; slides 2 and 20 shared."),
 ], columns=["Item", "Detail"])
 out = ROOT / "00_Project_Management/Contribution_Register.xlsx"
+import sys as _sys
+(ROOT / "11_Presentation/build/presenters.json").write_text(json.dumps({int(r.Slide): r._3 for r in alloc.itertuples()}, indent=1), encoding="utf-8")
+if out.exists() and "--force" not in _sys.argv:
+    print("Contribution_Register.xlsx exists: not overwritten (it may contain human review entries). Use --force only to rebuild an empty register.")
+    raise SystemExit(0)
 with pd.ExcelWriter(out) as w:
     reg.to_excel(w, sheet_name="Contribution_Register", index=False)
     alloc.to_excel(w, sheet_name="Presentation_Allocation", index=False)
@@ -80,5 +85,5 @@ for ws in wb:
                 c.fill = PatternFill("solid", fgColor="FFF2CC")
     ws.freeze_panes = "B2"
 wb.save(out)
-(ROOT / "11_Presentation/build/presenters.json").write_text(json.dumps({int(r.Slide): r._3 for r in alloc.itertuples()}, indent=1))
+(ROOT / "11_Presentation/build/presenters.json").write_text(json.dumps({int(r.Slide): r._3 for r in alloc.itertuples()}, indent=1), encoding="utf-8")
 print(alloc["Proposed presenter"].value_counts().to_dict())

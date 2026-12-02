@@ -33,8 +33,8 @@ def pct(x: float, d: int = 1) -> str:
 def build_facts() -> dict[str, str]:
     q = lambda n: pd.read_csv(SQL / f"{n}.csv")
     k = q("q01_headline_kpis").iloc[0]
-    m = json.loads((ROOT / "06_Machine_Learning/ml_metrics.json").read_text())
-    e = json.loads((ROOT / "05_EDA/eda_summary.json").read_text())
+    m = json.loads((ROOT / "06_Machine_Learning/ml_metrics.json").read_text(encoding="utf-8"))
+    e = json.loads((ROOT / "05_EDA/eda_summary.json").read_text(encoding="utf-8"))
     f: dict[str, str] = {
         "headcount": f"{int(k.headcount):,}", "leavers": f"{int(k.leavers)}", "attrition_rate": pct(k.attrition_rate_pct),
         "satisfaction_index": f"{k.avg_satisfaction_index:.2f}", "pct_job_satisfied": pct(k.pct_job_satisfied),
@@ -196,13 +196,13 @@ def deterministic_summary(facts: dict) -> str:
 
 def main() -> int:
     facts = build_facts()
-    (OUT / "facts.json").write_text(json.dumps(facts, indent=2))
+    (OUT / "facts.json").write_text(json.dumps(facts, indent=2), encoding="utf-8")
     errors = validate(facts)
     if errors:
         print("VALIDATION FAILED"); print("\n".join(errors)); return 1
     rendered = [{**{k: v for k, v in i.items() if k != "text"}, "text": render(i, facts)} for i in INSIGHTS]
     (OUT / "insights.json").write_text(json.dumps({"generated_by": "Claude Opus 5.5 (Anthropic), drafted from facts.json during development; "
-                                                   "numbers bound to facts and machine-verified", "insights": rendered}, indent=2))
+                                                   "numbers bound to facts and machine-verified", "insights": rendered}, indent=2), encoding="utf-8")
     lines = ["# TalentIQ AI-generated insights (grounded)", "",
              "**How these were produced.** Narrative drafted by an AI model (Claude Opus 5.5, Anthropic) from `facts.json`, a file of verified "
              "aggregate metrics produced by the SQL and ML pipelines. Every number is bound to a fact placeholder and re-checked by "
@@ -218,7 +218,7 @@ def main() -> int:
     for qq in qa:
         a = answer(qq, facts)
         lines += [f"**Q: {qq}**  ", f"*{a['status']}* {('(sources: ' + ', '.join(a['sources']) + ')') if a.get('sources') else ''}  ", a["answer"], ""]
-    (OUT / "AI_Insights_Report.md").write_text("\n".join(lines))
+    (OUT / "AI_Insights_Report.md").write_text("\n".join(lines), encoding="utf-8")
     print(f"facts: {len(facts)} | insights: {len(rendered)} validated OK | Q&A examples: {len(qa)}")
     return 0
 

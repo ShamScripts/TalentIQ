@@ -1,4 +1,4 @@
-// TalentIQ final presentation (18 slides). Data from deck_data.json (generated from executed evidence).
+// TalentIQ final presentation (20 slides). Data from deck_data.json (generated from executed evidence).
 // Run from repo root: node 11_Presentation/build/build_deck.js
 const pptxgen = require("pptxgenjs");
 const fs = require("fs");
@@ -111,26 +111,32 @@ s.addTable(scope.map((r, i) => r.map(c => ({ text: c, options: { bold: i == 0, c
 // 5 Dataset
 sec("Data and engineering");
 s = content("Data and engineering", "Dataset and provenance",
-  "Suggested speaker: Jessica. Emphasise honesty: fictional data, one snapshot, logical split into source extracts from one file. HRDataset was rejected (no-derivatives licence). No employer data used.");
+  "Emphasise honesty: fictional IBM data, one snapshot, logical split into source extracts from one file; HRDataset was rejected (no-derivatives licence); no employer data used. Then separate the synthetic training module clearly: generated outcomes that demonstrate a KPI the IBM data cannot measure, kept in its own schema and never used by the model.");
 stat(s, 0.5, 1.2, 2.1, "1,470", "employees (one undated snapshot)");
 stat(s, 2.75, 1.2, 2.1, "35", "fields, 0 missing values");
 stat(s, 5.0, 1.2, 2.1, F.attrition_rate + "%", "recorded attrition (237 leavers)", HEX.orange);
 stat(s, 7.25, 1.2, 2.25, "ODbL", "IBM GitHub; SHA-256 verified", HEX.teal);
-bullets(s, ["IBM HR Analytics Attrition & Performance: fictional data created by IBM data scientists, not real employees",
-            "Split into 6 logical extracts (HRMS, payroll, performance reviews, engagement survey, training, exit) from one common file, disclosed",
-            "Gaps stated, not filled: no dates (no annual turnover), no training outcomes, no market pay benchmark",
-            "No synthetic records and no confidential employer data"], { x: 0.5, y: 2.65, w: 9.0, h: 2.4 });
+txt(s, "Original IBM dataset (observed)", { x: 0.5, y: 2.6, w: 5.6, h: 0.35, fontSize: 14, bold: true, color: HEX.navy });
+bullets(s, ["Fictional data created by IBM data scientists, not real employees; no employer data used",
+            "Split into 6 logical extracts (HRMS, payroll, reviews, survey, training, exit) from one common file, disclosed",
+            "Gaps stated: no dates (no annual turnover), no training outcomes, no market pay benchmark",
+            "Used for every KPI, the model and all findings"], { x: 0.5, y: 2.95, w: 5.6, h: 2.15, fontSize: 13 });
+card(s, 6.35, 2.6, 3.15, 2.45, "FBE9D7");
+txt(s, "Separate SYNTHETIC module", { x: 6.5, y: 2.7, w: 2.9, h: 0.35, fontSize: 14, bold: true, color: HEX.orange });
+txt(s, [{ text: "Training-effectiveness demo only: " + D.td.enrolments.toLocaleString("en-US") + " generated enrolments, 8 programmes.", options: { breakLine: true } },
+        { text: "Own schema (demo), labelled everywhere, never used by the model or findings.", options: { breakLine: true } },
+        { text: "Only real input: each employee's training count." }], { x: 6.5, y: 3.1, w: 2.9, h: 1.9, fontSize: 12, paraSpaceAfter: 4 });
 
 // 6 Architecture
 s = content("Data and engineering", "Implemented architecture",
-  "Suggested speaker: Jessica. Local medallion architecture in Python, DuckDB and Parquet. Fabric was the preferred target but access was not verified on a non-employer tenant, so the local fallback is what is implemented and diagrammed.");
+  "Suggested speaker: Jessica. Local medallion architecture in Python, DuckDB and Parquet. Walk left to right: hash-gated source, Bronze, Silver with the DQ gate, Gold star schema plus the separate synthetic demo schema, ML, then Power BI, the Streamlit app and the assistant. Fabric was the preferred target but no eligible non-employer account was available, so the local implementation is what is diagrammed.");
 img(s, "03_Data_Modelling/diagrams/01_architecture.png", 0.4, 1.05, 9.2, 3.3);
-txt(s, "Medallion layers in DuckDB + Parquet, driven by one reproducible command (python run_all.py). Microsoft Fabric: not used in v1.0 (access unverified).",
+txt(s, "Bronze, Silver, Gold in DuckDB + Parquet; 20 SQL queries; Power BI (6 pages); Streamlit (8 modules); separate synthetic demo schema. One command rebuilds it: python run_all.py. Microsoft Fabric: not implemented.",
     { x: 0.5, y: 4.5, w: 9.0, h: 0.6, fontSize: 13, color: HEX.muted });
 
 // 7 Data flow
 s = content("Data and engineering", "Data flow: sources to outputs",
-  "Suggested speaker: Jessica. Trace one field, e.g. OverTime: Bronze HRMS extract, Silver trim and validate, Gold work-pattern dimension, then DAX and the model.");
+  "Trace one field, e.g. OverTime: Bronze HRMS extract, Silver trim and validate, Gold work-pattern dimension, then DAX, the app and the model. Point out the orange branch: the synthetic generator reads only the real training count and joins back by employee and department keys.");
 img(s, "03_Data_Modelling/diagrams/02_data_flow.png", 1.6, 1.0, 6.8, 4.15);
 
 // 8 DQ
@@ -146,11 +152,14 @@ bullets(s, ["Reconciliation: row counts across all layers; leavers and payroll t
             "Issues handled: 3 constant columns dropped; 3 undocumented rate fields excluded; coded values decoded"], { x: 3.8, y: 1.2, w: 5.7, h: 3.7 });
 
 // 9 Model
-s = content("Data and engineering", "Dimensional model: one star, two facts",
-  "Suggested speaker: Jessica. Grain: one row per employee in the snapshot. No date dimension, because inventing dates would fabricate history. The risk fact shares conformed dimensions so slicers filter both.");
+s = content("Data and engineering", "Dimensional model: star schema plus demo tables",
+  "Suggested speaker: Jessica. Grain: one row per employee in the snapshot. No date dimension, because inventing dates would fabricate history. The risk fact shares conformed dimensions so slicers filter both. The synthetic demo tables sit in their own schema: one row per programme and one row per enrolment, linked to the employee and department dimensions only.");
 img(s, "03_Data_Modelling/diagrams/03_star_schema.png", 0.4, 1.0, 6.3, 3.85);
-bullets(s, ["Grain: 1 row per employee", "6 dimensions incl. junk work-pattern", "fact_workforce_snapshot", "fact_retention_risk (out-of-fold scores)", "No date dimension: source has no dates"],
-        { x: 6.9, y: 1.2, w: 2.6, h: 3.6, fontSize: 13 });
+txt(s, "gold (observed)", { x: 6.9, y: 1.1, w: 2.6, h: 0.3, fontSize: 13, bold: true, color: HEX.teal });
+bullets(s, ["6 dimensions incl. junk work-pattern", "2 facts, grain 1 row per employee", "No date dimension: no dates in source"], { x: 6.9, y: 1.4, w: 2.6, h: 1.5, fontSize: 12 });
+txt(s, "demo (SYNTHETIC)", { x: 6.9, y: 2.95, w: 2.6, h: 0.3, fontSize: 13, bold: true, color: HEX.orange });
+bullets(s, ["dim_training_programme: 1 row per programme (8)", "fact_training_enrolment: 1 row per enrolment (" + D.td.enrolments.toLocaleString("en-US") + ")",
+            "Links to dim_employee, dim_department, programme"], { x: 6.9, y: 3.25, w: 2.6, h: 1.7, fontSize: 12 });
 
 // 10 EDA
 sec("Analysis and modelling");
@@ -224,19 +233,19 @@ s.addChart(pres.charts.BAR, [{ name: "Importance", labels: imp.map(r => r[0].rep
 // 15 Power BI
 sec("Dashboard and AI");
 s = content("Dashboard and AI", "CHRO dashboard in Power BI",
-  "Suggested speaker: Jessica. Live demo from Power BI Desktop. Show slicers filtering both facts, the KPI definitions panel and the risk page's model card. Every card reconciles to the SQL headline query.");
+  (PBI_OK ? "Live demo from Power BI Desktop. Show slicers filtering both facts, the KPI definitions panel and the risk page model card. KPI cards were reconciled to SQL (see 07_PowerBI/verification.json)." : "Walk the six pages. State the status plainly: the report definition is schema-valid, and the Desktop refresh and KPI reconciliation against SQL are still to be completed and recorded. Do not claim reconciled figures until 07_PowerBI/verification.json says verified."));
 if (PBI_PAGES.length) {
   [0, 4].forEach((k, i) => { if (PBI_PAGES[k]) img(s, path.join(PBI_DIR, PBI_PAGES[k]), 0.5 + i * 4.6, 1.1, 4.4, 2.6); });
-  txt(s, "Genuine exports from Power BI Desktop: 6 pages, 27 DAX measures; KPIs reconciled to SQL (headcount 1,470; leavers 237; attrition " + F.attrition_rate + "%).",
+  txt(s, "Genuine exports from Power BI Desktop: 6 pages, 27 DAX measures" + (PBI_OK ? "; KPIs reconciled to SQL (headcount 1,470; leavers 237; attrition " + F.attrition_rate + "%)." : "; KPI reconciliation pending."),
       { x: 0.5, y: 3.95, w: 9.0, h: 0.8, fontSize: 13 });
 } else {
-const pages = [["Executive overview", "Headcount, leavers, attrition, satisfaction, high-risk share"], ["Attrition intelligence", "Role, overtime, travel, level, age band"],
-               ["Compensation & career", "Pay by level and role; internal pay position; promotion"], ["Experience & development", "Satisfaction, work-life balance, training participation"],
-               ["Predictive retention", "Risk bands, back-test, segment risk, model card"]];
-pages.forEach((p, i) => { const y = 1.15 + i * 0.78; card(s, 0.5, y, 5.2, 0.68);
-  txt(s, (i + 1) + "  " + p[0], { x: 0.65, y: y + 0.06, w: 4.9, h: 0.3, fontSize: 14, bold: true });
-  txt(s, p[1], { x: 0.65, y: y + 0.36, w: 4.9, h: 0.3, fontSize: 11, color: HEX.muted }); });
-bullets(s, ["Native Power BI project (PBIP): TMDL model, 10 tables, 15 relationships, 27 DAX measures, 6 pages incl. a labelled synthetic training page",
+const pages = [["Executive Workforce Overview", "Headcount, leavers, attrition, satisfaction, high-risk share"], ["Attrition Intelligence", "Role, overtime, travel, level, age band"],
+               ["Compensation & Career Growth", "Pay by level and role; internal pay position; promotion"], ["Employee Experience & Development", "Satisfaction, work-life balance, training participation"],
+               ["Predictive Retention Intelligence", "Risk bands, back-test, segment risk, model card"], ["Training Effectiveness (Synthetic Demo)", "Labelled synthetic completion, pass rate, learning gain"]];
+pages.forEach((p, i) => { const y = 1.1 + i * 0.66; card(s, 0.5, y, 5.2, 0.58, i == 5 ? "FBE9D7" : HEX.tint);
+  txt(s, (i + 1) + "  " + p[0], { x: 0.65, y: y + 0.04, w: 4.9, h: 0.28, fontSize: 13, bold: true, color: i == 5 ? HEX.orange : HEX.ink });
+  txt(s, p[1], { x: 0.65, y: y + 0.31, w: 4.9, h: 0.25, fontSize: 11, color: HEX.muted }); });
+bullets(s, ["Native Power BI project (PBIP): TMDL model, 10 tables, 15 relationships, 27 DAX measures, 6 pages",
             "Slicers: department, level band, overtime, tenure band",
             "Reconciliation targets from SQL: headcount 1,470, leavers 237, attrition " + F.attrition_rate + "%",
             "Status: report definition schema-valid; Desktop open, refresh and reconciliation pending"], { x: 6.0, y: 1.15, w: 3.5, h: 3.8, fontSize: 13 });
@@ -265,18 +274,20 @@ txt(s, "Assistant: guarded tools, numeric validation. Dev bank " + D.as.passed +
 
 // 17 Recommendations
 sec("Recommendations");
-s = content("Recommendations", "Recommendations and roadmap",
-  "Suggested speaker: Shambhavi for actions, Jessica for roadmap. Each action is a hypothesis to test with a comparison group, not a promised saving.");
+s = content("Recommendations", "Recommendations, status and roadmap",
+  "Suggested speaker: Shambhavi for actions, Jessica for roadmap. Each action is a hypothesis to test with a comparison group, not a promised saving. On the right, separate what is completed and tested from what is still to finish before submission and what is future work.");
 const recs = [["Workload review", "Start with entry-level staff in years 0-2 on overtime"], ["First-year experience", "30/60/90-day check-ins, buddying, career talks"],
               ["Role focus", "Sales Representatives and Laboratory Technicians: pathways, level-1 pay review"], ["Governed scores", "Aggregate bands for stay interviews; human review"]];
 recs.forEach((r, i) => { const x = 0.5 + (i % 2) * 2.65, y = 1.15 + Math.floor(i / 2) * 1.9; card(s, x, y, 2.5, 1.75);
   txt(s, r[0], { x: x + 0.15, y: y + 0.12, w: 2.2, h: 0.45, fontSize: 15, bold: true, color: HEX.teal, fontFace: "Cambria" });
   txt(s, r[1], { x: x + 0.15, y: y + 0.6, w: 2.2, h: 1.1, fontSize: 12 }); });
-const road = [["v1.0  5 Dec", "Capstone: warehouse, model, Power BI, governance"], ["v1.1", "Public repo, Streamlit app, demo video, CI"],
-              ["v2.0", "Dated data, survival analysis, monitoring, intervention evaluation, Fabric"]];
-road.forEach((r, i) => { const y = 1.15 + i * 1.27; card(s, 5.95, y, 3.55, 1.12, i == 0 ? HEX.navy : HEX.tint);
-  txt(s, r[0], { x: 6.1, y: y + 0.1, w: 3.3, h: 0.35, fontSize: 14, bold: true, color: i == 0 ? "FFFFFF" : HEX.navy });
-  txt(s, r[1], { x: 6.1, y: y + 0.48, w: 3.3, h: 0.6, fontSize: 12, color: i == 0 ? "CFE3F0" : HEX.ink }); });
+const road = [["Completed and tested", "Warehouse, 28 DQ checks, model, risk bands, app (8 modules), assistant, synthetic training demo", HEX.navy, "FFFFFF", "CFE3F0"],
+              ["To finish before submission", (PBI_OK ? "" : "Power BI Desktop verification; ") + "team reviews, rehearsal, registration check", "FBE9D7", HEX.orange, HEX.ink],
+              ["Portfolio v1.1 (after submission)", "Private repo + CI on Windows, demo video, public release after approval", HEX.tint, HEX.navy, HEX.ink],
+              ["Future v2.0", "Dated data, survival analysis, monitoring, intervention evaluation, Fabric, live LLM evaluation", HEX.tint, HEX.navy, HEX.ink]];
+road.forEach((r, i) => { const y = 1.1 + i * 0.98; card(s, 5.95, y, 3.55, 0.88, r[2]);
+  txt(s, r[0], { x: 6.1, y: y + 0.06, w: 3.3, h: 0.28, fontSize: 13, bold: true, color: r[3] });
+  txt(s, r[1], { x: 6.1, y: y + 0.35, w: 3.3, h: 0.5, fontSize: 11, color: r[4] }); });
 
 // 18 Conclusion
 s = pres.addSlide({ masterName: "DARK", sectionTitle: "Recommendations" });

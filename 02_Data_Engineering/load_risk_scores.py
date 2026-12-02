@@ -4,7 +4,7 @@ from pathlib import Path
 import duckdb
 ROOT = Path(__file__).resolve().parents[1]; os.chdir(ROOT)
 con = duckdb.connect("warehouse/talentiq.duckdb")
-text = (ROOT / "04_SQL_Analytics/06_load_risk.sql").read_text()
+text = (ROOT / "04_SQL_Analytics/06_load_risk.sql").read_text(encoding="utf-8")
 parts = re.split(r"^-- name:\s*(\w+)\s*$", text, flags=re.M)
 con.execute(parts[0])
 out = ROOT / "04_SQL_Analytics/output"

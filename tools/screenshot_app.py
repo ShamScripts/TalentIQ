@@ -7,7 +7,9 @@ PAGES = [("", "01_executive_overview"), ("page_workforce", "02_workforce_analyti
          ("page_comp", "04_compensation_career"), ("page_experience", "05_experience_learning"), ("page_risk", "06_predictive_retention"),
          ("page_assistant", "07_ai_assistant"), ("page_governance", "08_governance")]
 with sync_playwright() as p:
-    b = p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox"])
+    import os
+    chrome = os.environ.get("CHROME_PATH")
+    b = p.chromium.launch(executable_path=chrome, args=["--no-sandbox"]) if chrome else p.chromium.launch(channel="chrome")
     pg = b.new_page(viewport={"width": 1440, "height": 2400}, device_scale_factor=1)
     for path, name in PAGES:
         pg.goto(f"http://localhost:8501/{path}", wait_until="networkidle")

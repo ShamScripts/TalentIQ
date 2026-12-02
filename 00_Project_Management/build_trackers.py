@@ -7,10 +7,10 @@ from openpyxl import load_workbook
 from openpyxl.styles import Alignment, Font, PatternFill
 
 ROOT = Path(__file__).resolve().parents[1]
-F = json.loads((ROOT / "08_AI_Insights/facts.json").read_text())
+F = json.loads((ROOT / "08_AI_Insights/facts.json").read_text(encoding="utf-8"))
 DQ = pd.read_csv(ROOT / "04_SQL_Analytics/output/dq_results.csv")
 TD = pd.read_csv(ROOT / "04_SQL_Analytics/output/q17_training_demo_dq.csv")
-PBI = json.loads((ROOT / "07_PowerBI/verification.json").read_text()) if (ROOT / "07_PowerBI/verification.json").exists() else {"status": "not opened"}
+PBI = json.loads((ROOT / "07_PowerBI/verification.json").read_text(encoding="utf-8")) if (ROOT / "07_PowerBI/verification.json").exists() else {"status": "not opened"}
 pbi_status = "Verified" if PBI.get("status") == "verified" else "Blocked: not opened/refreshed in Power BI Desktop"
 V, P = "Verified", "Partially verified"
 C = ["ID", "Category", "Requirement (official, Project 9 / p.11)", "Actual implementation", "Artifact location", "Verification method", "Test result", "Status", "Remaining limitation"]
@@ -25,7 +25,7 @@ M = [
  ("D08", "Deliverable", "Python Notebooks", "4 executed notebooks (engineering, EDA, ML, fairness)", "02_Data_Engineering, 05_EDA, 06_Machine_Learning *.ipynb", "Executed headlessly in run_all.py", "Executed without errors", V, ""),
  ("D09", "Deliverable", "ML Evaluation Report", "Held-out metrics, CIs, calibration, thresholds, risk bands, explainability, fairness investigation", "10_Documentation/04_ML_Evaluation_Report.md", "Numbers generated from ml_metrics.json", f"ROC-AUC {F['test_auc']}, PR-AUC {F['test_prauc']}", V, "Retrospective; age 50+ recall gap"),
  ("D10", "Deliverable", "Power BI Dashboard", "PBIP: 10 tables, 15 relationships, 27 measures, 6 pages, 79 visuals", "07_PowerBI/TalentIQ/TalentIQ.pbip", "PBIR schema validation done; Desktop open/refresh/export + KPI reconciliation required", "Schema: 0 errors. Desktop: " + PBI.get("status", "not opened"), pbi_status, "Computer use disabled by organisation; needs human open/refresh/export"),
- ("D11", "Deliverable", "Final Presentation (15-20 slides)", "Editable .pptx, 18 slides, real results", "11_Presentation/TalentIQ_Final_Presentation.pptx", "Slide count, OOXML validation, rendered visual QA", "18 slides; validation passed", P, "Power BI screenshots pending D10"),
+ ("D11", "Deliverable", "Final Presentation (15-20 slides)", "Editable .pptx, 20 slides, real results", "11_Presentation/TalentIQ_Final_Presentation.pptx", "Slide count, OOXML validation, rendered visual QA", "20 slides; validation passed", P, "Power BI screenshots pending D10"),
  ("D12", "Deliverable", "Executive Summary (2 pages)", "docx + pdf", "12_Final_Submission/TalentIQ_Executive_Summary.*", "Rendered page count", "2 pages", V, "Will be regenerated after D10"),
  ("D13", "Deliverable", "Business Recommendations & Future Roadmap", "Evidence-linked actions, roadmap v1.0-v2.0", "10_Documentation/05_Business_Recommendations_and_Roadmap.md", "Each action linked to insight IDs (validator)", "Pass", V, "Actions are hypotheses, not measured effects"),
  ("K1", "KPI", "Attrition Rate", "Leavers / headcount (snapshot)", "SQL q01; DAX Attrition Rate; app", "SQL = Python = Gold CSV reconciliation test", f"{F['attrition_rate']}%", V, "Snapshot proportion, not annual"),

@@ -86,7 +86,7 @@ def main() -> int:
             "enrolments": len(enr), "employees_with_enrolments": int(enr.employee_number.nunique()),
             "inputs_used": ["employee_number", "department", "training_times_last_year"],
             "label": "SYNTHETIC DEMONSTRATION DATA - not observed outcomes"}
-    (DEMO / "_demo_manifest.json").write_text(json.dumps(meta, indent=2))
+    (DEMO / "_demo_manifest.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
     log.info("synthetic training demo: %s", meta)
     return 0
 

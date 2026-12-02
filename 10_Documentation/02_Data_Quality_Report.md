@@ -1,7 +1,7 @@
 # D04 Data Quality Report | TalentIQ
 
-Executed by `02_Data_Engineering/run_pipeline.py` running `04_SQL_Analytics/04_validation.sql` against DuckDB. Batch `2cf0c82b-03b3-4945-a44b-84691f0c48fe`,
-ingested 2026-12-02T14:02:08+00:00 UTC. Raw evidence: `04_SQL_Analytics/output/dq_results.csv`; negative tests in notebook 01.
+Executed by `02_Data_Engineering/run_pipeline.py` running `04_SQL_Analytics/04_validation.sql` against DuckDB. Batch `1b17b501-9074-42b8-bb52-c701cc8b5090`,
+ingested 2026-12-02T18:31:52+00:00 UTC. Raw evidence: `04_SQL_Analytics/output/dq_results.csv`; negative tests in notebook 01.
 
 ## 1. Source profile
 | Item | Value |

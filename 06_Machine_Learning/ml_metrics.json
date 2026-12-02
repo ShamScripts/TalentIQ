@@ -74,7 +74,7 @@
       "cv_pr_auc_mean": 0.5706,
       "cv_pr_auc_sd": 0.0582,
       "cv_brier_mean": 0.1049,
-      "seconds": 4.4
+      "seconds": 4.2
     },
     {
       "model": "Gradient boosting (LightGBM)",
@@ -83,7 +83,7 @@
       "cv_pr_auc_mean": 0.6173,
       "cv_pr_auc_sd": 0.0624,
       "cv_brier_mean": 0.0961,
-      "seconds": 0.8
+      "seconds": 0.9
     }
   ],
   "sensitivity_protected_attributes": {

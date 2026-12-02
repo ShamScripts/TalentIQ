@@ -6,7 +6,7 @@ PENDING = "background to be confirmed"
 
 
 def load() -> dict:
-    return json.loads((ROOT / "00_Project_Management/team.json").read_text())
+    return json.loads((ROOT / "00_Project_Management/team.json").read_text(encoding="utf-8"))
 
 
 def names() -> list[str]:

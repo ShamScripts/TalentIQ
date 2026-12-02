@@ -18,7 +18,7 @@ def convert(src: Path, dst: Path, execute: bool, cwd: Path) -> None:
         elif text:
             cells.append(nbformat.v4.new_code_cell(text))
 
-    for line in src.read_text().splitlines():
+    for line in src.read_text(encoding="utf-8").splitlines():
         if line.startswith("# %%"):
             flush(); buf = []
             kind = "md" if "[markdown]" in line else "code"

@@ -120,7 +120,7 @@ def test_llm_planner_still_guarded():
 
 def test_assistant_eval_recorded():
     import json
-    s = json.loads((ROOT / "08_AI_Insights/assistant_eval_summary.json").read_text())
+    s = json.loads((ROOT / "08_AI_Insights/assistant_eval_summary.json").read_text(encoding="utf-8"))
     assert s["passed"] == s["questions"] and s["holdout_recorded_before_fixes"]["v1"].startswith("8/15")
 
 
@@ -136,23 +136,47 @@ def test_model_loads_and_scores_outside_notebook():
 # ---------- team details (three members; pending fields must stay pending) ----------
 def test_team_pending_fields_not_invented():
     import json, re
-    team = json.loads((ROOT / "00_Project_Management/team.json").read_text())
+    team = json.loads((ROOT / "00_Project_Management/team.json").read_text(encoding="utf-8"))
     assert [m["name"] for m in team["members"]] == ["Shambhavi Jha", "Jessica Thomas", "Siddhi Mishra"]
     sid = team["members"][2]
     if not sid["background_confirmed"]:
         assert sid["background"] is None
         for p in list((ROOT / "10_Documentation").glob("*.md")) + [ROOT / "README.md"] + list((ROOT / "13_Portfolio").glob("*.md")):
-            for m in re.finditer(r"Siddhi Mishra \(([^)]*)\)", p.read_text()):
+            for m in re.finditer(r"Siddhi Mishra \(([^)]*)\)", p.read_text(encoding="utf-8")):
                 assert "to be confirmed" in m.group(1) or "pending" in m.group(1), (p, m.group(0))
 
 
 def test_presentation_allocation_balanced_and_matches_deck_notes():
     import json
     from pptx import Presentation
-    alloc = json.loads((ROOT / "11_Presentation/build/presenters.json").read_text())
+    alloc = json.loads((ROOT / "11_Presentation/build/presenters.json").read_text(encoding="utf-8"))
     deck = Presentation(ROOT / "11_Presentation/TalentIQ_Final_Presentation.pptx")
     assert len(deck.slides) == len(alloc) == 20
     for i, sl in enumerate(deck.slides, start=1):
         assert alloc[str(i)] in sl.notes_slide.notes_text_frame.text
     counts = {n: list(alloc.values()).count(n) for n in ["Shambhavi Jha", "Jessica Thomas", "Siddhi Mishra"]}
     assert max(counts.values()) - min(counts.values()) <= 1
+
+
+def test_powerbi_export_verifier_accepts_correct_and_rejects_wrong(tmp_path, monkeypatch):
+    """Exercise tools/verify_powerbi_export.py on generated PDFs (no Power BI needed)."""
+    import importlib.util, json, sys as _sys
+    import pymupdf
+    spec = importlib.util.spec_from_file_location("vpe", ROOT / "tools/verify_powerbi_export.py"); vpe = importlib.util.module_from_spec(spec); spec.loader.exec_module(vpe)
+    monkeypatch.setattr(vpe, "ROOT", tmp_path)
+    (tmp_path / "07_PowerBI").mkdir()
+
+    def make(name, good):
+        doc = pymupdf.open()
+        for pg in range(1, 7):
+            page = doc.new_page()
+            vals = vpe.EXPECT.get(pg, []) if good else ["0"]
+            page.insert_text((72, 72), "  ".join(vals) or "page")
+        d = tmp_path / name; d.mkdir(); doc.save(d / "r.pdf"); return d / "r.pdf"
+
+    for good in (True, False):
+        pdf = make("good" if good else "bad", good)
+        monkeypatch.setattr(_sys, "argv", ["x", str(pdf), "--sales", "20.6", "--overtime", "30.5"])
+        vpe.main()
+        res = json.loads((tmp_path / "07_PowerBI/verification.json").read_text(encoding="utf-8"))
+        assert res["status"] == ("verified" if good else "failed")

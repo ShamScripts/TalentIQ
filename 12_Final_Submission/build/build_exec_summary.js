@@ -6,11 +6,13 @@ const { Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell, WidthT
 const F = JSON.parse(fs.readFileSync("08_AI_Insights/facts.json"));
 const PBI_OK = fs.existsSync("07_PowerBI/verification.json") && JSON.parse(fs.readFileSync("07_PowerBI/verification.json")).status === "verified";
 const PBI_TXT = PBI_OK ? ", with KPIs reconciled to SQL." : "; its Desktop refresh and KPI reconciliation are being completed.";
-const TD = require("child_process").execSync("python3 -c \"import pandas as pd;r=pd.read_csv('04_SQL_Analytics/output/q18_training_demo_kpis.csv').iloc[0];print(r.completion_rate_pct, r.pass_rate_pct_of_completers, r.avg_learning_gain)\"").toString().trim().split(" ");
+const TD = require("child_process").execSync((process.env.PYTHON || (process.platform === "win32" ? "python" : "python3")) + " -c \"import pandas as pd;r=pd.read_csv('04_SQL_Analytics/output/q18_training_demo_kpis.csv').iloc[0];print(r.completion_rate_pct, r.pass_rate_pct_of_completers, r.avg_learning_gain)\"").toString().trim().split(" ");
 const TEAM = JSON.parse(fs.readFileSync("00_Project_Management/team.json"));
 const NAMES = TEAM.members.map(m => m.name);
 const NAMES_TXT = NAMES.slice(0, -1).join(", ") + " and " + NAMES[NAMES.length - 1];
 const PERSP = TEAM.members.map(m => m.name.split(" ")[0] + ": " + (m.background_confirmed ? m.background.replace("Human Capital Management", "HCM") : "perspective to be confirmed")).join("; ");
+const VERSION = (fs.readFileSync("src/talentiq/__init__.py", "utf8").match(/__version__ = "([^"]+)"/) || [, "?"])[1];
+const TESTS = (() => { try { return fs.readFileSync("00_Project_Management/STATUS.md", "utf8").match(/(\d+) passed/)[1]; } catch (e) { return "all"; } })();
 const NAVY = "14324F", TEAL = "1A9E8F", MUTED = "5B6B7F";
 
 const p = (text, o = {}) => new Paragraph({ spacing: { after: 100 }, ...o, children: (Array.isArray(text) ? text : [text]).map(t => typeof t === "string" ? new TextRun(t) : t) });
@@ -37,16 +39,25 @@ const kcell = (t, i, head) => new TableCell({ width: { size: KW[i], type: WidthT
 const krows = [["KPI", "Value", "Definition and status"],
   ["Attrition rate", F.attrition_rate + "%", "Leavers / headcount in the snapshot. Delivered; not an annual turnover rate (no dates)."],
   ["Employee satisfaction", F.satisfaction_index + " / 4", "Mean of job, environment and relationship satisfaction; " + F.pct_job_satisfied + "% rate job satisfaction 3 or 4. Delivered."],
-  ["Training effectiveness", "Not measurable (observed)", "No outcome data in IBM (participation " + F.avg_trainings + " sessions). A labelled SYNTHETIC demo shows the KPI: completion " + TD[0] + "%, pass " + TD[1] + "%, gain " + TD[2] + " pts. Not evidence."],
+  ["Training effectiveness", "Not measurable (observed)", "No outcome data in IBM (participation " + F.avg_trainings + " sessions). A labelled SYNTHETIC demo shows the KPI: completion " + (+TD[0]).toFixed(1) + "%, pass " + (+TD[1]).toFixed(1) + "%, gain " + (+TD[2]).toFixed(1) + " pts. Not evidence."],
   ["Retention risk", F.high_pct_workforce + "% High", F.high_n + " employees with out-of-fold probability at least " + F.thr_f1 + "; observed attrition " + F.high_obs + "% in back-test. Delivered."]];
 const kpiTable = new Table({ width: { size: 9026, type: WidthType.DXA }, columnWidths: KW,
   rows: krows.map((r, ri) => new TableRow({ children: r.map((c, ci) => kcell(c, ci, ri === 0)) })) });
 
+const GW = 2256;
+const gcell = (big, small) => new TableCell({ width: { size: GW, type: WidthType.DXA }, margins: { top: 80, bottom: 80, left: 100, right: 100 },
+  shading: { type: ShadingType.CLEAR, color: "auto", fill: "EEF3F8" }, borders: { top: { style: BorderStyle.SINGLE, size: 12, color: "FFFFFF" }, bottom: { style: BorderStyle.SINGLE, size: 12, color: "FFFFFF" }, left: { style: BorderStyle.SINGLE, size: 12, color: "FFFFFF" }, right: { style: BorderStyle.SINGLE, size: 12, color: "FFFFFF" } },
+  children: [new Paragraph({ spacing: { after: 0 }, children: [new TextRun({ text: big, bold: true, size: 30, color: NAVY, font: "Cambria" })] }),
+             new Paragraph({ spacing: { after: 0 }, children: [new TextRun({ text: small, size: 17, color: MUTED })] })] });
+const glance = new Table({ width: { size: GW * 4, type: WidthType.DXA }, columnWidths: [GW, GW, GW, GW], rows: [new TableRow({ children: [
+  gcell(F.headcount, "employees (fictional IBM snapshot)"), gcell("27 / 27", "data-quality checks passed (1 info)"),
+  gcell(F.test_auc, "held-out ROC-AUC (baseline 0.500)"), gcell(F.high_obs + "%", "observed attrition in High risk band")] })] });
 const children = [
   new Paragraph({ spacing: { after: 40 }, children: [new TextRun({ text: "TalentIQ  |  Executive Summary", bold: true, size: 36, color: NAVY, font: "Cambria" })] }),
   new Paragraph({ spacing: { after: 160 }, border: { bottom: { style: BorderStyle.SINGLE, size: 6, color: TEAL, space: 4 } },
     children: [new TextRun({ text: "AI-Powered Workforce Intelligence & Retention Analytics Platform. Techoholic Capstone, Project 9. " + NAMES_TXT + ", December 2026.", color: MUTED, size: 20 })] }),
 
+  glance,
   h("Problem and approach"),
   p(["Organizations face workforce attrition and talent-retention challenges. The brief asks: ", b("which employees are likely to leave, and what actions can prevent it?"),
      " TalentIQ answers the first part at segment level with a validated, explainable model, and the second with evidence-linked actions to test. Attrition prediction is a commonly explored topic; we chose it deliberately because it combines our three perspectives (" + PERSP + "). Our philosophy: predictive analytics should help organizations understand and support their employees, not simply predict who might leave."]),
@@ -60,7 +71,10 @@ const children = [
   li([b("Experience matters. "), "The satisfaction index averages " + F.sat_leavers + " for leavers versus " + F.sat_stayers + " for stayers; the lowest work-life-balance score shows " + F.wlb1_rate + "% attrition."]),
   li([b("Two measures need care. "), "There are no training outcomes (training effectiveness is shown only on a labelled synthetic demo) and no market pay benchmark (only internal pay position is shown)."]),
 
-  h("Attrition prediction and retention risk scoring"),
+  h("Status and next steps"),
+  li([b("Verified: "), "warehouse, data quality, SQL, notebooks, model, risk scoring, fairness audit, synthetic training demo, Streamlit app and assistant (" + TESTS + " automated tests passing)."]),
+  li([b("Before submission: "), (PBI_OK ? "" : "Power BI Desktop refresh and KPI reconciliation; ") + "review by all three team members; confirmation of the three-member registration."]),
+  new Paragraph({ pageBreakBefore: true, heading: "Heading1", children: [new TextRun("Attrition prediction and retention risk scoring")] }),
   p(["Logistic regression was selected over a dummy baseline, random forest and LightGBM by cross-validated PR-AUC. Data were split before preprocessing, thresholds were chosen on development data only and the test set was used once. Gender, age and marital status are excluded from model inputs (cost: CV PR-AUC " + F.prauc_without_protected + " versus " + F.prauc_with_protected + "). Every employee has an out-of-fold risk score and a Low, Medium or High band."]),
   table,
   p(["Top drivers by permutation importance: " + F.top1 + ", " + F.top2 + " and " + F.top3 + ". ", b("Fairness: "), "recall is similar by gender (" + F.recall_female + "% female, " + F.recall_male + "% male) but lower for employees aged 50+ (" + F.recall_50plus + "% versus " + F.recall_18_29 + "% for 18-29), so the model under-detects older leavers."], { spacing: { before: 120, after: 100 } }),
@@ -87,7 +101,7 @@ const doc = new Document({
     style: { paragraph: { indent: { left: 360, hanging: 260 } } } }] }] },
   sections: [{ properties: { page: { size: { width: 11906, height: 16838 }, margin: { top: 1080, bottom: 1080, left: 1440, right: 1440 } } },
     footers: { default: new Footer({ children: [new Paragraph({ alignment: AlignmentType.RIGHT, children: [
-      new TextRun({ text: "TalentIQ v1.0  |  Fictional IBM HR data  |  Page ", size: 16, color: MUTED }), new TextRun({ children: [PageNumber.CURRENT], size: 16, color: MUTED }),
+      new TextRun({ text: "TalentIQ v" + VERSION + "  |  Fictional IBM HR data  |  Page ", size: 16, color: MUTED }), new TextRun({ children: [PageNumber.CURRENT], size: 16, color: MUTED }),
       new TextRun({ text: " of 2", size: 16, color: MUTED })] })] }) },
     children }],
 });

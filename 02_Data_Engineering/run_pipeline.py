@@ -31,7 +31,7 @@ GOLD_TABLES = ["dim_employee", "dim_department", "dim_job_role", "dim_job_level"
 
 def run_script(con: duckdb.DuckDBPyConnection, path: Path, log: list[str]) -> None:
     t = time.time()
-    con.execute(path.read_text())
+    con.execute(path.read_text(encoding="utf-8"))
     log.append(f"executed {path.relative_to(ROOT)} in {time.time() - t:.2f}s")
 
 
@@ -54,7 +54,7 @@ def main() -> int:
         run_script(con, SQL / name, log)
 
     # Validation
-    con.execute((SQL / "04_validation.sql").read_text())
+    con.execute((SQL / "04_validation.sql").read_text(encoding="utf-8"))
     dq = con.execute("SELECT * FROM gold.dq_results ORDER BY check_id").df()
     OUT.mkdir(parents=True, exist_ok=True)
     dq.to_csv(OUT / "dq_results.csv", index=False)
@@ -62,7 +62,7 @@ def main() -> int:
                f"{(dq.status == 'PASS').sum()} PASS, {(dq.status == 'FAIL').sum()} FAIL, {(dq.status == 'INFO').sum()} INFO")
 
     # Analytics: split by '-- name:' markers
-    text = (SQL / "05_analytics.sql").read_text()
+    text = (SQL / "05_analytics.sql").read_text(encoding="utf-8")
     blocks = re.split(r"^-- name:\s*(\w+)\s*$", text, flags=re.M)
     for name, body in zip(blocks[1::2], blocks[2::2]):
         df = con.execute(body).df()
@@ -97,7 +97,7 @@ def main() -> int:
     LOG.mkdir(parents=True, exist_ok=True)
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     log.append(f"run finished {datetime.now(timezone.utc).isoformat(timespec='seconds')}")
-    (LOG / f"pipeline_run_{stamp}.log").write_text("\n".join(log) + "\n")
+    (LOG / f"pipeline_run_{stamp}.log").write_text("\n".join(log) + "\n", encoding="utf-8")
     print("\n".join(log))
     print(dq.to_string(index=False))
     return 1 if (dq.status == "FAIL").any() else 0

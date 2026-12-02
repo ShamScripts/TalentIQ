@@ -91,7 +91,7 @@ def main() -> int:
         manifest["extracts"][name] = {"file": str(target.relative_to(ROOT)), "rows": len(out),
                                       "business_columns": len(cols)}
         print(f"bronze.{name}: {len(out)} rows, {len(cols)} columns -> {target.relative_to(ROOT)}")
-    (BRONZE / "_manifest.json").write_text(json.dumps(manifest, indent=2))
+    (BRONZE / "_manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
     print(f"OK batch {batch_id} sha256 verified")
     return 0
 

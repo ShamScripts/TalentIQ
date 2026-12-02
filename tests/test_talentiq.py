@@ -20,7 +20,7 @@ def con():
 
 
 def test_raw_file_hash_matches_manifest():
-    m = json.loads((ROOT / "data/bronze/_manifest.json").read_text())
+    m = json.loads((ROOT / "data/bronze/_manifest.json").read_text(encoding="utf-8"))
     assert m["source_sha256"] == "a5c31e38bd7fafc9bc333884eb181b06b41b8e5e488e8f7ccb27199fb3be7659"
     assert m["source_rows"] == 1470 and all(e["rows"] == 1470 for e in m["extracts"].values())
 
@@ -52,7 +52,7 @@ def test_kpi_reconciliation_sql_python_gold_csv(con):
 
 
 def test_ml_split_and_metrics_sane():
-    m = json.loads((ROOT / "06_Machine_Learning/ml_metrics.json").read_text())
+    m = json.loads((ROOT / "06_Machine_Learning/ml_metrics.json").read_text(encoding="utf-8"))
     assert m["data"]["dev_rows"] + m["data"]["test_rows"] == 1470
     t = m["test"]["selected_threshold_F2"]
     assert t["tp"] + t["fn"] == t["positives"] and t["n"] == 294
@@ -64,7 +64,7 @@ def test_ml_split_and_metrics_sane():
 
 
 def test_threshold_chosen_on_development_not_test():
-    m = json.loads((ROOT / "06_Machine_Learning/ml_metrics.json").read_text())
+    m = json.loads((ROOT / "06_Machine_Learning/ml_metrics.json").read_text(encoding="utf-8"))
     thr = pd.read_csv(ROOT / "06_Machine_Learning/threshold_analysis_oof_dev.csv")
     assert m["threshold"]["selected_F2_oof_dev"] == thr.loc[thr.f2.idxmax(), "threshold"]
 
@@ -100,4 +100,4 @@ def test_no_secrets_in_repo():
     pat = re.compile(r"(sk-ant-[A-Za-z0-9]{10,}|AKIA[0-9A-Z]{16}|password\s*=\s*['\"][^'\"]+)", re.I)
     for p in ROOT.rglob("*"):
         if p.is_file() and p.suffix in {".py", ".md", ".sql", ".json", ".yaml", ".yml", ".tmdl", ".txt"} and ".git" not in p.parts:
-            assert not pat.search(p.read_text(errors="ignore")), p
+            assert not pat.search(p.read_text(errors="ignore", encoding="utf-8")), p

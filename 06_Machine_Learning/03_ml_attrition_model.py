@@ -275,5 +275,5 @@ metrics = {
     "fairness_gaps": gaps.reset_index().to_dict("records"),
     "top_features_permutation": imp.head(10)[["feature", "importance_mean"]].to_dict("records"),
 }
-(OUT / "ml_metrics.json").write_text(json.dumps(metrics, indent=2, default=lambda o: o.item() if hasattr(o, "item") else str(o)))
+(OUT / "ml_metrics.json").write_text(json.dumps(metrics, indent=2, default=lambda o: o.item() if hasattr(o, "item") else str(o)), encoding="utf-8")
 print("saved:", [p.name for p in ART.iterdir()], "+ ml_metrics.json")

@@ -9,7 +9,7 @@ from talentiq.log import get_logger
 log = get_logger("load_training_demo")
 training_demo.main()
 con = duckdb.connect("warehouse/talentiq.duckdb")
-parts = re.split(r"^-- name:\s*(\w+)\s*$", (ROOT / "04_SQL_Analytics/07_training_demo.sql").read_text(), flags=re.M)
+parts = re.split(r"^-- name:\s*(\w+)\s*$", (ROOT / "04_SQL_Analytics/07_training_demo.sql").read_text(encoding="utf-8"), flags=re.M)
 con.execute(parts[0])
 out = ROOT / "04_SQL_Analytics/output"; ok = True
 for name, body in zip(parts[1::2], parts[2::2]):

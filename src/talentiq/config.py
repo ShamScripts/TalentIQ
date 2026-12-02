@@ -13,10 +13,10 @@ ROOT = Path(os.environ.get("TALENTIQ_ROOT", Path(__file__).resolve().parents[2])
 
 @lru_cache(maxsize=1)
 def settings() -> dict:
-    cfg = yaml.safe_load((ROOT / "config.example.yaml").read_text())
+    cfg = yaml.safe_load((ROOT / "config.example.yaml").read_text(encoding="utf-8"))
     local = ROOT / "config.yaml"
     if local.exists():
-        cfg.update(yaml.safe_load(local.read_text()) or {})
+        cfg.update(yaml.safe_load(local.read_text(encoding="utf-8")) or {})
     cfg["random_seed"] = int(os.environ.get("TALENTIQ_SEED", cfg.get("random_seed", 42)))
     return cfg
 
