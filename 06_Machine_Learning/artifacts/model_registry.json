@@ -1,0 +1,18 @@
+{
+  "model_version": "talentiq-attrition-1.0.0",
+  "registered_at_utc": "2026-12-02T14:02:43+00:00",
+  "code_commit_at_registration": "dd071e6",
+  "selected_model": "Logistic regression",
+  "seed": 42,
+  "artifact_sha256": "0de337b1e815a737fa528572cbf98e106503fea6bd2ef17eb22cecba115e6aae",
+  "training_data_sha256": "aace8378e7997081b88ee12c58f13b340f2b003f6f7b6eceadfd9ee3df44d8f1",
+  "raw_source_sha256": "a5c31e38bd7fafc9bc333884eb181b06b41b8e5e488e8f7ccb27199fb3be7659",
+  "test_roc_auc": 0.8044,
+  "test_pr_auc": 0.592,
+  "thresholds": {
+    "selected_F2_oof_dev": 0.2,
+    "F1_oof_dev": 0.3,
+    "rule": "max F2 on out-of-fold development predictions"
+  },
+  "status": "prototype - retrospective classifier; not approved for decisions about real employees"
+}

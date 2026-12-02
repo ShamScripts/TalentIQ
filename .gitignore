@@ -5,3 +5,5 @@ config.yaml
 .env
 *.env
 warehouse/*.duckdb.wal
+logs/
+.pytest_cache/

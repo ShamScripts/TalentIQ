@@ -1,5 +1,5 @@
 model,cv_roc_auc_mean,cv_roc_auc_sd,cv_pr_auc_mean,cv_pr_auc_sd,cv_brier_mean,seconds
 Dummy (prior),0.5,0.0,0.1616,0.0003,0.1355,0.2
 Logistic regression,0.839,0.0242,0.646,0.0542,0.0913,0.6
-Random forest,0.8124,0.0305,0.5706,0.0582,0.1049,4.6
-Gradient boosting (LightGBM),0.8291,0.0379,0.6173,0.0624,0.0961,1.0
+Random forest,0.8124,0.0305,0.5706,0.0582,0.1049,4.4
+Gradient boosting (LightGBM),0.8291,0.0379,0.6173,0.0624,0.0961,0.8

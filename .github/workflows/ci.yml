@@ -1,0 +1,22 @@
+name: TalentIQ CI
+# Rebuilds the full project from the raw, hash-verified file and runs all tests on Linux and Windows.
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  build-test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python -m ipykernel install --user --name python3
+      - run: python run_all.py
+      - name: Secret scan (fails on likely keys)
+        shell: bash
+        run: "! grep -rEn --exclude-dir=.git 'sk-ant-[A-Za-z0-9]{10,}|AKIA[0-9A-Z]{16}' ."

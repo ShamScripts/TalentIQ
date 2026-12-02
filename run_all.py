@@ -1,19 +1,26 @@
-"""Rebuild everything from the raw file: pipeline -> notebooks (executed) -> risk load -> tests.
-Usage (repository root):  python run_all.py"""
-import subprocess, sys
+"""Rebuild everything from the raw file. Usage (repository root):  python run_all.py
+The pipeline recreates the warehouse and overwrites every derived output, so each run starts from the raw file.
+Steps: pipeline -> executed notebooks -> risk load -> synthetic training demo -> STTM -> model registry ->
+insights -> assistant evaluation -> docs -> tests."""
+import subprocess
+import sys
+
+PY = sys.executable
 steps = [
-    [sys.executable, "02_Data_Engineering/run_pipeline.py"],
-    [sys.executable, "tools/py2nb.py", "02_Data_Engineering/01_data_engineering.py", "05_EDA/02_eda.py",
-     "06_Machine_Learning/03_ml_attrition_model.py"],
-    [sys.executable, "02_Data_Engineering/load_risk_scores.py"],
-    [sys.executable, "03_Data_Modelling/build_sttm.py"],
-    [sys.executable, "08_AI_Insights/insights_engine.py"],
-    [sys.executable, "10_Documentation/build_docs.py"],
-    [sys.executable, "-m", "pytest", "-q", "tests"],
+    [PY, "02_Data_Engineering/run_pipeline.py"],
+    [PY, "tools/py2nb.py", "02_Data_Engineering/01_data_engineering.py", "05_EDA/02_eda.py", "06_Machine_Learning/03_ml_attrition_model.py"],
+    [PY, "02_Data_Engineering/load_risk_scores.py"],
+    [PY, "tools/py2nb.py", "06_Machine_Learning/04_fairness_investigation.py"],
+    [PY, "02_Data_Engineering/load_training_demo.py"],
+    [PY, "03_Data_Modelling/build_sttm.py"],
+    [PY, "-c", "import sys; sys.path.insert(0, 'src'); from talentiq import registry; registry.main()"],
+    [PY, "08_AI_Insights/insights_engine.py"],
+    [PY, "08_AI_Insights/eval_assistant.py"],
+    [PY, "10_Documentation/build_docs.py"],
+    [PY, "-m", "pytest", "-q", "tests"],
 ]
 for s in steps:
     print(">>", " ".join(s[1:]), flush=True)
-    r = subprocess.run(s)
-    if r.returncode:
+    if subprocess.run(s).returncode:
         sys.exit(f"step failed: {' '.join(s)}")
 print("ALL STEPS OK")
