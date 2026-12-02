@@ -1,0 +1,39 @@
+# TalentIQ Governance Framework
+
+Applies to v1.0. Owners: Shambhavi Jha (governance, model and AI review) and Jessica Thomas (data and technical review). Both review before release.
+
+## 1. Data
+| Principle | TalentIQ practice |
+|---|---|
+| Lawful, licensed source | Public IBM fictional dataset, ODbL 1.0 / DbCL 1.0, attribution in README. No confidential employer data is used anywhere. |
+| Provenance | Source URL and SHA-256 recorded; the load stops if the hash changes (`data/bronze/_manifest.json`). |
+| Minimisation | No names or contact data exist. Constant and undocumented fields are dropped before Gold. Public demos show aggregate segments only. |
+| Lineage | Bronze -> Silver -> Gold -> outputs, documented in the data-flow diagram, STTM and SQL scripts (`lineage.md`). |
+| Quality | 28 automated checks plus negative tests; the pipeline exits non-zero on any failure. |
+| Access | Local repository; raw data and warehouse are re-creatable from the hashed source. Publication needs both students' approval. |
+
+## 2. Model
+- Model card: `Model_Card.md`. Protected attributes (gender, age, marital status) excluded from inputs, retained only for fairness audit.
+- Fairness reviewed at every retrain: recall, false positive rate and selection rate by gender, age band and marital status. Known gap: lower recall for 50+.
+- Scores are out-of-fold and labelled "retrospective classification". Calibration and band back-testing published.
+
+## 3. Human oversight and appropriate reliance
+- The model **informs** a human conversation; it never decides. Every action triggered by a band requires an HR professional's review.
+- Users see uncertainty (confidence intervals, band back-test) and the limitations list next to scores, to discourage over-reliance.
+- Disagreement is expected: a manager's knowledge of an employee overrides a score; the reverse is not allowed.
+
+## 4. Prohibited uses
+Automated termination; promotion denial; pay decisions; discipline; performance rating; surveillance; sharing individual scores outside HR governance;
+any use of the model on real employees without a fresh legal, privacy and fairness assessment, consultation and new validation on that population.
+
+## 5. AI-generated insights
+Narratives are drafted by an AI model from aggregate facts only; every number is bound to a verified metric and machine-checked; causal language is
+blocked in descriptive and predictive statements; unsupported, causal and individual questions are refused. No employee-level data is sent to any external AI service.
+
+## 6. AI assistance disclosure
+This project was built with AI assistance (Claude, Anthropic) as permitted by the programme. Students reviewed the outputs, and every result
+was produced by executed code with saved evidence. Individual contributions are recorded in `00_Project_Management/STATUS.md`, not inferred.
+
+## 7. Release controls
+Public release (GitHub, LinkedIn) requires both students' approval, a secrets scan (automated test), licence attribution and accurate labelling:
+prototype status, fictional data, actual results, AI assistance, no employer endorsement, no production deployment.

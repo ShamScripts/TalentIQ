@@ -8,6 +8,7 @@ steps = [
     [sys.executable, "02_Data_Engineering/load_risk_scores.py"],
     [sys.executable, "03_Data_Modelling/build_sttm.py"],
     [sys.executable, "08_AI_Insights/insights_engine.py"],
+    [sys.executable, "10_Documentation/build_docs.py"],
     [sys.executable, "-m", "pytest", "-q", "tests"],
 ]
 for s in steps:
