@@ -1,0 +1,35 @@
+// TalentIQ implemented architecture (v1.0, local fallback). Editable source; render: dot -Tsvg -O 01_architecture.dot
+digraph architecture {
+  graph [rankdir=LR, fontname="Helvetica", fontsize=12, nodesep=0.35, ranksep=0.55, bgcolor="white", pad=0.3,
+         label="TalentIQ v1.0 implemented architecture (local: Python 3.13 + DuckDB + Parquet). Microsoft Fabric not used: access unverified.", labelloc=t, fontcolor="#1B2A41"];
+  node  [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=10, color="#5B6B7F", fillcolor="#FFFFFF", fontcolor="#1B2A41"];
+  edge  [color="#5B6B7F", fontname="Helvetica", fontsize=8, fontcolor="#5B6B7F"];
+
+  subgraph cluster_src { label="Source"; style="rounded,dashed"; color="#5B6B7F"; fontcolor="#1B2A41";
+    src [label="IBM HR Analytics Attrition CSV\n(fictional; 1,470 x 35)\nGitHub IBM/employee-attrition-aif360\nODbL 1.0 / DbCL 1.0", fillcolor="#EEF2F7"]; }
+
+  subgraph cluster_bronze { label="Bronze (immutable)"; style="rounded,filled"; fillcolor="#F6EBDD"; color="#D9822B"; fontcolor="#1B2A41";
+    ing [label="ingest_bronze.py\nSHA-256 + row-count gate\nbatch_id, ingested_at"];
+    bz  [label="6 logical extracts (Parquet)\nhrms | payroll | performance_reviews\nengagement_survey | training_records | exit_data"]; }
+
+  subgraph cluster_silver { label="Silver (standardised, validated)"; style="rounded,filled"; fillcolor="#E3EEF8"; color="#2E6DB4"; fontcolor="#1B2A41";
+    sv [label="DuckDB silver.*\ntyped, decoded labels,\nconstants dropped"];
+    dq [label="04_validation.sql\n28 DQ checks\n(+ negative tests)"]; }
+
+  subgraph cluster_gold { label="Gold (star schema, DuckDB)"; style="rounded,filled"; fillcolor="#DFF2EF"; color="#1A9E8F"; fontcolor="#1B2A41";
+    gd [label="6 dimensions\nfact_workforce_snapshot\nfact_retention_risk"];
+    an [label="05_analytics.sql\n16 business queries"]; }
+
+  subgraph cluster_ml { label="Machine learning (scikit-learn)"; style="rounded"; color="#2E6DB4"; fontcolor="#1B2A41";
+    ml [label="Notebook 03\nlogistic regression (selected)\nCV, held-out test, calibration,\npermutation importance, fairness"];
+    art [label="model .joblib\nml_metrics.json\nOOF risk scores"]; }
+
+  subgraph cluster_out { label="Consumption"; style="rounded"; color="#1B2A41"; fontcolor="#1B2A41";
+    pbi [label="Power BI (PBIP)\nCHRO report, 5 pages\nimport from Gold CSV"];
+    ai  [label="Grounded AI insights\nclaims verified against\nmetrics JSON"];
+    docs [label="Reports, deck,\nexecutive summary"]; }
+
+  src -> ing [label="download\n+ hash"]; ing -> bz; bz -> sv [label="02_load_bronze_silver.sql"]; sv -> dq; sv -> gd [label="03_load_gold.sql"];
+  gd -> dq [style=dashed, label="RI + reconciliation"]; gd -> an; sv -> ml [label="model base\n(1 row/employee)"]; ml -> art; art -> gd [label="06_load_risk.sql"];
+  gd -> pbi [label="CSV export"]; an -> ai; art -> ai; ai -> docs; pbi -> docs;
+}

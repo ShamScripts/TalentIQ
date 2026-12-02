@@ -91,6 +91,12 @@ CREATE TABLE gold.fact_workforce_snapshot (
 -- Populated by the ML step (06_Machine_Learning) through 05_load_risk.sql
 CREATE TABLE gold.fact_retention_risk (
     employee_key        INTEGER PRIMARY KEY REFERENCES gold.dim_employee(employee_key),
+    department_key      INTEGER NOT NULL REFERENCES gold.dim_department(department_key),
+    job_role_key        INTEGER NOT NULL REFERENCES gold.dim_job_role(job_role_key),
+    job_level_key       INTEGER NOT NULL REFERENCES gold.dim_job_level(job_level_key),
+    tenure_band_key     INTEGER NOT NULL REFERENCES gold.dim_tenure_band(tenure_band_key),
+    work_pattern_key    INTEGER NOT NULL REFERENCES gold.dim_work_pattern(work_pattern_key),
+    attrition_flag      INTEGER NOT NULL,   -- observed outcome, for back-testing bands only
     risk_probability    DOUBLE  NOT NULL,   -- out-of-fold predicted probability (never scored by a model that saw the row)
     risk_band           VARCHAR NOT NULL,   -- Low / Medium / High
     risk_band_order     INTEGER NOT NULL,

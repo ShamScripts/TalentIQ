@@ -1,0 +1,30 @@
+// TalentIQ data flow: sources, layers, transformations, outputs. Editable source.
+digraph dataflow {
+  graph [rankdir=TB, fontname="Helvetica", fontsize=12, nodesep=0.3, ranksep=0.45, pad=0.3, label="TalentIQ data flow (all extracts share one fictional IBM source file; logical split only)", labelloc=t, fontcolor="#1B2A41"];
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=9, fillcolor="white", color="#5B6B7F", fontcolor="#1B2A41"];
+  edge [color="#5B6B7F", fontname="Helvetica", fontsize=8, fontcolor="#5B6B7F"];
+  raw [label="emp_attrition.csv\n1,470 rows, 35 columns", fillcolor="#EEF2F7"];
+  { rank=same;
+    h [label="HRMS extract\n21 cols", fillcolor="#F6EBDD"]; p [label="Payroll extract\n7 cols", fillcolor="#F6EBDD"]; r [label="Performance reviews\n3 cols", fillcolor="#F6EBDD"];
+    s [label="Engagement survey\n5 cols", fillcolor="#F6EBDD"]; t [label="Training records\n2 cols", fillcolor="#F6EBDD"]; x [label="Exit data\n2 cols", fillcolor="#F6EBDD"]; }
+  raw -> {h p r s t x} [label="split by\nEmployeeNumber"];
+  { rank=same;
+    se [label="silver.employee\ncast, trim, decode Education,\nrename travel; drop 3 constants", fillcolor="#E3EEF8"];
+    sp [label="silver.payroll\nDaily/Hourly/MonthlyRate\nflagged undocumented", fillcolor="#E3EEF8"];
+    sf [label="silver.performance\nreview + survey joined,\nlabels decoded", fillcolor="#E3EEF8"];
+    st [label="silver.training", fillcolor="#E3EEF8"]; sx [label="silver.exit\nYes/No -> 1/0", fillcolor="#E3EEF8"]; }
+  h -> se; p -> sp; r -> sf; s -> sf; t -> st; x -> sx;
+  dq [label="DQ gate: 28 checks\nuniqueness, nulls, allowed values, ranges,\ntenure consistency, RI, reconciliation", shape=diamond, fillcolor="#FFF7E6", fontsize=8];
+  {se sp sf st sx} -> dq;
+  { rank=same;
+    dims [label="Dimensions\nemployee, department, job_role,\njob_level, tenure_band, work_pattern", fillcolor="#DFF2EF"];
+    fact [label="fact_workforce_snapshot\n+ internal_pay_ratio, satisfaction_index", fillcolor="#DFF2EF"]; }
+  dq -> dims [label="PASS"]; dq -> fact [label="PASS"];
+  base [label="employee_model_base.parquet", fillcolor="#E3EEF8"];
+  dq -> base;
+  ml [label="ML pipeline: split -> fit on train folds only\n-> threshold on OOF dev -> test once", fillcolor="white"];
+  base -> ml; risk [label="fact_retention_risk\n(out-of-fold scores, bands)", fillcolor="#DFF2EF"]; ml -> risk;
+  { rank=same;
+    o1 [label="SQL analytics CSVs", shape=note]; o2 [label="Power BI CHRO report", shape=note]; o3 [label="AI insights\n(grounded)", shape=note]; o4 [label="Reports / deck", shape=note]; }
+  fact -> o1; dims -> o2; fact -> o2; risk -> o2; o1 -> o3; ml -> o3; o3 -> o4;
+}

@@ -1,0 +1,22 @@
+{
+  "name": "TalentIQ Navy Teal",
+  "dataColors": ["#2E6DB4", "#1A9E8F", "#D9822B", "#7A5BA6", "#5B6B7F", "#1B2A41", "#8FB8DE", "#7FCDC3"],
+  "background": "#FFFFFF",
+  "foreground": "#1B2A41",
+  "tableAccent": "#1A9E8F",
+  "good": "#1A9E8F",
+  "neutral": "#E9A23B",
+  "bad": "#C0392B",
+  "textClasses": {
+    "title": {"fontFace": "Segoe UI Semibold", "fontSize": 12, "color": "#1B2A41"},
+    "label": {"fontFace": "Segoe UI", "fontSize": 10, "color": "#1B2A41"},
+    "callout": {"fontFace": "Segoe UI Semibold", "fontSize": 24, "color": "#1B2A41"}
+  },
+  "visualStyles": {
+    "*": {"*": {
+      "border": [{"show": true, "color": {"solid": {"color": "#E3E8EE"}}, "radius": 6}],
+      "background": [{"show": true, "color": {"solid": {"color": "#FFFFFF"}}}]
+    }},
+    "page": {"*": {"background": [{"color": {"solid": {"color": "#F5F7FA"}}, "transparency": 0}]}}
+  }
+}

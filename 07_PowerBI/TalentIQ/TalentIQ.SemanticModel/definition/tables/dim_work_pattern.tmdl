@@ -1,0 +1,38 @@
+table dim_work_pattern
+	lineageTag: a66ded38-6a3d-5bdd-90ba-4fa267837bc2
+
+	column work_pattern_key
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 94453cd6-5af4-54fb-8090-5b3454064b1e
+		summarizeBy: none
+		sourceColumn: work_pattern_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column overtime
+		dataType: string
+		lineageTag: 18c29b0c-5eda-5883-895c-145b05f2af01
+		summarizeBy: none
+		sourceColumn: overtime
+
+		annotation SummarizationSetBy = Automatic
+
+	column business_travel
+		dataType: string
+		lineageTag: a2ee8c1b-a5fd-5c0c-a477-9402443afffd
+		summarizeBy: none
+		sourceColumn: business_travel
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_work_pattern = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "dim_work_pattern.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"work_pattern_key", Int64.Type}, {"overtime", type text}, {"business_travel", type text}}, "en-US")
+				in
+				    Typed

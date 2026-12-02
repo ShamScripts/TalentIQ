@@ -1,0 +1,30 @@
+table dim_job_role
+	lineageTag: 68290d7a-f174-55d5-9fea-440e64a2cf94
+
+	column job_role_key
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: c6ecae65-b88e-5f8c-909e-cdde20cb9038
+		summarizeBy: none
+		sourceColumn: job_role_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column job_role_name
+		dataType: string
+		lineageTag: 4b779244-8ad8-5e04-a0ff-bccb3f378d79
+		summarizeBy: none
+		sourceColumn: job_role_name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_job_role = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "dim_job_role.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"job_role_key", Int64.Type}, {"job_role_name", type text}}, "en-US")
+				in
+				    Typed
