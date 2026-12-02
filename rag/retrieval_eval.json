@@ -1,0 +1,107 @@
+{
+  "k": 3,
+  "questions": 10,
+  "recall_at_k": 0.9,
+  "rows": [
+    {
+      "question": "How was the decision threshold chosen?",
+      "expected": "10_Documentation/04_ML_Evaluation_Report.md",
+      "hit": true,
+      "top": [
+        "README.md",
+        "09_Governance/Model_Card.md",
+        "10_Documentation/04_ML_Evaluation_Report.md"
+      ]
+    },
+    {
+      "question": "Why is training effectiveness synthetic?",
+      "expected": "10_Documentation/06_Training_Effectiveness_Demo.md",
+      "hit": false,
+      "top": [
+        "08_AI_Insights/AI_Insights_Report.md",
+        "10_Documentation/03_Data_Model.md",
+        "07_PowerBI/POWERBI_GUIDE.md"
+      ]
+    },
+    {
+      "question": "What uses of risk scores are prohibited?",
+      "expected": "09_Governance/Governance_Framework.md",
+      "hit": true,
+      "top": [
+        "09_Governance/Governance_Framework.md",
+        "08_AI_Insights/AI_Insights_Report.md",
+        "10_Documentation/Windows_Setup_and_Run_Guide.md"
+      ]
+    },
+    {
+      "question": "What is the licence of the IBM dataset?",
+      "expected": "09_Governance/Data_Licence_and_Provenance.md",
+      "hit": true,
+      "top": [
+        "README.md",
+        "09_Governance/Data_Licence_and_Provenance.md",
+        "10_Documentation/06_Training_Effectiveness_Demo.md"
+      ]
+    },
+    {
+      "question": "What is the grain of the fact table?",
+      "expected": "10_Documentation/03_Data_Model.md",
+      "hit": true,
+      "top": [
+        "10_Documentation/03_Data_Model.md",
+        "10_Documentation/03_Data_Model.md",
+        "10_Documentation/03_Data_Model.md"
+      ]
+    },
+    {
+      "question": "Which data quality checks were run?",
+      "expected": "10_Documentation/02_Data_Quality_Report.md",
+      "hit": true,
+      "top": [
+        "10_Documentation/07_Technical_Audit.md",
+        "10_Documentation/01_Problem_Statement.md",
+        "10_Documentation/02_Data_Quality_Report.md"
+      ]
+    },
+    {
+      "question": "How does the assistant refuse unsafe questions?",
+      "expected": "10_Documentation/08_AI_Assistant_Report.md",
+      "hit": true,
+      "top": [
+        "10_Documentation/08_AI_Assistant_Report.md",
+        "10_Documentation/08_AI_Assistant_Report.md",
+        "10_Documentation/07_Technical_Audit.md"
+      ]
+    },
+    {
+      "question": "How do I refresh the Power BI report?",
+      "expected": "07_PowerBI/POWERBI_GUIDE.md",
+      "hit": true,
+      "top": [
+        "07_PowerBI/POWERBI_GUIDE.md",
+        "10_Documentation/02_Data_Quality_Report.md",
+        "10_Documentation/05_Business_Recommendations_and_Roadmap.md"
+      ]
+    },
+    {
+      "question": "What did the technical audit find about model packaging?",
+      "expected": "10_Documentation/07_Technical_Audit.md",
+      "hit": true,
+      "top": [
+        "10_Documentation/07_Technical_Audit.md",
+        "10_Documentation/07_Technical_Audit.md",
+        "10_Documentation/04_ML_Evaluation_Report.md"
+      ]
+    },
+    {
+      "question": "How do I run the project on Windows?",
+      "expected": "10_Documentation/Windows_Setup_and_Run_Guide.md",
+      "hit": true,
+      "top": [
+        "10_Documentation/Windows_Setup_and_Run_Guide.md",
+        "10_Documentation/Windows_Setup_and_Run_Guide.md",
+        "10_Documentation/07_Technical_Audit.md"
+      ]
+    }
+  ]
+}

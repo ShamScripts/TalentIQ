@@ -10,3 +10,11 @@ logs/
 12_Final_Submission/TalentIQ_Submission/
 12_Final_Submission/TalentIQ_Submission.zip
 _sync/
+fabric/_local_lakehouse/
+spark-warehouse/
+metastore_db/
+derby.log
+.env
+.streamlit/secrets.toml
+rag/index.joblib
+mlops/monitoring_report.json

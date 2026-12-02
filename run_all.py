@@ -20,6 +20,8 @@ steps = [
     [PY, "-c", "import sys; sys.path.insert(0, 'src'); from talentiq import registry; registry.main()"],
     [PY, "08_AI_Insights/insights_engine.py"],
     [PY, "08_AI_Insights/eval_assistant.py"],
+    [PY, "-c", "import sys; sys.path.insert(0, 'src'); from talentiq import rag; rag.build(); print(rag.evaluate()['recall_at_k'])"],
+    [PY, "mlops/monitor.py"],
     [PY, "10_Documentation/build_docs.py"],
     [PY, "10_Documentation/build_team_guides.py"],
     [PY, "00_Project_Management/build_contribution_register.py"],

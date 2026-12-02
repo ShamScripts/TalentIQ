@@ -1,0 +1,8 @@
+table,rows_spark,rows_duckdb,same_columns,max_numeric_diff,text_equal
+dim_department,3,3,True,0.0,True
+dim_job_role,9,9,True,0.0,True
+dim_job_level,5,5,True,0.0,True
+dim_tenure_band,5,5,True,0.0,True
+dim_work_pattern,6,6,True,0.0,True
+dim_employee,1470,1470,True,0.0,True
+fact_workforce_snapshot,1470,1470,True,0.0,True

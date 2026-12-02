@@ -143,3 +143,6 @@ SYNTHETIC DEMO        Human Resources         161                 86.3          
 SYNTHETIC DEMO Research & Development        2684                 85.7           41.3               8.76
 SYNTHETIC DEMO                  Sales        1270                 85.0           43.3               8.07
 2026-12-02 22:32:29,254 INFO load_training_demo: training demo load OK
+2026-12-02 23:06:03,253 INFO llm: llm call 1/1 provider=mock model= chars=19
+2026-12-02 23:06:03,254 INFO llm: llm call 1/20 provider=mock model= chars=404
+2026-12-02 23:06:03,255 INFO llm: llm call 1/20 provider=mock model= chars=404
