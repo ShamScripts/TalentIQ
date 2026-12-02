@@ -15,7 +15,7 @@
 
 ## Corrections made at source (generators and diagrams)
 Slides 5, 6, 7, 9, 16 (pages and notes), 19; architecture, data-flow and star-schema diagrams; executive summary footer (v1.1.0) and page-2 balance
-(still exactly 2 pages); problem statement (20 SQL queries), data model (demo tables), Power BI guide (10 tables, 6 pages, 18 relationships listed); tracker slide count.
+(still exactly 2 pages); problem statement (20 SQL queries), data model (demo tables), Power BI guide (10 tables, 6 pages, 15 relationships listed); tracker slide count.
 
 ## Team
 Three members: Shambhavi Jha, Jessica Thomas, Siddhi Mishra (background pending). Allocation: `00_Project_Management/Team_Task_Allocation.md`.
