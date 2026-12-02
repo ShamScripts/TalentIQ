@@ -8,7 +8,7 @@ Setup first: `10_Documentation/Windows_Setup_and_Run_Guide.md` steps 1-4 (this d
 |---|---|---|
 | Streamlit app, 8 modules | Working; headless tests on every page | `app/TalentIQ.py`, `app/talentiq_ui.py`, `src/talentiq/data.py`, `tests/test_app.py` |
 | Assistant (rule-based planner + guarded tools) | Working; dev bank 42/42, hold-outs 8/15 and 9/13 before fixes | `src/talentiq/assistant.py`, `08_AI_Insights/eval_assistant.py` |
-| RAG starter (TF-IDF retrieval + citations) | Working; recall@3 = 0.9 on 10 questions | `src/talentiq/rag.py`, `rag/retrieval_eval.json` |
+| RAG starter (TF-IDF retrieval + citations) | Working; recall@3 = 0.9 on the original corpus, 0.8 after the review documents were added (current baseline) | `src/talentiq/rag.py`, `rag/retrieval_eval.json` |
 | LLM framework (anthropic / openai_compat / mock; budget, dry-run, identifier guard, grounding check) | Mock-tested only; **no live call made** | `src/talentiq/llm.py`, `tests/test_infra.py` |
 | MLOps monitor (integrity + PSI drift) | Working; detects injected drift in tests | `mlops/monitor.py`, `.github/workflows/model-monitor.yml` |
 | CI (Linux + Windows), Dockerfile, deploy guide, secrets templates | Written; **CI not yet executed** (repo not pushed); Docker not built | `.github/workflows/ci.yml`, `Dockerfile`, `deploy/STREAMLIT_CLOUD.md`, `.env.example`, `.streamlit/secrets.toml.example` |
@@ -56,7 +56,7 @@ python run_all.py          # must end with ALL STEPS OK before you change anythi
 | ID | Deliverable | Path | Done when |
 |---|---|---|---|
 | S0 | Windows build evidence (**needed for submission**) | `00_Project_Management/evidence/siddhi/windows_build.txt` | ALL STEPS OK on Windows; tests pass |
-| S1 | RAG v2 (better retrieval + `search_docs` tool) | `src/talentiq/rag.py`, `src/talentiq/assistant.py`, `rag/retrieval_eval.json` | recall@3 >= 0.9 on an expanded, pre-registered question set; tests added |
+| S1 | RAG v2 (better retrieval + `search_docs` tool) | `src/talentiq/rag.py`, `src/talentiq/assistant.py`, `rag/retrieval_eval.json` | recall@3 >= 0.9 (current baseline 0.8) on an expanded, pre-registered question set; tests added |
 | S2 | LLM planner routed through `talentiq.llm` + evaluation | `src/talentiq/assistant.py`, `08_AI_Insights/llm_eval_*.csv` | No fabricated numbers accepted; refusals hold; approval recorded for any paid API |
 | S3 | Streamlit enhancements | `app/talentiq_ui.py`, `tests/test_app.py`, new screenshots | Tests pass; screenshots captured |
 | S4 | CI green on Linux + Windows; `pip-audit`; branch protection | `.github/workflows/ci.yml` | Green run links recorded |

@@ -1,7 +1,7 @@
 {
   "k": 3,
   "questions": 10,
-  "recall_at_k": 0.9,
+  "recall_at_k": 0.8,
   "rows": [
     {
       "question": "How was the decision threshold chosen?",
@@ -9,8 +9,8 @@
       "hit": true,
       "top": [
         "README.md",
-        "09_Governance/Model_Card.md",
-        "10_Documentation/04_ML_Evaluation_Report.md"
+        "10_Documentation/04_ML_Evaluation_Report.md",
+        "09_Governance/Model_Card.md"
       ]
     },
     {
@@ -36,11 +36,11 @@
     {
       "question": "What is the licence of the IBM dataset?",
       "expected": "09_Governance/Data_Licence_and_Provenance.md",
-      "hit": true,
+      "hit": false,
       "top": [
         "README.md",
-        "09_Governance/Data_Licence_and_Provenance.md",
-        "10_Documentation/06_Training_Effectiveness_Demo.md"
+        "10_Documentation/06_Training_Effectiveness_Demo.md",
+        "10_Documentation/11_Dataset_Evaluation_and_Integration_Plan.md"
       ]
     },
     {
@@ -50,7 +50,7 @@
       "top": [
         "10_Documentation/03_Data_Model.md",
         "10_Documentation/03_Data_Model.md",
-        "10_Documentation/03_Data_Model.md"
+        "10_Documentation/10_Technical_Architecture_Review.md"
       ]
     },
     {
@@ -90,7 +90,7 @@
       "top": [
         "10_Documentation/07_Technical_Audit.md",
         "10_Documentation/07_Technical_Audit.md",
-        "10_Documentation/04_ML_Evaluation_Report.md"
+        "10_Documentation/10_Technical_Architecture_Review.md"
       ]
     },
     {
@@ -100,7 +100,7 @@
       "top": [
         "10_Documentation/Windows_Setup_and_Run_Guide.md",
         "10_Documentation/Windows_Setup_and_Run_Guide.md",
-        "10_Documentation/07_Technical_Audit.md"
+        "07_PowerBI/POWERBI_GUIDE.md"
       ]
     }
   ]

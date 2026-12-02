@@ -1,5 +1,9 @@
 # TalentIQ STATUS | Checkpoint 4: pre-handover infrastructure | 2 Dec 2026, ~23:59 Dubai time
 
+## Added after checkpoint 4 (3 Dec, ~00:15)
+- Architecture review (`10_Documentation/10_Technical_Architecture_Review.md`); dataset evaluation and plan (`10_Documentation/11_Dataset_Evaluation_and_Integration_Plan.md`).
+- Warehouse file untracked from Git; app bootstraps it (7.5 s). Rebuild: ALL STEPS OK, 59 passed. RAG recall@3 now 0.8 on the larger corpus.
+
 ## Verified this checkpoint
 | Item | Result |
 |---|---|
@@ -7,7 +11,7 @@
 | Baseline | Tag `v1.1.0` on the verified commit |
 | Fabric | BITS account confirmed (no employer account); free Fabric + Power BI trial activated with explicit approval; workspace `TalentIQ` and Lakehouse `talentiq_lh` created |
 | Fabric notebooks | Bronze/Silver/Gold PySpark notebooks executed locally: Gold identical to DuckDB (7/7 tables); not yet run in Fabric |
-| RAG starter | Retrieval with citations; recall@3 = 0.9 (10 questions) |
+| RAG starter | Retrieval with citations; recall@3 = 0.9, then 0.8 after two new documents joined the corpus |
 | LLM framework | Disabled by default; budget, dry-run, identifier guard, grounding check; mock-tested; no live calls, no charges |
 | MLOps | Integrity + PSI drift monitor; injected drift detected in tests |
 | Deployment | Dockerfile, deploy guide, .env and secrets templates (not built/deployed) |
@@ -15,8 +19,10 @@
 
 ## Blockers requiring people
 1. **D10 Power BI Desktop verification (mandatory)**: Jessica, task J1.
-2. **Private GitHub repo**: Shambhavi creates empty private `ShamScripts/TalentIQ` (this session cannot create repos); Claude pushes main, tag and branches.
-3. **Streamlit Community Cloud**: sign-in (accepts terms) by the account owner; then Siddhi S5.
+2. **GitHub push**: repo created; Claude's push is refused until the Claude GitHub App is installed on `ShamScripts/TalentIQ`.
+   Fallback (from the laptop, PowerShell, in `Downloads\TalentIQ`): `git remote add origin https://github.com/ShamScripts/TalentIQ.git`;
+   `git push -u origin main`; `git push origin feature/jessica-powerbi-fabric feature/siddhi-app-ai-mlops feature/shambhavi-core-integration`; `git push origin v1.1.0`.
+3. **Streamlit Community Cloud**: signed in (account active); private deployment by Siddhi after CI is green and with approval.
 4. **Windows build**: Siddhi S0.
 5. **Registration** of the three-member team; **reviews** in the contribution register.
 

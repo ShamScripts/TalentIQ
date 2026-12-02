@@ -1,10 +1,10 @@
 {
   "model_version": "talentiq-attrition-1.0.0",
-  "registered_at_utc": "2026-12-02T19:08:13+00:00",
-  "code_commit_at_registration": "2356548",
+  "registered_at_utc": "2026-12-02T19:35:36+00:00",
+  "code_commit_at_registration": "6599992",
   "selected_model": "Logistic regression",
   "seed": 42,
-  "artifact_sha256": "3ce96443f288f6331a1c1ab5a0417f4910dd4e9a6a26a783f0106d6a12ddbd31",
+  "artifact_sha256": "809387e25aa191aeb952b82e0866bd075cc3f07554702443f3ab43c6d03436e8",
   "training_data_sha256": "aace8378e7997081b88ee12c58f13b340f2b003f6f7b6eceadfd9ee3df44d8f1",
   "raw_source_sha256": "a5c31e38bd7fafc9bc333884eb181b06b41b8e5e488e8f7ccb27199fb3be7659",
   "test_roc_auc": 0.8044,

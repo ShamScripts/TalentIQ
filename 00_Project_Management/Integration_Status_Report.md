@@ -1,4 +1,4 @@
-# TalentIQ: account and integration status report (2 Dec 2026, ~23:55 Dubai)
+# TalentIQ: account and integration status report (updated 3 Dec 2026, ~00:15 Dubai)
 
 Rule: "Verified" means executed and checked in this session; anything else is stated as it is.
 
@@ -11,9 +11,9 @@ Rule: "Verified" means executed and checked in this session; anything else is st
 | Fabric notebooks | n/a | **Executed locally** in PySpark 4.0.5: Gold identical to DuckDB (7/7 tables, 0 numeric difference). **Not executed in Fabric** | `fabric/local_parity_results.csv`, `tests/test_infra.py` | Jessica J2 |
 | Power BI Service | BITS | **Power BI trial active** (59 days shown); publishing to the TalentIQ workspace permitted by licence | Fabric header "Power BI trial: 59 days left" | Jessica J1/J4 (publish only after Desktop verification) |
 | Power BI Desktop | team member's laptop | **Not opened** (computer use disabled by organisation) | none | **Jessica J1 (mandatory)** |
-| GitHub | ShamScripts (connected to Claude) | **Repo not created**: this session cannot create repositories | API: "sessions are bound to their configured repositories" | Shambhavi creates an empty **private** `ShamScripts/TalentIQ`; Claude then pushes main, tag v1.1.0, 3 feature branches |
+| GitHub | ShamScripts | Private repo `ShamScripts/TalentIQ` **created by Shambhavi**; attached for read. **Push refused** (gate `repo_not_connected`: Claude GitHub App not installed on the repo) | check_repo_access result | Install the Claude GitHub App on this repo, or push from the laptop with the bundle (commands in STATUS) |
 | GitHub Actions CI | n/a | Workflows written (Linux + Windows CI; model monitor) | `.github/workflows/` | Runs automatically after push (Siddhi S4) |
-| Streamlit Community Cloud | not signed in | **Eligibility not checked**: sign-in page requires accepting terms (user step) | share.streamlit.io sign-in page | Sign in with GitHub; Siddhi S5 |
+| Streamlit Community Cloud | shamscripts (signed in by Shambhavi) | **Account active**: workspace lists 3 existing apps, so deployment is available. Private-repo deployment of TalentIQ **not yet tested**; nothing deployed | share.streamlit.io "shamscripts' apps" | After CI is green: private deployment by Siddhi (S5) with approval |
 | LLM API | none | No key; **no calls made; no charges** | `src/talentiq/llm.py` disabled by default | Approval needed for paid API; Ollama option free |
 
 ## Repository state
