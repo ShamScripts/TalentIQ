@@ -1,15 +1,15 @@
 # TalentIQ | Speaker script, demo plan and viva preparation
 
-Speaker allocation is a **proposal** based on the roles in the delivery plan (Shambhavi: HR, business, model/AI review, governance; Jessica: engineering, modelling, BI, technical review). Adjust to what each of you actually built and reviewed. Target: about 18 minutes for 18 slides plus a 4-minute live demo.
+Speaker allocation is a **proposal** based on the roles in the delivery plan (Shambhavi: HR, business, model/AI review, governance; Jessica: engineering, modelling, BI, technical review). Adjust to what each of you actually built and reviewed. Target: about 20 minutes for 20 slides plus a 4-minute live demo.
 
 ## Speaking script (balanced: about 9 slides each)
 
 | # | Slide | Speaker | Key line (say in your own words) |
 |---|---|---|---|
 | 1 | Title | Shambhavi | TalentIQ is a workforce intelligence prototype built on fictional public IBM data. |
-| 2 | Why we chose this project | Both | It joins our two domains; our philosophy is to understand and support employees. |
+| 2 | Why we chose this project | Both | A commonly explored topic, chosen because it connects HR and AI-HCM with data analytics; our philosophy is to understand and support employees. |
 | 3 | Business problem | Shambhavi | We answer "who" at segment level and "what actions" as testable hypotheses. |
-| 4 | Scope | Jessica | Every mandatory task is delivered; training effectiveness is disclosed as not measurable. |
+| 4 | Scope and status | Jessica | Mandatory tasks and their verification status; training effectiveness shown on a labelled synthetic demo. |
 | 5 | Dataset | Jessica | 1,470 fictional employees, one snapshot, ODbL, hash-verified; gaps stated, not filled. |
 | 6 | Architecture | Jessica | Local medallion pipeline in DuckDB; Fabric was not verified, so we did not claim it. |
 | 7 | Data flow | Jessica | Trace OverTime from Bronze to the dashboard and the model. |
@@ -17,13 +17,15 @@ Speaker allocation is a **proposal** based on the roles in the delivery plan (Sh
 | 9 | Dimensional model | Jessica | One row per employee; no date dimension because inventing dates would fabricate history. |
 | 10 | Tenure and level | Shambhavi | First-year attrition is 34.9%; part of this is how tenure is recorded for leavers. |
 | 11 | Workload and role | Shambhavi | Overtime: 30.5% vs 10.4%; the highest segment is 61.5%. These are associations. |
-| 12 | ML method | Jessica | Split first, pipelines, threshold on development data, test used once. |
-| 13 | Evaluation | Jessica | ROC-AUC 0.804, PR-AUC 0.592 vs 0.160; accuracy is not our selection metric. |
-| 14 | Risk and explainability | Shambhavi | High band observed attrition 52.6% vs 6.4% Low; overtime is the top driver. |
-| 15 | Power BI | Jessica | Live demo (below). |
-| 16 | AI insights and governance | Shambhavi | Every AI-drafted number is machine-checked; unsupported questions are refused. |
-| 17 | Recommendations and roadmap | Shambhavi, then Jessica | Actions to pilot; v1.1 and v2.0 scope. |
-| 18 | Conclusion | Both | Understand, then support; state the limits plainly. |
+| 12 | Training effectiveness | Shambhavi | Observed: not measurable. Synthetic demo shows the capability; never used by the model. |
+| 13 | ML method | Jessica | Split first, pipelines, threshold on development data, test used once. |
+| 14 | Evaluation | Jessica | ROC-AUC 0.804, PR-AUC 0.592 vs 0.160; accuracy is not our selection metric. |
+| 15 | Risk and explainability | Shambhavi | High band observed attrition 52.6% vs 6.4% Low; overtime is the top driver. |
+| 16 | Power BI | Jessica | Live demo (below). |
+| 17 | AI insights and governance | Shambhavi | Every AI-drafted number is machine-checked; unsupported questions are refused. |
+| 18 | Web app and AI assistant | Jessica, then Shambhavi | Same warehouse and model; assistant answers only via guarded tools; honest hold-out results. |
+| 19 | Recommendations and roadmap | Shambhavi, then Jessica | Actions to pilot; v1.1 and v2.0 scope. |
+| 20 | Conclusion | Both | Understand, then support; state the limits plainly. |
 
 ## Live demo plan (4 minutes)
 1. `python run_all.py` output already captured: show the "ALL STEPS OK" log and the DQ table (30 s).
@@ -46,7 +48,7 @@ Speaker allocation is a **proposal** based on the roles in the delivery plan (Sh
 7. *Does overtime cause attrition?* We cannot say. It is the strongest association, and a pilot with a comparison group is how we would test it.
 8. *Why is attrition higher for recently promoted people?* Recent promotion overlaps with early tenure; it is a confounded pattern, not evidence that promotion causes exits.
 9. *How did you measure salary competitiveness?* We did not, because there is no market benchmark. We report internal pay position within role and level instead.
-10. *How did you measure training effectiveness?* We could not; there are no outcomes. We report participation and say so.
+10. *How did you measure training effectiveness?* Not from observed data; there are no outcomes. We report participation, and we built a clearly labelled synthetic demo to show the KPI pipeline. It is never used by the model or presented as evidence.
 
 **Machine learning**
 11. *Why logistic regression over LightGBM?* Better CV PR-AUC and Brier score on 1,176 development rows, and interpretable coefficients for HR stakeholders.
@@ -62,6 +64,7 @@ Speaker allocation is a **proposal** based on the roles in the delivery plan (Sh
 19. *How do you know the dashboard numbers are right?* The DAX measures use the same definitions as SQL, and headline KPIs are reconciled (headcount 1,470, leavers 237, 16.1%). Tests check Gold CSVs against SQL.
 20. *Is the AI insight generation real AI?* The narratives were drafted by an AI model (Claude) from aggregate facts. Every number is bound to a verified fact and machine-checked. A template-only baseline is labelled separately.
 21. *What stops misuse of risk scores?* The governance framework lists prohibited uses, requires human review and recommends aggregate use; the dashboard shows the warning on the first page.
+25. *Why is the assistant rule-based?* No LLM API was approved for cost; the rule planner is deterministic and honest about it. An optional Claude tool-use planner exists under the same guardrails but was only tested with mocks.
 22. *Did you use Microsoft Fabric?* No. Access was not verified on a non-employer tenant, so we implemented and documented a local fallback rather than claim it.
 23. *What would you do with real data?* Fresh privacy, legal and fairness assessment, employee consultation, dated data, temporal validation and monitoring before any use.
 24. *What did each of you contribute?* Answer from STATUS.md's contribution log, which records actual work and reviews.

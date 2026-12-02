@@ -4,6 +4,9 @@ const fs = require("fs");
 const { Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell, WidthType, ShadingType, AlignmentType,
         LevelFormat, BorderStyle, Footer, PageNumber } = require("docx");
 const F = JSON.parse(fs.readFileSync("08_AI_Insights/facts.json"));
+const PBI_OK = fs.existsSync("07_PowerBI/verification.json") && JSON.parse(fs.readFileSync("07_PowerBI/verification.json")).status === "verified";
+const PBI_TXT = PBI_OK ? ", with KPIs reconciled to SQL." : "; its Desktop refresh and KPI reconciliation are being completed.";
+const TD = require("child_process").execSync("python3 -c \"import pandas as pd;r=pd.read_csv('04_SQL_Analytics/output/q18_training_demo_kpis.csv').iloc[0];print(r.completion_rate_pct, r.pass_rate_pct_of_completers, r.avg_learning_gain)\"").toString().trim().split(" ");
 const NAVY = "14324F", TEAL = "1A9E8F", MUTED = "5B6B7F";
 
 const p = (text, o = {}) => new Paragraph({ spacing: { after: 100 }, ...o, children: (Array.isArray(text) ? text : [text]).map(t => typeof t === "string" ? new TextRun(t) : t) });
@@ -30,7 +33,7 @@ const kcell = (t, i, head) => new TableCell({ width: { size: KW[i], type: WidthT
 const krows = [["KPI", "Value", "Definition and status"],
   ["Attrition rate", F.attrition_rate + "%", "Leavers / headcount in the snapshot. Delivered; not an annual turnover rate (no dates)."],
   ["Employee satisfaction", F.satisfaction_index + " / 4", "Mean of job, environment and relationship satisfaction; " + F.pct_job_satisfied + "% rate job satisfaction 3 or 4. Delivered."],
-  ["Training effectiveness", "Not measurable", "No training outcome data. Participation shown instead (" + F.avg_trainings + " sessions on average). Disclosed gap."],
+  ["Training effectiveness", "Not measurable (observed)", "No outcome data in IBM (participation " + F.avg_trainings + " sessions). A labelled SYNTHETIC demo shows the KPI: completion " + TD[0] + "%, pass " + TD[1] + "%, gain " + TD[2] + " pts. Not evidence."],
   ["Retention risk", F.high_pct_workforce + "% High", F.high_n + " employees with out-of-fold probability at least " + F.thr_f1 + "; observed attrition " + F.high_obs + "% in back-test. Delivered."]];
 const kpiTable = new Table({ width: { size: 9026, type: WidthType.DXA }, columnWidths: KW,
   rows: krows.map((r, ri) => new TableRow({ children: r.map((c, ci) => kcell(c, ci, ri === 0)) })) });
@@ -42,16 +45,16 @@ const children = [
 
   h("Problem and approach"),
   p(["Organizations face workforce attrition and talent-retention challenges. The brief asks: ", b("which employees are likely to leave, and what actions can prevent it?"),
-     " TalentIQ answers the first part at segment level with a validated, explainable model, and the second with evidence-linked actions to test. Our philosophy: analytics should help organizations understand and support employees, not simply predict exits."]),
+     " TalentIQ answers the first part at segment level with a validated, explainable model, and the second with evidence-linked actions to test. Attrition prediction is a commonly explored topic; we chose it deliberately because it connects our backgrounds (Shambhavi: HR and AI-enabled HCM; Jessica: data analytics). Our philosophy: predictive analytics should help organizations understand and support their employees, not simply predict who might leave."]),
   p(["We used the IBM HR Analytics Attrition dataset: ", b("fictional data created by IBM data scientists"), " (" + F.headcount + " employees, one undated snapshot, ODbL licence), split into HRMS, payroll, performance, survey, training and exit extracts from one common file. A Python and DuckDB pipeline lands hash-verified Bronze data, standardises it in Silver and builds a Gold star schema (6 dimensions, 2 facts). ",
-     "28 automated data-quality checks run on every load: 27 pass, 1 is informational, 0 fail; injected defects were caught in negative tests. A native Power BI project (5 pages, 21 DAX measures) serves the CHRO view, with KPIs reconciled to SQL."]),
+     "28 automated data-quality checks run on every load: 27 pass, 1 is informational, 0 fail; injected defects were caught in negative tests. A native Power BI project (6 pages, 27 DAX measures) serves the CHRO view" + PBI_TXT + " A Streamlit web app and a guarded AI assistant reuse the same warehouse and model."]),
 
   h("Verified findings (associations, not causes)"),
   li([b("Attrition is concentrated. "), F.leavers + " of " + F.headcount + " employees (" + F.attrition_rate + "%, a snapshot proportion, not annual turnover) are leavers. Sales shows " + F.dept_sales_rate + "% against " + F.dept_rnd_rate + "% in R&D; Sales Representatives " + F.role_salesrep_rate + "% and Laboratory Technicians " + F.role_labtech_rate + "%."]),
   li([b("The first year is the riskiest. "), "Employees with 0-1 years of tenure show " + F.tenure_01_rate + "% attrition; job level 1 shows " + F.level1_rate + "%. Leavers' tenure is recorded at exit, which partly explains this."]),
   li([b("Overtime is the strongest single signal. "), F.ot_yes_rate + "% attrition with overtime versus " + F.ot_no_rate + "% without. Entry-level staff in their first two years on overtime: " + F.seg_leavers + " of " + F.seg_n + " left (" + F.seg_rate + "%)."]),
   li([b("Experience matters. "), "The satisfaction index averages " + F.sat_leavers + " for leavers versus " + F.sat_stayers + " for stayers; the lowest work-life-balance score shows " + F.wlb1_rate + "% attrition."]),
-  li([b("Two KPIs cannot be measured honestly. "), "There are no training outcomes (participation averages " + F.avg_trainings + " sessions; training effectiveness is reported as not measurable) and no market pay benchmark (only internal pay position is shown)."]),
+  li([b("Two measures need care. "), "There are no training outcomes (training effectiveness is shown only on a labelled synthetic demo) and no market pay benchmark (only internal pay position is shown)."]),
 
   h("Attrition prediction and retention risk scoring"),
   p(["Logistic regression was selected over a dummy baseline, random forest and LightGBM by cross-validated PR-AUC. Data were split before preprocessing, thresholds were chosen on development data only and the test set was used once. Gender, age and marital status are excluded from model inputs (cost: CV PR-AUC " + F.prauc_without_protected + " versus " + F.prauc_with_protected + "). Every employee has an out-of-fold risk score and a Low, Medium or High band."]),

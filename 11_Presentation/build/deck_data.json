@@ -266,5 +266,77 @@
   "fail": 0,
   "info": 1,
   "total": 28
+ },
+ "td": {
+  "data_label": "SYNTHETIC DEMO",
+  "enrolments": 4115,
+  "learners": 1416,
+  "completion_rate_pct": 85.54,
+  "pass_rate_pct_of_completers": 41.96,
+  "avg_pre_score": 58.02,
+  "avg_post_score": 66.61,
+  "avg_learning_gain": 8.56
+ },
+ "tdp": [
+  [
+   "Laboratory Quality and Safety",
+   13.97,
+   55.8
+  ],
+  [
+   "People Analytics Basics",
+   11.83,
+   53.6
+  ],
+  [
+   "Onboarding Essentials",
+   11.6,
+   52.1
+  ],
+  [
+   "Consultative Selling",
+   10.11,
+   46.7
+  ],
+  [
+   "Data Literacy Foundations",
+   8.61,
+   40.5
+  ],
+  [
+   "Leading Teams",
+   6.48,
+   36.7
+  ],
+  [
+   "Research Methods",
+   6.04,
+   33.3
+  ],
+  [
+   "Wellbeing and Resilience",
+   5.16,
+   33.3
+  ]
+ ],
+ "as": {
+  "questions": 42,
+  "passed": 42,
+  "answer_questions": 31,
+  "refusal_questions": 11,
+  "routing_accuracy": 1.0,
+  "value_check_accuracy": 1.0,
+  "grounding_rate": 1.0,
+  "planner": "rule-based planner (deterministic; not generative AI)",
+  "llm_tested": false,
+  "holdout_v1_questions": 15,
+  "holdout_v1_passed": 15,
+  "holdout_v1_note": "v1 hold-out was 8/15 before general planner fixes; later values are after fixes and therefore optimistic",
+  "holdout_v2_questions": 13,
+  "holdout_v2_passed": 13,
+  "holdout_recorded_before_fixes": {
+   "v1": "8/15 (53%)",
+   "v2": "9/13 (69%)"
+  }
  }
 }

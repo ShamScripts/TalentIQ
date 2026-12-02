@@ -8,6 +8,9 @@ const { applyTheme } = require(path.join(SKILL, "scripts/apply_theme.js"));
 const D = JSON.parse(fs.readFileSync("11_Presentation/build/deck_data.json"));
 const F = D.facts;
 const OUT = "11_Presentation/TalentIQ_Final_Presentation.pptx";
+const PBI_DIR = "07_PowerBI/exports";
+const PBI_PAGES = fs.existsSync(PBI_DIR) ? fs.readdirSync(PBI_DIR).filter(f => /^page-\d+\.png$/.test(f)).sort() : [];
+const PBI_OK = PBI_PAGES.length > 0 && fs.existsSync("07_PowerBI/verification.json") && JSON.parse(fs.readFileSync("07_PowerBI/verification.json")).status === "verified";
 
 const THEME = { name: "TalentIQ", headFontFace: "Cambria", bodyFontFace: "Calibri",
   colors: { dk1: "1B2A41", lt1: "FFFFFF", dk2: "14324F", lt2: "EEF3F8", accent1: "1A9E8F", accent2: "2E6DB4", accent3: "D9822B",
@@ -51,7 +54,7 @@ const chartBase = (title, color) => ({ showTitle: true, title, titleFontSize: 12
   chartColors: [color || HEX.blue], showValue: true, dataLabelFontSize: 10, dataLabelColor: HEX.ink, dataLabelFontFace: "+mn-lt", dataLabelFormatCode: "0.0",
   catAxisLabelColor: HEX.muted, valAxisLabelColor: HEX.muted, catAxisLabelFontSize: 10, valAxisLabelFontSize: 9, catAxisLabelFontFace: "+mn-lt", valAxisLabelFontFace: "+mn-lt",
   valGridLine: { color: HEX.grid, size: 0.5 }, catGridLine: { style: "none" }, barGapWidthPct: 60 });
-function img(s, file, x, y, w, h) { s.addImage({ path: file, x, y, w, h, sizing: { type: "contain", w, h } }); }
+function img(s, file, x, y, w, h) { s.addImage({ path: file, x, y, w, h, sizing: { type: "contain", w, h }, altText: path.basename(file) }); }
 
 // 1 Title
 sec("Introduction");
@@ -64,12 +67,12 @@ s.addNotes("Suggested speaker: Shambhavi. Introduce TalentIQ in one line: a work
 
 // 2 Why
 s = content("Introduction", "Why we chose this project",
-  "Suggested speakers: both. Shambhavi: HR operations and AI-enabled HCM perspective. Jessica: data analytics perspective. Philosophy: understand and support employees, not just predict exits.");
-const why = [["HR meets data", "The problem sits where our two domains meet: HR operations and AI-HCM (Shambhavi), and data analytics (Jessica)."],
-             ["Portfolio value", "An end-to-end build we can defend: warehouse, SQL, ML, BI and responsible AI."],
-             ["Our philosophy", "Predictive analytics should help organizations understand and support employees, not simply predict who might leave."]];
-why.forEach((w, i) => { card(s, 0.5 + i * 3.05, 1.25, 2.85, 3.6); txt(s, w[0], { x: 0.7 + i * 3.05, y: 1.45, w: 2.45, h: 0.5, fontSize: 18, bold: true, color: i == 2 ? HEX.teal : HEX.navy, fontFace: "Cambria" });
-  txt(s, w[1], { x: 0.7 + i * 3.05, y: 2.05, w: 2.45, h: 2.6, fontSize: 14 }); });
+  "Suggested speakers: both. Acknowledge that attrition prediction is a common topic; explain we chose it because it connects our professional backgrounds (HR and AI-HCM; data analytics), builds both portfolios, and let us learn data engineering, ML and AI on a real workforce problem. Close on the philosophy.");
+const why = [["A familiar topic, chosen deliberately", "Attrition prediction is a commonly explored problem. We chose it because it is directly relevant to both our professional backgrounds."],
+             ["Two perspectives", "Shambhavi Jha: Human Resources and AI-enabled HCM. Jessica Thomas: Data Analytics. Together: HR judgement plus data engineering, ML and AI."],
+             ["Our philosophy", "Predictive analytics should help organizations understand and support their employees, not simply predict who might leave."]];
+why.forEach((w, i) => { card(s, 0.5 + i * 3.05, 1.25, 2.85, 3.6); txt(s, w[0], { x: 0.7 + i * 3.05, y: 1.45, w: 2.45, h: 0.8, fontSize: 17, bold: true, color: i == 2 ? HEX.teal : HEX.navy, fontFace: "Cambria" });
+  txt(s, w[1], { x: 0.7 + i * 3.05, y: 2.35, w: 2.45, h: 2.4, fontSize: 14 }); });
 
 // 3 Problem
 s = content("Introduction", "The business problem",
@@ -84,16 +87,17 @@ bullets(s, ["Exits are seen after they happen, across fragmented HRMS, payroll, 
             "Constraint: associations are not causes, so actions are hypotheses, not promises"], { x: 5.2, y: 1.25, w: 4.3, h: 3.6 });
 
 // 4 Objectives & scope
-s = content("Introduction", "Scope: every mandatory task delivered",
+s = content("Introduction", "Scope and delivery status",
   "Suggested speaker: Jessica. Walk the table quickly. Be explicit that training effectiveness is not measurable from this data and we say so rather than invent a proxy.");
-const scope = [["Mandatory task (brief)", "Delivered in TalentIQ v1.0"],
+const scope = [["Mandatory task (brief)", "Delivered in TalentIQ"],
   ["Employee analytics warehouse", "DuckDB Bronze / Silver / Gold star schema, 28 DQ checks"],
-  ["Analyze workforce trends", "16 SQL queries + executed EDA notebook"],
+  ["Analyze workforce trends", "20 SQL queries + 4 executed notebooks"],
   ["Attrition risk model + risk scoring", "Logistic regression; out-of-fold scores and bands for all 1,470"],
-  ["CHRO dashboard", "Native Power BI project: 5 pages, 21 DAX measures"],
-  ["KPIs", "Attrition rate, satisfaction, retention risk; training effectiveness not measurable"]];
+  ["CHRO dashboard", "Native Power BI project: 6 pages, 27 DAX measures" + (PBI_OK ? " (opened, refreshed, reconciled)" : " (Desktop verification pending)")],
+  ["KPIs", "Attrition, satisfaction, retention risk observed; training effectiveness shown on a labelled synthetic demo"],
+  ["Beyond the brief (v1.1)", "Streamlit web app (8 modules) and a guarded AI workforce assistant"]];
 s.addTable(scope.map((r, i) => r.map(c => ({ text: c, options: { bold: i == 0, color: i == 0 ? "FFFFFF" : HEX.ink, fill: { color: i == 0 ? HEX.navy : (i % 2 ? "FFFFFF" : HEX.tint) } } }))),
-  { x: 0.5, y: 1.2, w: 9.0, colW: [3.4, 5.6], fontSize: 13, fontFace: "Calibri", border: { type: "solid", color: HEX.grid, pt: 0.5 }, rowH: 0.55 });
+  { x: 0.5, y: 1.15, w: 9.0, colW: [3.0, 6.0], fontSize: 12, fontFace: "Calibri", border: { type: "solid", color: HEX.grid, pt: 0.5 }, rowH: 0.5 });
 
 // 5 Dataset
 sec("Data and engineering");
@@ -158,6 +162,21 @@ const roles = D.role.slice().reverse();
 s.addChart(pres.charts.BAR, [{ name: "Attrition %", labels: roles.map(r => r[0]), values: roles.map(r => r[1]) }],
   Object.assign(chartBase("Attrition rate by job role (%)", HEX.blue), { x: 3.0, y: 1.1, w: 6.5, h: 4.05, barDir: "bar" }));
 
+// Training effectiveness
+s = content("Analysis and modelling", "Training effectiveness: honest gap, shown capability",
+  "Suggested speaker: Shambhavi. The IBM data records participation only, so observed training effectiveness is not measurable and we say so. To show the KPI capability we built a reproducible SYNTHETIC module: enrolment counts equal the real participation; outcomes are generated without attrition data and never used by the model.");
+card(s, 0.5, 1.15, 3.2, 1.7, HEX.navy);
+txt(s, "Observed data", { x: 0.7, y: 1.28, w: 2.9, h: 0.35, fontSize: 13, color: "CFE3F0" });
+txt(s, "Not measurable", { x: 0.7, y: 1.62, w: 2.9, h: 0.5, fontSize: 22, bold: true, color: "FFFFFF", fontFace: "Cambria" });
+txt(s, "Participation only: " + F.avg_trainings + " sessions per employee", { x: 0.7, y: 2.2, w: 2.9, h: 0.55, fontSize: 12, color: "CFE3F0" });
+card(s, 0.5, 3.0, 3.2, 1.95, "FBE9D7");
+txt(s, "SYNTHETIC DEMO", { x: 0.7, y: 3.1, w: 2.9, h: 0.3, fontSize: 12, bold: true, color: HEX.orange });
+txt(s, [{ text: D.td.completion_rate_pct.toFixed(1) + "% completion", options: { breakLine: true } }, { text: D.td.pass_rate_pct_of_completers.toFixed(1) + "% pass rate", options: { breakLine: true } },
+        { text: D.td.avg_learning_gain.toFixed(1) + " pts avg learning gain" }], { x: 0.7, y: 3.45, w: 2.9, h: 1.4, fontSize: 15, bold: true, color: HEX.ink });
+const tdp = D.tdp.slice().reverse();
+s.addChart(pres.charts.BAR, [{ name: "Gain", labels: tdp.map(r => r[0]), values: tdp.map(r => r[1]) }],
+  Object.assign(chartBase("[SYNTHETIC] Avg learning gain by programme (points)", HEX.orange), { x: 3.95, y: 1.1, w: 5.55, h: 3.9, barDir: "bar" }));
+
 // 12 ML method
 s = content("Analysis and modelling", "ML method: no leakage, no overclaiming",
   "Suggested speaker: Jessica for the pipeline, Shambhavi for why protected attributes are excluded. Threshold chosen on development data only; the test set was used once.");
@@ -197,16 +216,22 @@ s.addChart(pres.charts.BAR, [{ name: "Importance", labels: imp.map(r => r[0].rep
 sec("Dashboard and AI");
 s = content("Dashboard and AI", "CHRO dashboard in Power BI",
   "Suggested speaker: Jessica. Live demo from Power BI Desktop. Show slicers filtering both facts, the KPI definitions panel and the risk page's model card. Every card reconciles to the SQL headline query.");
+if (PBI_PAGES.length) {
+  [0, 4].forEach((k, i) => { if (PBI_PAGES[k]) img(s, path.join(PBI_DIR, PBI_PAGES[k]), 0.5 + i * 4.6, 1.1, 4.4, 2.6); });
+  txt(s, "Genuine exports from Power BI Desktop: 6 pages, 27 DAX measures; KPIs reconciled to SQL (headcount 1,470; leavers 237; attrition " + F.attrition_rate + "%).",
+      { x: 0.5, y: 3.95, w: 9.0, h: 0.8, fontSize: 13 });
+} else {
 const pages = [["Executive overview", "Headcount, leavers, attrition, satisfaction, high-risk share"], ["Attrition intelligence", "Role, overtime, travel, level, age band"],
                ["Compensation & career", "Pay by level and role; internal pay position; promotion"], ["Experience & development", "Satisfaction, work-life balance, training participation"],
                ["Predictive retention", "Risk bands, back-test, segment risk, model card"]];
 pages.forEach((p, i) => { const y = 1.15 + i * 0.78; card(s, 0.5, y, 5.2, 0.68);
   txt(s, (i + 1) + "  " + p[0], { x: 0.65, y: y + 0.06, w: 4.9, h: 0.3, fontSize: 14, bold: true });
   txt(s, p[1], { x: 0.65, y: y + 0.36, w: 4.9, h: 0.3, fontSize: 11, color: HEX.muted }); });
-bullets(s, ["Native Power BI project (PBIP): TMDL semantic model, 8 tables, 12 relationships, 21 DAX measures",
+bullets(s, ["Native Power BI project (PBIP): TMDL model, 10 tables, 15 relationships, 27 DAX measures, 6 pages incl. a labelled synthetic training page",
             "Slicers: department, level band, overtime, tenure band",
-            "KPIs reconciled to SQL: headcount 1,470, leavers 237, attrition " + F.attrition_rate + "%",
-            "Report definition validated against Microsoft's PBIR schemas"], { x: 6.0, y: 1.15, w: 3.5, h: 3.8, fontSize: 13 });
+            "Reconciliation targets from SQL: headcount 1,470, leavers 237, attrition " + F.attrition_rate + "%",
+            "Status: report definition schema-valid; Desktop open, refresh and reconciliation pending"], { x: 6.0, y: 1.15, w: 3.5, h: 3.8, fontSize: 13 });
+}
 
 // 16 AI + governance
 s = content("Dashboard and AI", "Grounded AI insights and governance",
@@ -219,6 +244,15 @@ card(s, 5.15, 1.15, 4.35, 3.8);
 txt(s, "Governance", { x: 5.35, y: 1.3, w: 4, h: 0.4, fontSize: 18, bold: true, color: HEX.navy, fontFace: "Cambria" });
 bullets(s, ["Licensed public data, hash-verified provenance, lineage and STTM", "Model card, fairness audit, human oversight",
             "Prohibited: termination, promotion denial, pay or discipline decisions from scores", "AI assistance disclosed"], { x: 5.35, y: 1.8, w: 4.0, h: 3.0, fontSize: 13 });
+
+// App + assistant
+s = content("Dashboard and AI", "TalentIQ web app and AI workforce assistant",
+  "Suggested speaker: Jessica for the app, Shambhavi for the assistant. The app reads the same warehouse and model; nothing is hard-coded. The assistant answers only via whitelisted read-only tools; it is rule-based by default (not generative AI), with an optional Claude tool-use planner not run live. Quote the honest hold-out results.");
+img(s, "13_Portfolio/screenshots/app/hero/01_executive_overview.png", 0.5, 1.1, 4.4, 2.75);
+img(s, "13_Portfolio/screenshots/app/hero/07_ai_assistant.png", 5.1, 1.1, 4.4, 2.75);
+txt(s, "8 modules on the Gold warehouse and saved model: filters, drill-down tables, CSV downloads, hypothetical-profile explorer.", { x: 0.5, y: 4.0, w: 4.4, h: 1.0, fontSize: 12 });
+txt(s, "Assistant: guarded tools, numeric validation. Dev bank " + D.as.passed + "/" + D.as.questions + "; unseen hold-outs " + D.as.holdout_recorded_before_fixes.v1 + " and " + D.as.holdout_recorded_before_fixes.v2 + " before fixes.",
+    { x: 5.1, y: 4.0, w: 4.4, h: 1.0, fontSize: 12 });
 
 // 17 Recommendations
 sec("Recommendations");

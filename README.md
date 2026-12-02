@@ -1,51 +1,48 @@
 # TalentIQ: AI-Powered Workforce Intelligence & Retention Analytics Platform
 
-**Prototype | v1.0 | Techoholic Capstone, Project 9 (Workforce Analytics & Employee Attrition Prediction)**
-Team: Shambhavi Jha (HR and AI-HCM) and Jessica Thomas (Data Analytics)
+**Prototype v1.1 | Techoholic Capstone, Project 9 (Workforce Analytics & Employee Attrition Prediction)**
+Shambhavi Jha (Human Resources and AI-enabled HCM) and Jessica Thomas (Data Analytics)
 
-> Predictive analytics should help organizations understand and support employees, not simply predict who might leave.
+> Predictive analytics should help organizations understand and support their employees, not simply predict who might leave.
 
-TalentIQ is an end-to-end people-analytics prototype: a hash-verified data pipeline, a DuckDB star-schema warehouse, executed SQL and
-notebooks, an explainable attrition model with out-of-fold retention risk scores, a native Power BI CHRO report, grounded AI insights and a governance pack.
+Employee attrition prediction is a commonly explored topic. We chose it deliberately because it connects our professional backgrounds,
+strengthens both our portfolios, and let us learn how data engineering, machine learning and AI can address practical workforce challenges.
 
-**Data:** IBM HR Analytics Employee Attrition & Performance, a *fictional* dataset created by IBM data scientists (1,470 employees, one undated snapshot),
-from IBM's GitHub repository `IBM/employee-attrition-aif360`, licensed ODbL 1.0 / DbCL 1.0. Not real employee data. No employer data is used.
-This is a prototype: not deployed, not endorsed by any employer. Built with AI assistance (Claude, Anthropic), as permitted by the programme.
+**Data:** IBM HR Analytics Employee Attrition & Performance, a *fictional* dataset created by IBM data scientists (1,470 employees, one
+undated snapshot), obtained from IBM's GitHub repository `IBM/employee-attrition-aif360`, licensed ODbL 1.0 / DbCL 1.0. Not real employee data;
+no employer data is used. A separate, clearly labelled **synthetic** training-effectiveness module demonstrates a KPI the real data cannot measure.
+Prototype only: not deployed, not endorsed by any employer. Built with AI assistance (Claude, Anthropic), as permitted by the programme.
 
-## Results at a glance (all from executed code)
-| | |
+## What is in it
+| Component | Status (evidence) |
 |---|---|
-| Data quality | 28 automated checks: 27 pass, 1 informational, 0 fail; negative tests confirm detection |
-| Snapshot attrition | 237 / 1,470 = 16.1% (a snapshot proportion, not annual turnover) |
-| Strongest associations | Overtime (30.5% vs 10.4%), 0-1 years tenure (34.9%), job level 1 (26.3%) |
-| Model | Logistic regression; held-out ROC-AUC 0.804, PR-AUC 0.592 (baseline 0.160) |
-| Risk bands (back-test) | High band: 266 employees, observed attrition 52.6%, holds 59% of leavers |
-| Fairness | Gender, age, marital status excluded from inputs; recall gap for age 50+ disclosed |
+| Hash-verified Bronze/Silver/Gold pipeline, DuckDB star schema | Verified: 28 DQ checks (27 pass, 0 fail, 1 info) |
+| SQL analytics (20 queries) and 4 executed notebooks | Verified by `run_all.py` |
+| Attrition model + out-of-fold retention risk bands | Verified: held-out ROC-AUC 0.804, PR-AUC 0.592 (baseline 0.160) |
+| Fairness audit and age 50+ investigation | Verified; recall gap disclosed (44% vs 84%) |
+| Training effectiveness | Observed: not measurable. Synthetic demo: 7/7 checks pass |
+| Power BI CHRO report (PBIP: 6 pages, 27 measures) | Schema-valid; Desktop refresh and KPI reconciliation pending (see `00_Project_Management/STATUS.md`) |
+| Streamlit app (8 modules) | Verified by headless tests on every page; screenshots in `13_Portfolio/screenshots/app/` |
+| AI workforce assistant | Rule-based planner (not generative AI) over guarded read-only tools; dev bank 42/42, unseen hold-outs 8/15 (53%) and 9/13 (69%) before fixes; optional Claude planner tested with mocks only |
+| Microsoft Fabric | Not implemented (needs a non-employer account) |
 
-## Reproduce
+## Quick start
 ```bash
 pip install -r requirements.txt
-python run_all.py        # pipeline -> executed notebooks -> risk load -> STTM -> insights -> docs -> tests
+python run_all.py                 # rebuild data, notebooks, model, demo, docs, then run all tests
+streamlit run app/TalentIQ.py     # open http://localhost:8501
 ```
-Python 3.13, seed 42. `run_all.py` stops on any DQ failure or test failure. Power BI: see `07_PowerBI/POWERBI_GUIDE.md`.
+Power BI: `python 07_PowerBI/build_pbip.py "<absolute path to data\gold\>"`, then open `07_PowerBI/TalentIQ/TalentIQ.pbip` (guide: `07_PowerBI/POWERBI_GUIDE.md`).
+Configuration: `config.example.yaml` (copy to `config.yaml`) and environment variables `TALENTIQ_ROOT`, `TALENTIQ_SEED`, optional `ANTHROPIC_API_KEY` + `TALENTIQ_USE_LLM=1`.
+
+## Tech stack
+Python 3.13, DuckDB, Parquet, pandas, scikit-learn, LightGBM, Jupyter (nbclient), Power BI (PBIP: TMDL + PBIR), Streamlit, Plotly, pytest, GitHub Actions.
 
 ## Repository map
-| Folder | Contents |
-|---|---|
-| `00_Project_Management` | Execution pack, tracker, `STATUS.md`, `MANIFEST.md` |
-| `01_Raw_Datasets` | Raw IBM CSV (ODbL; attribution above) |
-| `02_Data_Engineering` | Bronze ingestion, pipeline runner, risk loader, notebook 01, run logs |
-| `03_Data_Modelling` | Architecture, data flow and star schema diagrams (DOT + SVG/PNG), STTM |
-| `04_SQL_Analytics` | DDL, loads, 28 DQ checks, 16 analytics queries, outputs |
-| `05_EDA` | Executed EDA notebook, figures, summary JSON |
-| `06_Machine_Learning` | Executed ML notebook, model artifact, metrics, fairness, importance |
-| `07_PowerBI` | PBIP project generator and output, DAX, theme, guide |
-| `08_AI_Insights` | Facts, grounded insights engine, insights report |
-| `09_Governance` | Governance framework, model card, licence and provenance, lineage |
-| `10_Documentation` | Problem statement, DQ report, data model, ML evaluation report, recommendations |
-| `11_Presentation` | 18-slide editable deck, speaker script and viva questions |
-| `12_Final_Submission` | Executive summary (2 pages) and submission manifest |
-| `13_Portfolio` | Reserved for v1.1 portfolio materials (after approval) |
+`00_Project_Management` trackers and status | `01_Raw_Datasets` raw CSV | `02_Data_Engineering` ingestion and loaders | `03_Data_Modelling` diagrams and STTM |
+`04_SQL_Analytics` SQL and outputs | `05_EDA` | `06_Machine_Learning` | `07_PowerBI` | `08_AI_Insights` insights and assistant evaluation |
+`09_Governance` | `10_Documentation` reports | `11_Presentation` deck and viva prep | `12_Final_Submission` executive summary |
+`13_Portfolio` case studies, LinkedIn drafts, CV entries, screenshots | `app` Streamlit app | `src/talentiq` reusable package | `tests`.
 
 ## Licence and attribution
-Code: to be chosen by the authors before public release. Data: IBM HR Analytics Employee Attrition & Performance, ODbL 1.0 / DbCL 1.0 (see `09_Governance/Data_Licence_and_Provenance.md`).
+Code licence: to be chosen by the authors before public release (`13_Portfolio/Licensing_Options.md`). Data: IBM HR Analytics Employee Attrition & Performance, ODbL 1.0 / DbCL 1.0.
