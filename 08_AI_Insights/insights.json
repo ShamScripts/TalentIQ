@@ -1,0 +1,83 @@
+{
+  "generated_by": "Claude Opus 5.5 (Anthropic), drafted from facts.json during development; numbers bound to facts and machine-verified",
+  "insights": [
+    {
+      "id": "I01",
+      "type": "observed",
+      "title": "Attrition is concentrated, not uniform",
+      "text": "237 of 1,470 employees (16.1%) are recorded as leavers in this single snapshot. Rates range from 13.8% in Research & Development to 20.6% in Sales, and from 2.5% for Research Directors to 39.8% for Sales Representatives (n = 83). This is a snapshot proportion, not an annual turnover rate."
+    },
+    {
+      "id": "I02",
+      "type": "observed",
+      "title": "The first year is the highest-attrition period",
+      "text": "Employees with 0-1 years at the company show 34.9% attrition (n = 215) versus 9.7% for 20+ years. Median tenure is 3 years for leavers and 6 years for stayers. Because tenure is recorded at exit for leavers, part of this pattern reflects when people leave."
+    },
+    {
+      "id": "I03",
+      "type": "observed",
+      "title": "Overtime is the strongest single association",
+      "text": "Employees working overtime show 30.5% attrition against 10.4% for those who do not, about 2.9 times higher (n = 416 on overtime). The highest-rate segment is entry-level staff in their first 0-2 years who work overtime: 40 of 65 left (61.5%)."
+    },
+    {
+      "id": "I04",
+      "type": "observed",
+      "title": "Experience scores separate leavers from stayers",
+      "text": "The satisfaction index averages 2.51 for leavers versus 2.76 for stayers (1-4 scale). Employees rating work-life balance at the lowest level show 31.2% attrition (n = 80)."
+    },
+    {
+      "id": "I05",
+      "type": "observed",
+      "title": "Pay level matters more than internal pay position",
+      "text": "Median monthly income is 3,202 for leavers and 5,204 for stayers, but pay is tied to level: job level 1 alone shows 26.3% attrition (n = 543). Within the same role and level, those paid below 0.85 of the median show 19.1% versus 15.4% around the median. Market competitiveness cannot be assessed: there is no external benchmark."
+    },
+    {
+      "id": "I06",
+      "type": "observed",
+      "title": "Training effectiveness cannot be measured",
+      "text": "Employees attended 2.8 training sessions on average last year. The association between sessions and attrition is weak (Spearman rho = -0.05). The data has no training outcomes, so training effectiveness is reported as not measurable."
+    },
+    {
+      "id": "P01",
+      "type": "prediction",
+      "title": "A retrospective model separates higher- and lower-risk profiles",
+      "text": "The selected logistic regression model reached ROC-AUC 0.804 (bootstrap 95% interval 0.72-0.87) and PR-AUC 0.592 against a 0.160 baseline on 294 held-out employees. At the 0.20 operating threshold it identified 30 of 47 held-out leavers (recall 64%, precision 41%). The strongest drivers by permutation importance are overtime, monthly income and job satisfaction."
+    },
+    {
+      "id": "P02",
+      "type": "prediction",
+      "title": "Risk bands are well separated in back-testing",
+      "text": "266 employees (18.1% of the workforce) fall in the High band (out-of-fold probability at least 0.30). Their observed attrition was 52.6% versus 6.4% in the Low band, and the High band contains 59% of all leavers. These are retrospective classifications, not validated forecasts of future exits."
+    },
+    {
+      "id": "P03",
+      "type": "prediction",
+      "title": "Fairness: one material gap to monitor",
+      "text": "Gender, age and marital status are excluded from model inputs; including them would move cross-validated PR-AUC only from 0.646 to 0.663. Recall is similar by gender (75% female, 69% male) but lower for employees aged 50+ (44%) than for 18-29 (84%), so the model under-detects older leavers."
+    },
+    {
+      "id": "R01",
+      "type": "recommendation",
+      "title": "Make workload the first lever",
+      "text": "Review sustained overtime in Sales and Laboratory Technician teams, starting with entry-level staff in their first two years (the 61.5% segment). Evidence: I01, I03. Test the effect with a pilot and a comparison group before scaling."
+    },
+    {
+      "id": "R02",
+      "type": "recommendation",
+      "title": "Strengthen the first-year experience",
+      "text": "Add structured 30/60/90-day check-ins, buddying and early career conversations for new joiners, where attrition is 34.9%. Evidence: I02, I04."
+    },
+    {
+      "id": "R03",
+      "type": "recommendation",
+      "title": "Use risk scores only for aggregate, supportive planning",
+      "text": "Use band counts by team to prioritise stay interviews and manager support. Never use an individual score for termination, promotion, pay or discipline decisions; keep a human reviewer in every action. Evidence: P01, P02, P03."
+    },
+    {
+      "id": "R04",
+      "type": "recommendation",
+      "title": "Collect the data the brief asks for but this dataset lacks",
+      "text": "Capture training outcomes, dated events and an external pay benchmark so that training effectiveness, annual turnover and salary competitiveness can be measured in a later release. Evidence: I05, I06."
+    }
+  ]
+}
