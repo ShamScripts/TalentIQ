@@ -1,33 +1,24 @@
-# TalentIQ STATUS | Checkpoint 3: integration and submission readiness | 2 Dec 2026, ~23:30 Dubai time
+# TalentIQ STATUS | Checkpoint 4: pre-handover infrastructure | 2 Dec 2026, ~23:59 Dubai time
 
-## Operational verification this checkpoint
-| Item | Result | Evidence |
-|---|---|---|
-| Full rebuild (Linux) | ALL STEPS OK, 13 steps, ~55 s | `python run_all.py` |
-| Tests | 50 passed | `python -m pytest -q tests` |
-| Windows readiness (static) | 73 file reads/writes made explicit UTF-8; UTF-8 mode in run_all and CI; Poppler replaced by PyMuPDF; platform-aware Python/Chrome calls | `10_Documentation/07_Technical_Audit.md`, commit log |
-| Windows build (actual) | **Not yet run on Windows**: the laptop shell is a Linux VM and computer use is disabled; CI (windows-latest) needs GitHub connected | Human/CI step below |
-| Power BI verifier | Tested on generated PDFs (accepts correct, rejects wrong) | `tests/test_v11_components.py` |
-| Power BI Desktop | **Not opened yet** (D10 blocked) | needs a team member |
-| Fabric | **Blocked**: the Claude app's built-in browser is signed in with the employer account (shambhavi@employer.com) and Fabric started a signup with it; Claude closed the tab before any action. Needs a BITS/personal account | |
-| GitHub CI | **Blocked**: no GitHub account linked to Claude (gh token invalid; list_repos refused) | |
-| Submission package | Built: 13 folders, PDFs of reports, manifest; reports 2 deliverables not fully verified (D10, D11) | `python tools/build_submission.py` |
+## Verified this checkpoint
+| Item | Result |
+|---|---|
+| Full rebuild | ALL STEPS OK (15 steps, ~56 s); 59 passed |
+| Baseline | Tag `v1.1.0` on the verified commit |
+| Fabric | BITS account confirmed (no employer account); free Fabric + Power BI trial activated with explicit approval; workspace `TalentIQ` and Lakehouse `talentiq_lh` created |
+| Fabric notebooks | Bronze/Silver/Gold PySpark notebooks executed locally: Gold identical to DuckDB (7/7 tables); not yet run in Fabric |
+| RAG starter | Retrieval with citations; recall@3 = 0.9 (10 questions) |
+| LLM framework | Disabled by default; budget, dry-run, identifier guard, grounding check; mock-tested; no live calls, no charges |
+| MLOps | Integrity + PSI drift monitor; injected drift detected in tests |
+| Deployment | Dockerfile, deploy guide, .env and secrets templates (not built/deployed) |
+| Handover | Guides for Jessica, Siddhi, Shambhavi; CONTRIBUTING with branch model; Integration_Status_Report.md |
 
-## Corrections made at source (generators and diagrams)
-Slides 5, 6, 7, 9, 16 (pages and notes), 19; architecture, data-flow and star-schema diagrams; executive summary footer (v1.1.0) and page-2 balance
-(still exactly 2 pages); problem statement (20 SQL queries), data model (demo tables), Power BI guide (10 tables, 6 pages, 15 relationships listed); tracker slide count.
-
-## Team
-Three members: Shambhavi Jha, Jessica Thomas, Siddhi Mishra (background pending). Allocation: `00_Project_Management/Team_Task_Allocation.md`.
-Validation guides: `10_Documentation/Validation_Guides/`. Windows guide: `10_Documentation/Windows_Setup_and_Run_Guide.md`.
-No human review is marked complete; all register validations remain Pending until recorded by the member.
-
-## Genuine blockers requiring people
-1. **Power BI (mandatory):** Jessica (or any member) opens the PBIP on Windows, refreshes, saves `.pbix`, exports the PDF, runs `tools/verify_powerbi_export.py`.
-2. **Windows build:** Siddhi (or any member) follows the Windows guide on a clean folder and records the result; or connect GitHub so CI runs on windows-latest.
-3. **GitHub (optional for submission):** connect GitHub in Claude settings and create an empty **private** repo; approve the push.
-4. **Fabric (optional bonus):** sign in with a BITS/personal account in a browser profile without the employer session.
-5. **Registration:** confirm the three-member team with the programme.
+## Blockers requiring people
+1. **D10 Power BI Desktop verification (mandatory)**: Jessica, task J1.
+2. **Private GitHub repo**: Shambhavi creates empty private `ShamScripts/TalentIQ` (this session cannot create repos); Claude pushes main, tag and branches.
+3. **Streamlit Community Cloud**: sign-in (accepts terms) by the account owner; then Siddhi S5.
+4. **Windows build**: Siddhi S0.
+5. **Registration** of the three-member team; **reviews** in the contribution register.
 
 ## Previous checkpoints
 

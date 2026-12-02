@@ -54,11 +54,13 @@ RUBRIC = [("R01", "Business Understanding & Problem Definition", 10, "D01, D13",
           ("R09", "Documentation & Governance", 5, "09_Governance; 10_Documentation", V), ("R10", "Final Presentation & Business Recommendations", 10, "D11-D13", P)]
 for rid, name, w, ev, st in RUBRIC:
     M.append((rid, f"Rubric ({w}%)", name, "Evidence: " + ev, ev, "Linked deliverables verified", "", st, ""))
-BON = [("B01", "Microsoft Fabric", "Blocked: needs personal/university sign-in", "Not implemented"), ("B02", "Databricks", "Not pursued", ""),
-       ("B03", "Real-time Streaming", "Not pursued", ""), ("B04", "RAG", "Not pursued: grounded tool-use chosen instead", ""),
-       ("B05", "Agentic AI", "Partial: tool-using assistant (rule planner; LLM planner mocked only)", "08_AI_Insights/08_AI_Assistant_Report.md"),
-       ("B06", "MLOps", "Partial: pinned env, model registry with hashes, reproducible rebuild", "06_Machine_Learning/artifacts/model_registry.json"),
-       ("B07", "CI/CD", "Partial: GitHub Actions workflow written (Linux + Windows); not executed until repo is pushed", ".github/workflows/ci.yml"),
+BON = [("B01", "Microsoft Fabric", "Partial: trial active (BITS account), workspace + Lakehouse created; Spark notebooks pass exact local parity; not yet run in Fabric", "fabric/; workspace <workspace-id>"),
+       ("B02", "Databricks", "Not pursued", ""),
+       ("B03", "Real-time Streaming", "Not pursued", ""),
+       ("B04", "RAG", "Partial: retrieval starter (TF-IDF, citations, recall@3 0.9); no LLM synthesis yet", "src/talentiq/rag.py"),
+       ("B05", "Agentic AI", "Partial: tool-using assistant (rule planner); LLM framework mock-tested only", "src/talentiq/assistant.py; src/talentiq/llm.py"),
+       ("B06", "MLOps", "Partial: model registry + integrity/drift monitor (tested) + monitor workflow (not executed)", "mlops/; 06_Machine_Learning/artifacts/model_registry.json"),
+       ("B07", "CI/CD", "Partial: workflows written (Linux + Windows CI, monitor); not executed until repo is pushed", ".github/workflows/"),
        ("B08", "Data Lineage", V, "09_Governance/lineage.md; STTM"), ("B09", "Governance Framework", V, "09_Governance/"),
        ("B10", "AI-powered Decision Support", "Partial: assistant + evidence-linked recommendations (aggregate only)", "app; 08_AI_Insights")]
 for bid, name, st, ev in BON:
@@ -72,7 +74,12 @@ PORT = [
  ("P06", "Model registry / versioning", "06_Machine_Learning/artifacts/model_registry.json", "Generated in run_all", V, ""),
  ("P07", "Unit/integration/negative tests", "tests/", "pytest", V, ""),
  ("P08", "README, case studies, LinkedIn, CV bullets, interview prep, demo storyboard", "13_Portfolio/", "Claims checked against evidence", "In progress", "Publication requires approval"),
- ("P09", "Microsoft Fabric version", "-", "-", "Blocked", "Account"),
+ ("P09", "Microsoft Fabric version", "fabric/", "Trial + workspace + Lakehouse created; local Spark parity 7/7", "Partial", "Run notebooks in Fabric (Jessica)"),
+ ("P11", "RAG starter", "src/talentiq/rag.py", "recall@3 0.9 (10 questions)", "Partial", "Embeddings, synthesis (Siddhi)"),
+ ("P12", "LLM framework", "src/talentiq/llm.py", "Mock tests only; no live call", "Partial", "Approval for paid API; or local Ollama"),
+ ("P13", "MLOps monitor", "mlops/monitor.py", "Integrity OK; injected drift detected (test)", "Partial", "Scheduling/alerting"),
+ ("P14", "Deployment configs", "Dockerfile; deploy/", "Not built/deployed", "Written", "Streamlit Cloud sign-in by user"),
+ ("P15", "Private GitHub repo", "-", "Cannot be created from this session", "Blocked", "User creates empty private ShamScripts/TalentIQ"),
  ("P10", "Public GitHub release", "-", "-", "Not started", "Approval + licence choice"),
 ]
 out = ROOT / "00_Project_Management/TalentIQ_Compliance_Tracker.xlsx"

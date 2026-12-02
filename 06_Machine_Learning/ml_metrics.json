@@ -56,7 +56,7 @@
       "cv_pr_auc_mean": 0.1616,
       "cv_pr_auc_sd": 0.0003,
       "cv_brier_mean": 0.1355,
-      "seconds": 0.2
+      "seconds": 0.1
     },
     {
       "model": "Logistic regression",
@@ -65,7 +65,7 @@
       "cv_pr_auc_mean": 0.646,
       "cv_pr_auc_sd": 0.0542,
       "cv_brier_mean": 0.0913,
-      "seconds": 0.6
+      "seconds": 0.8
     },
     {
       "model": "Random forest",
@@ -74,7 +74,7 @@
       "cv_pr_auc_mean": 0.5706,
       "cv_pr_auc_sd": 0.0582,
       "cv_brier_mean": 0.1049,
-      "seconds": 4.2
+      "seconds": 4.4
     },
     {
       "model": "Gradient boosting (LightGBM)",
@@ -83,7 +83,7 @@
       "cv_pr_auc_mean": 0.6173,
       "cv_pr_auc_sd": 0.0624,
       "cv_brier_mean": 0.0961,
-      "seconds": 0.9
+      "seconds": 0.7
     }
   ],
   "sensitivity_protected_attributes": {

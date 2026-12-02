@@ -27,7 +27,7 @@ explainability, risk scoring, AI assistant, application, security. Status reflec
 | A19 | Fabric | Not accessible in this session (needs personal/university sign-in) | Blocker for bonus | Local DuckDB implementation retained |
 
 ## Model versioning
-Registered `talentiq-attrition-1.0.0`: artifact SHA-256 `4cbe2bc1649ac24d...`, training data SHA-256 `aace8378e7997081...`,
+Registered `talentiq-attrition-1.0.0`: artifact SHA-256 `3ce96443f288f633...`, training data SHA-256 `aace8378e7997081...`,
 raw source `a5c31e38bd7fafc9...` (`06_Machine_Learning/artifacts/model_registry.json`).
 
 ## Test evidence
