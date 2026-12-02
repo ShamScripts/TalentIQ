@@ -188,7 +188,7 @@ fig.tight_layout(); fig.savefig(FIG / "01_evaluation.png"); plt.show()
 # %%
 feat_in = NUM + CAT
 pi = permutation_importance(final_pipe, X_test[feat_in + PROTECTED + ["employee_number"]], y_test, scoring="average_precision",
-                            n_repeats=30, random_state=SEED, n_jobs=-1)
+                            n_repeats=30, random_state=SEED, n_jobs=1)  # single-process: avoids a joblib temp-folder cleanup error on Windows
 imp = pd.DataFrame({"feature": X_test.columns, "importance_mean": pi.importances_mean, "importance_sd": pi.importances_std})
 imp = imp[imp.feature.isin(feat_in)].sort_values("importance_mean", ascending=False).reset_index(drop=True)
 assert imp[imp.feature.isin(PROTECTED)].empty
