@@ -42,7 +42,22 @@ def _where(filters: dict) -> tuple[str, list]:
     return ("WHERE " + " AND ".join(cl)) if cl else "", ps
 
 
+def _freeze(filters):
+    return tuple(sorted((k, tuple(v) if isinstance(v, (list, tuple)) else v) for k, v in (filters or {}).items()))
+
+
+_CACHE: dict = {}
+
+
 def summary(by: list[str] | str | None = None, filters: dict | None = None, suppress: bool = True) -> pd.DataFrame:
+    """Cached wrapper: identical (by, filters) requests reuse the result (data only changes on rebuild)."""
+    key = (tuple([by] if isinstance(by, str) else (by or [])), _freeze(filters), suppress, WAREHOUSE.stat().st_mtime if WAREHOUSE.exists() else 0)
+    if key not in _CACHE:
+        _CACHE[key] = _summary(by, filters, suppress)
+    return _CACHE[key].copy()
+
+
+def _summary(by: list[str] | str | None = None, filters: dict | None = None, suppress: bool = True) -> pd.DataFrame:
     by = [by] if isinstance(by, str) else (by or [])
     for b in by:
         if b not in DIMENSIONS:

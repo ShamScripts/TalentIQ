@@ -7,6 +7,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import streamlit as st  # noqa: E402
 
 st.set_page_config(page_title="TalentIQ | Workforce Intelligence", page_icon="◆", layout="wide")
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+from talentiq.bootstrap import ensure_warehouse  # noqa: E402
+
+with st.spinner("Preparing the TalentIQ warehouse (first run only)..."):
+    ensure_warehouse()
 import talentiq_ui as ui  # noqa: E402
 
 ui.setup()

@@ -18,3 +18,4 @@ derby.log
 .streamlit/secrets.toml
 rag/index.joblib
 mlops/monitoring_report.json
+warehouse/*.duckdb
