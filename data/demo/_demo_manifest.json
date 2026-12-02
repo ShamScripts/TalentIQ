@@ -1,0 +1,13 @@
+{
+  "generator_version": "training-demo-1.0",
+  "seed": 2068,
+  "programmes": 8,
+  "enrolments": 4115,
+  "employees_with_enrolments": 1416,
+  "inputs_used": [
+    "employee_number",
+    "department",
+    "training_times_last_year"
+  ],
+  "label": "SYNTHETIC DEMONSTRATION DATA - not observed outcomes"
+}

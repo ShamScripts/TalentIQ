@@ -25,15 +25,18 @@ def tag(*parts: str) -> str:
 
 
 TABLES = ["dim_employee", "dim_department", "dim_job_role", "dim_job_level", "dim_tenure_band",
-          "dim_work_pattern", "fact_workforce_snapshot", "fact_retention_risk"]
+          "dim_work_pattern", "fact_workforce_snapshot", "fact_retention_risk",
+          "demo_dim_training_programme", "demo_fact_training_enrolment"]
 HIDDEN = {"employee_key", "department_key", "job_role_key", "job_level_key", "tenure_band_key", "work_pattern_key",
-          "risk_band_order", "min_years", "max_years"}
+          "risk_band_order", "min_years", "max_years", "programme_key", "generator_seed", "cohort_seq"}
 SORT_BY = {("dim_tenure_band", "tenure_band"): "tenure_band_key", ("fact_retention_risk", "risk_band"): "risk_band_order"}
 RELATIONSHIPS = [(f, k, d) for f in ["fact_workforce_snapshot", "fact_retention_risk"] for k, d in [
     ("employee_key", "dim_employee"), ("department_key", "dim_department"), ("job_role_key", "dim_job_role"),
-    ("job_level_key", "dim_job_level"), ("tenure_band_key", "dim_tenure_band"), ("work_pattern_key", "dim_work_pattern")]]
+    ("job_level_key", "dim_job_level"), ("tenure_band_key", "dim_tenure_band"), ("work_pattern_key", "dim_work_pattern")]] + [
+    ("demo_fact_training_enrolment", "employee_key", "dim_employee"), ("demo_fact_training_enrolment", "department_key", "dim_department"),
+    ("demo_fact_training_enrolment", "programme_key", "demo_dim_training_programme")]
 
-F, R = "fact_workforce_snapshot", "fact_retention_risk"
+F, R, TD = "fact_workforce_snapshot", "fact_retention_risk", "demo_fact_training_enrolment"
 # (table, name, DAX, format, description) -- definitions identical to 04_SQL_Analytics/05_analytics.sql
 MEASURES = [
     (F, "Headcount", f"COUNTROWS({F})", "#,0", "Employees in the snapshot"),
@@ -56,6 +59,12 @@ MEASURES = [
     (R, "High Risk %", "DIVIDE([High Risk Employees], [Scored Employees])", "0.0%", "Retention Risk KPI"),
     (R, "Watch List (Medium+High) %", f"DIVIDE(CALCULATE(COUNTROWS({R}), {R}[risk_band] IN {{\"Medium\", \"High\"}}), [Scored Employees])", "0.0%", "Probability >= 0.20 (F2 operating threshold)"),
     (R, "Avg Retention Risk", f"AVERAGE({R}[risk_probability])", "0.0%", "Mean out-of-fold predicted probability"),
+    (TD, "SYN Enrolments", f"COUNTROWS({TD})", "#,0", "SYNTHETIC DEMO: training enrolments"),
+    (TD, "SYN Completion Rate", f"AVERAGE({TD}[completed_flag])", "0.0%", "SYNTHETIC DEMO: completed / enrolled"),
+    (TD, "SYN Pass Rate", f"AVERAGE({TD}[passed_flag])", "0.0%", "SYNTHETIC DEMO: post score >= 70 among completers"),
+    (TD, "SYN Avg Learning Gain", f"AVERAGE({TD}[learning_gain])", "0.0", "SYNTHETIC DEMO: post minus pre score (points), completers"),
+    (TD, "SYN Avg Pre Score", f"AVERAGE({TD}[pre_score])", "0.0", "SYNTHETIC DEMO"),
+    (TD, "SYN Avg Post Score", f"AVERAGE({TD}[post_score])", "0.0", "SYNTHETIC DEMO"),
     (R, "Observed Attrition in Band", f"DIVIDE(SUM({R}[attrition_flag]), [Scored Employees])", "0.0%", "Back-test: observed attrition among scored employees"),
 ]
 TYPE_MAP = {"int64": ("int64", "Int64.Type", "0"), "float64": ("double", "type number", "0.00"),
@@ -63,6 +72,8 @@ TYPE_MAP = {"int64": ("int64", "Int64.Type", "0"), "float64": ("double", "type n
 
 
 def col_type(s: pd.Series) -> tuple[str, str, str | None]:
+    if pd.api.types.is_bool_dtype(s) or set(s.dropna().astype(str).unique()) <= {"True", "False"} and s.notna().any():
+        return ("boolean", "type logical", None)
     if pd.api.types.is_integer_dtype(s):
         return TYPE_MAP["int64"]
     if pd.api.types.is_float_dtype(s):
@@ -292,6 +303,26 @@ def build_report(base: Path) -> None:
         ("Use for supportive, aggregate workforce planning. No automated termination, promotion denial or discipline.", {"fontSize": "9pt", "fontWeight": "bold", "color": ORANGE}),
     ])
     p.slicers()
+
+    p = Page("p6_training_demo", "Training Effectiveness (Synthetic Demo)"); pages.append(p)
+    p.header("SYNTHETIC DEMONSTRATION DATA. Not observed outcomes. Shows the KPI capability the IBM data cannot support. Not used by the model.")
+    for i, (m, l) in enumerate([("SYN Enrolments", "Enrolments (synthetic)"), ("SYN Completion Rate", "Completion rate (synthetic)"),
+                                ("SYN Pass Rate", "Pass rate, completers (synthetic)"), ("SYN Avg Learning Gain", "Avg learning gain, pts (synthetic)")]):
+        p.card(10 + i * 260, 76, TD, m, l, w=250)
+    p.bar(10, 184, 520, 300, "demo_dim_training_programme", "programme_name", TD, "SYN Avg Learning Gain", "Avg learning gain by programme (synthetic)", color=ORANGE)
+    p.bar(540, 184, 510, 300, "demo_dim_training_programme", "programme_name", TD, "SYN Pass Rate", "Pass rate by programme (synthetic)", color=ORANGE)
+    p.table(10, 492, 640, 220, [("Column", "demo_dim_training_programme", "programme_name"), ("Column", "demo_dim_training_programme", "scope"),
+                                ("Measure", TD, "SYN Enrolments"), ("Measure", TD, "SYN Completion Rate"), ("Measure", TD, "SYN Avg Pre Score"),
+                                ("Measure", TD, "SYN Avg Post Score"), ("Measure", TD, "SYN Pass Rate")], "Programme scorecard (synthetic)")
+    p.text(660, 492, 390, 220, [
+        ("About this page", {"fontSize": "12pt", "fontWeight": "bold", "color": ORANGE}),
+        ("Enrolment counts per employee equal the real IBM TrainingTimesLastYear; everything else is generated.", {"fontSize": "9pt", "color": INK}),
+        ("Effectiveness = Kirkpatrick level 2: pre/post assessment gain and pass rate (pass mark 70).", {"fontSize": "9pt", "color": INK}),
+        ("Generated without attrition, pay, satisfaction or performance data, so it cannot explain attrition.", {"fontSize": "9pt", "color": INK}),
+        ("Observed KPI status: training effectiveness is NOT measurable in the IBM data.", {"fontSize": "9pt", "fontWeight": "bold", "color": ORANGE}),
+    ])
+    p.slicer(1060, 76, 210, 60, "dim_department", "department_name", "Department")
+    p.slicer(1060, 142, 210, 60, "demo_fact_training_enrolment", "completion_status", "Completion status")
 
     for pg in pages:
         pd_ = d / "definition/pages" / pg.pid

@@ -1,0 +1,4 @@
+data_label,department_name,enrolments,completion_rate_pct,pass_rate_pct,avg_learning_gain
+SYNTHETIC DEMO,Human Resources,161,86.3,41.7,9.05
+SYNTHETIC DEMO,Research & Development,2684,85.7,41.3,8.76
+SYNTHETIC DEMO,Sales,1270,85.0,43.3,8.07

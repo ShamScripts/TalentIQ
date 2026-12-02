@@ -1,0 +1,20 @@
+{
+  "questions": 42,
+  "passed": 42,
+  "answer_questions": 31,
+  "refusal_questions": 11,
+  "routing_accuracy": 1.0,
+  "value_check_accuracy": 1.0,
+  "grounding_rate": 1.0,
+  "planner": "rule-based planner (deterministic; not generative AI)",
+  "llm_tested": false,
+  "holdout_v1_questions": 15,
+  "holdout_v1_passed": 15,
+  "holdout_v1_note": "v1 hold-out was 8/15 before general planner fixes; later values are after fixes and therefore optimistic",
+  "holdout_v2_questions": 13,
+  "holdout_v2_passed": 13,
+  "holdout_recorded_before_fixes": {
+    "v1": "8/15 (53%)",
+    "v2": "9/13 (69%)"
+  }
+}

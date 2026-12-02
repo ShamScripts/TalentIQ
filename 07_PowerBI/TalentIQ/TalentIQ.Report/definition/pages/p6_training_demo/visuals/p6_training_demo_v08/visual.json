@@ -1,0 +1,155 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "p6_training_demo_v08",
+  "position": {
+    "x": 10,
+    "y": 492,
+    "z": 8000,
+    "width": 640,
+    "height": 220,
+    "tabOrder": 8000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "demo_dim_training_programme"
+                    }
+                  },
+                  "Property": "programme_name"
+                }
+              },
+              "queryRef": "demo_dim_training_programme.programme_name",
+              "nativeQueryRef": "programme_name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "demo_dim_training_programme"
+                    }
+                  },
+                  "Property": "scope"
+                }
+              },
+              "queryRef": "demo_dim_training_programme.scope",
+              "nativeQueryRef": "scope"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "demo_fact_training_enrolment"
+                    }
+                  },
+                  "Property": "SYN Enrolments"
+                }
+              },
+              "queryRef": "demo_fact_training_enrolment.SYN Enrolments",
+              "nativeQueryRef": "SYN Enrolments"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "demo_fact_training_enrolment"
+                    }
+                  },
+                  "Property": "SYN Completion Rate"
+                }
+              },
+              "queryRef": "demo_fact_training_enrolment.SYN Completion Rate",
+              "nativeQueryRef": "SYN Completion Rate"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "demo_fact_training_enrolment"
+                    }
+                  },
+                  "Property": "SYN Avg Pre Score"
+                }
+              },
+              "queryRef": "demo_fact_training_enrolment.SYN Avg Pre Score",
+              "nativeQueryRef": "SYN Avg Pre Score"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "demo_fact_training_enrolment"
+                    }
+                  },
+                  "Property": "SYN Avg Post Score"
+                }
+              },
+              "queryRef": "demo_fact_training_enrolment.SYN Avg Post Score",
+              "nativeQueryRef": "SYN Avg Post Score"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "demo_fact_training_enrolment"
+                    }
+                  },
+                  "Property": "SYN Pass Rate"
+                }
+              },
+              "queryRef": "demo_fact_training_enrolment.SYN Pass Rate",
+              "nativeQueryRef": "SYN Pass Rate"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Programme scorecard (synthetic)'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1B2A41'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

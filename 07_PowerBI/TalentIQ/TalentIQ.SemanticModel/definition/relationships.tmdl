@@ -45,3 +45,15 @@ relationship ae950cfc-287b-5c9c-ac69-6f0d72f8112e
 relationship 9a92ff3e-b7d4-5c51-80e2-654d03f62933
 	fromColumn: fact_retention_risk.work_pattern_key
 	toColumn: dim_work_pattern.work_pattern_key
+
+relationship c0e68a47-9466-5424-bb4d-2e20feec926a
+	fromColumn: demo_fact_training_enrolment.employee_key
+	toColumn: dim_employee.employee_key
+
+relationship db0549ba-5205-5fc6-a17c-11c67651e8c7
+	fromColumn: demo_fact_training_enrolment.department_key
+	toColumn: dim_department.department_key
+
+relationship 5cb26bec-7527-5dd4-b9b3-3d096c20985a
+	fromColumn: demo_fact_training_enrolment.programme_key
+	toColumn: demo_dim_training_programme.programme_key

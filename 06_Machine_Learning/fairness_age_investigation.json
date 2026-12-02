@@ -1,0 +1,125 @@
+{
+  "threshold": 0.2,
+  "by_age_band": [
+    {
+      "age_band": "18-29",
+      "employees": 326,
+      "leavers": 91,
+      "observed_rate": 0.279,
+      "mean_predicted": 0.239,
+      "recall": 0.835,
+      "recall_ci_low": 0.758,
+      "recall_ci_high": 0.912,
+      "fpr": 0.26,
+      "roc_auc": 0.864,
+      "brier": 0.13
+    },
+    {
+      "age_band": "30-39",
+      "employees": 622,
+      "leavers": 89,
+      "observed_rate": 0.143,
+      "mean_predicted": 0.152,
+      "recall": 0.708,
+      "recall_ci_low": 0.607,
+      "recall_ci_high": 0.798,
+      "fpr": 0.182,
+      "roc_auc": 0.835,
+      "brier": 0.0839
+    },
+    {
+      "age_band": "40-49",
+      "employees": 349,
+      "leavers": 34,
+      "observed_rate": 0.097,
+      "mean_predicted": 0.127,
+      "recall": 0.588,
+      "recall_ci_low": 0.412,
+      "recall_ci_high": 0.735,
+      "fpr": 0.165,
+      "roc_auc": 0.769,
+      "brier": 0.0736
+    },
+    {
+      "age_band": "50+",
+      "employees": 173,
+      "leavers": 23,
+      "observed_rate": 0.133,
+      "mean_predicted": 0.112,
+      "recall": 0.435,
+      "recall_ci_low": 0.261,
+      "recall_ci_high": 0.652,
+      "fpr": 0.147,
+      "roc_auc": 0.734,
+      "brier": 0.1018
+    }
+  ],
+  "leaver_profile": [
+    {
+      "group": "50+ leavers",
+      "n": 23,
+      "overtime_pct": 56.52,
+      "median_tenure": 6.0,
+      "median_total_years": 15.0,
+      "level1_pct": 30.43,
+      "median_income": 6796.0,
+      "job_sat": 2.78,
+      "mean_risk": 0.26,
+      "flagged_pct": 43.48
+    },
+    {
+      "group": "<50 leavers",
+      "n": 214,
+      "overtime_pct": 53.27,
+      "median_tenure": 3.0,
+      "median_total_years": 6.0,
+      "level1_pct": 63.55,
+      "median_income": 3007.0,
+      "job_sat": 2.43,
+      "mean_risk": 0.42,
+      "flagged_pct": 74.3
+    }
+  ],
+  "threshold_tradeoff": [
+    {
+      "global_threshold": 0.1,
+      "flag_rate_all": 0.441,
+      "recall_all": 0.831,
+      "recall_50plus": 0.609,
+      "recall_18_29": 0.923,
+      "fpr_all": 0.367
+    },
+    {
+      "global_threshold": 0.15,
+      "flag_rate_all": 0.343,
+      "recall_all": 0.772,
+      "recall_50plus": 0.522,
+      "recall_18_29": 0.857,
+      "fpr_all": 0.26
+    },
+    {
+      "global_threshold": 0.2,
+      "flag_rate_all": 0.273,
+      "recall_all": 0.713,
+      "recall_50plus": 0.435,
+      "recall_18_29": 0.835,
+      "fpr_all": 0.188
+    },
+    {
+      "global_threshold": 0.25,
+      "flag_rate_all": 0.218,
+      "recall_all": 0.667,
+      "recall_50plus": 0.304,
+      "recall_18_29": 0.791,
+      "fpr_all": 0.132
+    },
+    {
+      "global_threshold": 0.3,
+      "flag_rate_all": 0.181,
+      "recall_all": 0.591,
+      "recall_50plus": 0.304,
+      "recall_18_29": 0.714,
+      "fpr_all": 0.102
+    }
+  ]
+}

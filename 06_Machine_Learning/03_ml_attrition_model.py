@@ -45,12 +45,7 @@ print(df.shape, "positive rate", round(df.attrition_flag.mean(), 4))
 # ## 1. Feature set and split
 
 # %%
-NUM = ["years_at_company", "years_in_current_role", "years_since_last_promotion", "years_with_curr_manager",
-       "total_working_years", "num_companies_worked", "distance_from_home", "monthly_income", "percent_salary_hike",
-       "stock_option_level", "job_level", "education_level", "performance_rating", "job_involvement", "job_satisfaction",
-       "environment_satisfaction", "relationship_satisfaction", "work_life_balance", "training_times_last_year"]
-CAT = ["department", "job_role", "business_travel", "overtime", "education_field"]
-PROTECTED = ["gender", "age", "marital_status"]
+from talentiq.features import NUM, CAT, PROTECTED, InternalPayRatio  # shared, importable definitions
 EXCLUDED = {"employee_number": "identifier", "gender": "protected (audit only)", "age": "protected (audit only)",
             "marital_status": "sensitive (audit only)", "internal_pay_ratio": "recomputed inside pipeline (fit on train only)",
             "satisfaction_index": "redundant with its three components", "attrition_flag": "target"}
@@ -62,19 +57,6 @@ print(f"development {len(X_dev)} rows ({y_dev.mean():.3f} positive) | held-out t
 assert not set(X_dev.employee_number) & set(X_test.employee_number), "overlap between dev and test"
 
 # %%
-class InternalPayRatio(BaseEstimator, TransformerMixin):
-    """Adds income / median income of same job role+level. Medians are learned on the fitting data only (leakage-safe)."""
-    def fit(self, X, y=None):
-        self.medians_ = X.groupby(["job_role", "job_level"]).monthly_income.median()
-        self.global_ = X.monthly_income.median()
-        return self
-    def transform(self, X):
-        X = X.copy()
-        keys = pd.MultiIndex.from_frame(X[["job_role", "job_level"]])
-        med = self.medians_.reindex(keys).fillna(self.global_).values
-        X["internal_pay_ratio"] = X.monthly_income / med
-        return X
-
 def make_pipeline(model, num=NUM, cat=CAT, scale=True):
     num_cols = num + ["internal_pay_ratio"]
     pre = ColumnTransformer([("num", StandardScaler() if scale else "passthrough", num_cols),

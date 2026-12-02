@@ -1,0 +1,8 @@
+check_id,check_name,failed_records
+TD01,Every enrolment links to a real IBM employee and programme,0
+TD02,Enrolments per employee = IBM TrainingTimesLastYear,0
+TD03,Scores within 0-100,0
+TD04,Post score present if and only if completed,0
+TD05,All rows flagged synthetic,0
+TD06,Enrolment IDs unique,0
+TD07,Programme eligibility respected (dept-specific programmes only in that department),0

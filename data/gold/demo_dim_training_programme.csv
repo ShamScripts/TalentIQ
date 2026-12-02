@@ -1,0 +1,9 @@
+programme_key,programme_id,programme_name,scope,delivery_mode,duration_hours,is_synthetic,record_source,generator_version
+1,TP01,Onboarding Essentials,All,Blended,8,True,SYNTHETIC_DEMO,training-demo-1.0
+2,TP02,Data Literacy Foundations,All,E-learning,6,True,SYNTHETIC_DEMO,training-demo-1.0
+3,TP03,Wellbeing and Resilience,All,Workshop,4,True,SYNTHETIC_DEMO,training-demo-1.0
+4,TP04,Leading Teams,All,Workshop,12,True,SYNTHETIC_DEMO,training-demo-1.0
+5,TP05,Consultative Selling,Sales,Workshop,10,True,SYNTHETIC_DEMO,training-demo-1.0
+6,TP06,Laboratory Quality and Safety,Research & Development,Blended,8,True,SYNTHETIC_DEMO,training-demo-1.0
+7,TP07,Research Methods,Research & Development,E-learning,10,True,SYNTHETIC_DEMO,training-demo-1.0
+8,TP08,People Analytics Basics,Human Resources,E-learning,6,True,SYNTHETIC_DEMO,training-demo-1.0

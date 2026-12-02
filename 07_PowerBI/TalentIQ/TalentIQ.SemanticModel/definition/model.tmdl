@@ -14,5 +14,7 @@ ref table dim_tenure_band
 ref table dim_work_pattern
 ref table fact_workforce_snapshot
 ref table fact_retention_risk
+ref table demo_dim_training_programme
+ref table demo_fact_training_enrolment
 
 ref expression DataFolder
