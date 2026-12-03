@@ -10,7 +10,7 @@ Deadline: **5 Dec 2026**. Tick each box; record evidence in `00_Project_Manageme
 - [ ] Fabric: add Jessica as **Member** of workspace `TalentIQ` with her own account (Manage access). Share the workspace link privately, never in Git.
 - [ ] Email the programme coordinators to confirm the three-member team (gate G10).
 - [ ] Ask Siddhi for her professional background (deck and summary still say "to be confirmed").
-- [ ] Optional: tag the frozen core from your laptop: `git tag -a v1.2.0-core bd72d9c -m "Core freeze"` then `git push https://github.com/ShamScripts/TalentIQ.git v1.2.0-core`.
+- [ ] Optional: tag the frozen core from your laptop: `git fetch https://github.com/ShamScripts/TalentIQ.git main`, then `git tag -a v1.2.0-core FETCH_HEAD -m "Core freeze"`, then `git push https://github.com/ShamScripts/TalentIQ.git v1.2.0-core`.
 
 ## B. Reviewing each pull request
 - [ ] CI green on both operating systems.

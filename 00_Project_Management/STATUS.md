@@ -8,7 +8,7 @@
 | Independence | Benchmarks in a separate schema with no IBM keys (BU03, BJ06); model code never references them (test). Risk scores and model metrics identical to `v1.1.0` (byte comparison; only run timings differ) |
 | Full rebuild | ALL STEPS OK; IBM DQ 27 pass / 0 fail / 1 info; 65 tests passed, 0 skipped |
 | Documentation | README, `DATA_SOURCES.md` (hashes, citations, changes), `12_External_Benchmarks.md` (findings and caveats), architecture and data-flow diagrams, compliance tracker (new Submission_Readiness sheet) |
-| Handover | `Handover/FINAL_HANDOVER.md` plus the three individual guides, all marked with the freeze rule |
+| Handover | Team handover package (`Handover/00_START_HERE.md`): three guides, `FINAL_HANDOVER.md`, `DEPENDENCIES_AND_LIMITATIONS.md`, agent prompts for Jessica and Siddhi, Shambhavi's integration and submission checklist. Frozen-core guard `tools/check_frozen.py` and `.github/CODEOWNERS`. Deck roadmap slide corrected (20 slides, validated) |
 | Tag | `v1.1.0` verified on GitHub at `09d564b`; tag CI green |
 
 ## Core freeze
