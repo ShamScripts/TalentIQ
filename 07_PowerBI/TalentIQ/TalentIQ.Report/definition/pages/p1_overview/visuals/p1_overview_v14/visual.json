@@ -1,17 +1,16 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
   "name": "p1_overview_v14",
   "position": {
     "x": 1060,
     "y": 274,
     "z": 14000,
-    "width": 210,
     "height": 60,
+    "width": 210,
     "tabOrder": 14000
   },
   "visual": {
     "visualType": "slicer",
-    "drillFilterOtherVisuals": true,
     "query": {
       "queryState": {
         "Values": {
@@ -28,7 +27,8 @@
                 }
               },
               "queryRef": "dim_tenure_band.tenure_band",
-              "nativeQueryRef": "tenure_band"
+              "nativeQueryRef": "tenure_band",
+              "active": true
             }
           ]
         }
@@ -46,6 +46,11 @@
               }
             }
           }
+        }
+      ],
+      "general": [
+        {
+          "properties": {}
         }
       ]
     },
@@ -81,6 +86,25 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "535f101927cd0b1b8000",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_tenure_band"
+              }
+            },
+            "Property": "tenure_band"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
   }
 }

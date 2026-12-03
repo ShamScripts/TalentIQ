@@ -1,0 +1,156 @@
+table fact_retention_risk
+	lineageTag: 968d4898-7783-5355-8b39-349ad073f5ce
+
+	/// Employees with an out-of-fold risk score
+	measure 'Scored Employees' = COUNTROWS(fact_retention_risk)
+		formatString: #,0
+		lineageTag: 8817257a-96c4-5065-90d9-47856c46bd35
+
+	/// Probability >= 0.30 (F1-optimal, validated on development data)
+	measure 'High Risk Employees' = CALCULATE(COUNTROWS(fact_retention_risk), fact_retention_risk[risk_band] = "High")
+		formatString: #,0
+		lineageTag: d66a20c2-2ac3-5b34-9d39-4a949c508a79
+
+	/// Retention Risk KPI
+	measure 'High Risk %' = DIVIDE([High Risk Employees], [Scored Employees])
+		formatString: 0.0%
+		lineageTag: 787c86d5-1f0e-5973-8635-e803685f2b09
+
+	/// Probability >= 0.20 (F2 operating threshold)
+	measure 'Watch List (Medium+High) %' = DIVIDE(CALCULATE(COUNTROWS(fact_retention_risk), fact_retention_risk[risk_band] IN {"Medium", "High"}), [Scored Employees])
+		formatString: 0.0%
+		lineageTag: 437e3ebe-d8c2-5e1c-b799-777c385e99e4
+
+	/// Mean out-of-fold predicted probability
+	measure 'Avg Retention Risk' = AVERAGE(fact_retention_risk[risk_probability])
+		formatString: 0.0%
+		lineageTag: 9e28340e-5341-5c93-b8fa-57c785044b36
+
+	/// Back-test: observed attrition among scored employees
+	measure 'Observed Attrition in Band' = DIVIDE(SUM(fact_retention_risk[attrition_flag]), [Scored Employees])
+		formatString: 0.0%
+		lineageTag: 947257d9-efcb-5b38-b734-5d438dbc4a54
+
+	column employee_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 77477c65-73bd-547b-922c-7812c92b0fde
+		summarizeBy: none
+		sourceColumn: employee_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column department_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: bd1c25ac-0ec4-5148-bffe-7ed8d8702416
+		summarizeBy: none
+		sourceColumn: department_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column job_role_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 63e7b2ea-6f44-5abc-8812-27054fdae561
+		summarizeBy: none
+		sourceColumn: job_role_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column job_level_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 43b32c3c-55ea-519c-bb7e-33f1a88ba05a
+		summarizeBy: none
+		sourceColumn: job_level_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenure_band_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 71dfc287-c1ad-5b23-bafd-356e6bded69b
+		summarizeBy: none
+		sourceColumn: tenure_band_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column work_pattern_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: bee46456-4335-521e-9088-c472810801e6
+		summarizeBy: none
+		sourceColumn: work_pattern_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column attrition_flag
+		dataType: int64
+		formatString: 0
+		lineageTag: 7a1facfa-0e3a-5527-b431-41209b675fa1
+		summarizeBy: none
+		sourceColumn: attrition_flag
+
+		annotation SummarizationSetBy = Automatic
+
+	column risk_probability
+		dataType: double
+		formatString: 0.00
+		lineageTag: 78071dc2-1b49-53a9-8eef-31be8cd2052f
+		summarizeBy: none
+		sourceColumn: risk_probability
+
+		annotation SummarizationSetBy = Automatic
+
+	column risk_band
+		dataType: string
+		lineageTag: d1bcd3c4-e640-5a6a-9f8a-fdd19bc7789b
+		summarizeBy: none
+		sourceColumn: risk_band
+		sortByColumn: risk_band_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column risk_band_order
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 08e99b44-0ba1-55ff-b6b1-bf46044b459d
+		summarizeBy: none
+		sourceColumn: risk_band_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column model_version
+		dataType: string
+		lineageTag: ef30ff97-490c-5240-bc6f-a26db9bdc8a9
+		summarizeBy: none
+		sourceColumn: model_version
+
+		annotation SummarizationSetBy = Automatic
+
+	column score_type
+		dataType: string
+		lineageTag: a3ccf3a7-3732-5974-82a8-268cb1e5f16f
+		summarizeBy: none
+		sourceColumn: score_type
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_retention_risk = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "fact_retention_risk.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"employee_key", Int64.Type}, {"department_key", Int64.Type}, {"job_role_key", Int64.Type}, {"job_level_key", Int64.Type}, {"tenure_band_key", Int64.Type}, {"work_pattern_key", Int64.Type}, {"attrition_flag", Int64.Type}, {"risk_probability", type number}, {"risk_band", type text}, {"risk_band_order", Int64.Type}, {"model_version", type text}, {"score_type", type text}}, "en-US")
+				in
+				    Typed
+

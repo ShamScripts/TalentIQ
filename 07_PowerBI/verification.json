@@ -1,0 +1,77 @@
+{
+  "status": "verified",
+  "pdf": "07_PowerBI\\exports\\TalentIQ_report_verified.pdf",
+  "pages": 6,
+  "value_checks": [
+    {
+      "page": 1,
+      "expected": "1,470",
+      "found": true
+    },
+    {
+      "page": 1,
+      "expected": "237",
+      "found": true
+    },
+    {
+      "page": 1,
+      "expected": "16.1%",
+      "found": true
+    },
+    {
+      "page": 1,
+      "expected": "2.72",
+      "found": true
+    },
+    {
+      "page": 1,
+      "expected": "18.1%",
+      "found": true
+    },
+    {
+      "page": 2,
+      "expected": "16.1%",
+      "found": true
+    },
+    {
+      "page": 2,
+      "expected": "237",
+      "found": true
+    },
+    {
+      "page": 6,
+      "expected": "4,115",
+      "found": true
+    },
+    {
+      "page": 6,
+      "expected": "85.5%",
+      "found": true
+    },
+    {
+      "page": 6,
+      "expected": "42.0%",
+      "found": true
+    },
+    {
+      "page": 6,
+      "expected": "8.6",
+      "found": true
+    }
+  ],
+  "slicer_checks": [
+    {
+      "check": "Department = Sales attrition",
+      "reported": 20.6,
+      "sql": 20.6,
+      "match": true
+    },
+    {
+      "check": "Overtime = Yes attrition",
+      "reported": 30.5,
+      "sql": 30.5,
+      "match": true
+    }
+  ],
+  "note": "Values read from the Power BI Desktop PDF export; slicer values reported by the user from Desktop."
+}

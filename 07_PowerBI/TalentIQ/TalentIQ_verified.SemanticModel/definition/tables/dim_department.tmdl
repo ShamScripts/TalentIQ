@@ -1,0 +1,31 @@
+table dim_department
+	lineageTag: d902abbc-b7ff-5de5-a165-f7dce31cbae0
+
+	column department_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 2417ac3d-172d-5816-96fb-c7cad88f32e9
+		summarizeBy: none
+		sourceColumn: department_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column department_name
+		dataType: string
+		lineageTag: eeccd552-dd69-5e6d-8ac4-01211eb4de4f
+		summarizeBy: none
+		sourceColumn: department_name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_department = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "dim_department.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"department_key", Int64.Type}, {"department_name", type text}}, "en-US")
+				in
+				    Typed
+

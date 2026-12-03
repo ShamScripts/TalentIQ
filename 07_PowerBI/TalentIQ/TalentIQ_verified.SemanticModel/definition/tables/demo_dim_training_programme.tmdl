@@ -1,0 +1,88 @@
+table demo_dim_training_programme
+	lineageTag: e4f3657f-2496-507a-8319-aeb6cd7ccbba
+
+	column programme_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: bc918a83-29c0-51c4-ba35-62a805d6176d
+		summarizeBy: none
+		sourceColumn: programme_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column programme_id
+		dataType: string
+		lineageTag: 7a81a8bd-29fe-5e8e-a13f-5ce7ab34e771
+		summarizeBy: none
+		sourceColumn: programme_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column programme_name
+		dataType: string
+		lineageTag: ebdd577a-2d1c-5b66-8a01-71d710376595
+		summarizeBy: none
+		sourceColumn: programme_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column scope
+		dataType: string
+		lineageTag: 0406495e-d7d3-5d57-ba09-e457bff2a5f7
+		summarizeBy: none
+		sourceColumn: scope
+
+		annotation SummarizationSetBy = Automatic
+
+	column delivery_mode
+		dataType: string
+		lineageTag: ea34487c-a8ae-5c2c-a6ca-cf664b6422e7
+		summarizeBy: none
+		sourceColumn: delivery_mode
+
+		annotation SummarizationSetBy = Automatic
+
+	column duration_hours
+		dataType: int64
+		formatString: 0
+		lineageTag: ec2b276a-dec1-5d6f-9a9e-48fb49db70f8
+		summarizeBy: none
+		sourceColumn: duration_hours
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_synthetic
+		dataType: boolean
+		lineageTag: 69d1c281-3f58-5527-b75c-e82ef82ea69f
+		summarizeBy: none
+		sourceColumn: is_synthetic
+
+		annotation SummarizationSetBy = Automatic
+
+	column record_source
+		dataType: string
+		lineageTag: 85aac4c6-4b85-5b5d-9909-a1e1e65a8581
+		summarizeBy: none
+		sourceColumn: record_source
+
+		annotation SummarizationSetBy = Automatic
+
+	column generator_version
+		dataType: string
+		lineageTag: 9f469840-3848-5330-85dd-62d7fab2f590
+		summarizeBy: none
+		sourceColumn: generator_version
+
+		annotation SummarizationSetBy = Automatic
+
+	partition demo_dim_training_programme = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "demo_dim_training_programme.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"programme_key", Int64.Type}, {"programme_id", type text}, {"programme_name", type text}, {"scope", type text}, {"delivery_mode", type text}, {"duration_hours", Int64.Type}, {"is_synthetic", type logical}, {"record_source", type text}, {"generator_version", type text}}, "en-US")
+				in
+				    Typed
+

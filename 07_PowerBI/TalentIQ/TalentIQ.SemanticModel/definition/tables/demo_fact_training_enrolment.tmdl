@@ -41,8 +41,8 @@ table demo_fact_training_enrolment
 
 	column employee_key
 		dataType: int64
-		formatString: 0
 		isHidden
+		formatString: 0
 		lineageTag: 3a0c8686-82a9-55bd-9e4c-da6f85972b16
 		summarizeBy: none
 		sourceColumn: employee_key
@@ -51,8 +51,8 @@ table demo_fact_training_enrolment
 
 	column department_key
 		dataType: int64
-		formatString: 0
 		isHidden
+		formatString: 0
 		lineageTag: 40d09a5c-44c3-5edc-817a-34151261c78f
 		summarizeBy: none
 		sourceColumn: department_key
@@ -61,8 +61,8 @@ table demo_fact_training_enrolment
 
 	column programme_key
 		dataType: int64
-		formatString: 0
 		isHidden
+		formatString: 0
 		lineageTag: 15bccb8a-6023-56c8-b678-c1a43b5d1f88
 		summarizeBy: none
 		sourceColumn: programme_key
@@ -71,8 +71,8 @@ table demo_fact_training_enrolment
 
 	column cohort_seq
 		dataType: int64
-		formatString: 0
 		isHidden
+		formatString: 0
 		lineageTag: 5e431c6f-c646-548c-aea4-837b814c4423
 		summarizeBy: none
 		sourceColumn: cohort_seq
@@ -158,8 +158,8 @@ table demo_fact_training_enrolment
 
 	column generator_seed
 		dataType: int64
-		formatString: 0
 		isHidden
+		formatString: 0
 		lineageTag: b5c5919d-5668-5c74-bc9a-afee351e25d2
 		summarizeBy: none
 		sourceColumn: generator_seed
@@ -175,3 +175,4 @@ table demo_fact_training_enrolment
 				    Typed = Table.TransformColumnTypes(Promoted, {{"enrolment_id", type text}, {"employee_key", Int64.Type}, {"department_key", Int64.Type}, {"programme_key", Int64.Type}, {"cohort_seq", Int64.Type}, {"completion_status", type text}, {"completed_flag", Int64.Type}, {"pre_score", type number}, {"post_score", type number}, {"learning_gain", type number}, {"passed_flag", Int64.Type}, {"is_synthetic", type logical}, {"record_source", type text}, {"generator_version", type text}, {"generator_seed", Int64.Type}}, "en-US")
 				in
 				    Typed
+

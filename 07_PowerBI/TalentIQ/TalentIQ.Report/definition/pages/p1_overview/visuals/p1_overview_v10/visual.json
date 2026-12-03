@@ -1,17 +1,16 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
   "name": "p1_overview_v10",
   "position": {
     "x": 540,
     "y": 452,
     "z": 10000,
-    "width": 510,
     "height": 260,
+    "width": 510,
     "tabOrder": 10000
   },
   "visual": {
     "visualType": "textbox",
-    "drillFilterOtherVisuals": true,
     "objects": {
       "general": [
         {
@@ -22,9 +21,9 @@
                   {
                     "value": "KPI definitions",
                     "textStyle": {
-                      "fontSize": "12pt",
                       "fontWeight": "bold",
-                      "color": "#1B2A41"
+                      "fontSize": "12pt",
+                      "color": "#1b2a41"
                     }
                   }
                 ]
@@ -35,7 +34,7 @@
                     "value": "Attrition rate = leavers / headcount in the snapshot (not annual).",
                     "textStyle": {
                       "fontSize": "9pt",
-                      "color": "#1B2A41"
+                      "color": "#1b2a41"
                     }
                   }
                 ]
@@ -46,7 +45,7 @@
                     "value": "Satisfaction index = mean of job, environment and relationship satisfaction (1-4).",
                     "textStyle": {
                       "fontSize": "9pt",
-                      "color": "#1B2A41"
+                      "color": "#1b2a41"
                     }
                   }
                 ]
@@ -57,7 +56,7 @@
                     "value": "Training effectiveness: NOT measurable (no training outcome data). Participation shown instead.",
                     "textStyle": {
                       "fontSize": "9pt",
-                      "color": "#1B2A41"
+                      "color": "#1b2a41"
                     }
                   }
                 ]
@@ -68,7 +67,7 @@
                     "value": "Retention risk = share of employees in the High band (out-of-fold probability >= 0.30).",
                     "textStyle": {
                       "fontSize": "9pt",
-                      "color": "#1B2A41"
+                      "color": "#1b2a41"
                     }
                   }
                 ]
@@ -78,9 +77,9 @@
                   {
                     "value": "Risk scores are retrospective classifications for aggregate planning; never for individual adverse decisions.",
                     "textStyle": {
-                      "fontSize": "9pt",
                       "fontWeight": "bold",
-                      "color": "#D9822B"
+                      "fontSize": "9pt",
+                      "color": "#d9822b"
                     }
                   }
                 ]
@@ -89,6 +88,7 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

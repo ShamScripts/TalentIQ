@@ -57,3 +57,4 @@ relationship db0549ba-5205-5fc6-a17c-11c67651e8c7
 relationship 5cb26bec-7527-5dd4-b9b3-3d096c20985a
 	fromColumn: demo_fact_training_enrolment.programme_key
 	toColumn: demo_dim_training_programme.programme_key
+

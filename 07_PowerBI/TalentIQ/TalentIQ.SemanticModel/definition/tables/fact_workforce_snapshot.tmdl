@@ -2,12 +2,12 @@ table fact_workforce_snapshot
 	lineageTag: 6c5b3996-f27b-5668-b460-75a58334efee
 
 	/// Employees in the snapshot
-	measure 'Headcount' = COUNTROWS(fact_workforce_snapshot)
+	measure Headcount = COUNTROWS(fact_workforce_snapshot)
 		formatString: #,0
 		lineageTag: 646e250e-d076-5595-8537-4c35f0f9cdbd
 
 	/// Employees with Attrition = Yes
-	measure 'Leavers' = SUM(fact_workforce_snapshot[attrition_flag])
+	measure Leavers = SUM(fact_workforce_snapshot[attrition_flag])
 		formatString: #,0
 		lineageTag: b851eb02-e6fb-547d-8143-109b42dba0c2
 
@@ -17,7 +17,7 @@ table fact_workforce_snapshot
 		lineageTag: 87ce702e-49ea-53c1-876f-2e23e7fbe3f7
 
 	/// Employees who stayed
-	measure 'Retained' = [Headcount] - [Leavers]
+	measure Retained = [Headcount] - [Leavers]
 		formatString: #,0
 		lineageTag: c5def94a-00d1-5255-a364-8ac214951ed0
 
@@ -75,8 +75,8 @@ table fact_workforce_snapshot
 
 	column employee_key
 		dataType: int64
-		formatString: 0
 		isHidden
+		formatString: 0
 		lineageTag: b3a60ab8-27b6-50d6-b85b-3f1b6831a161
 		summarizeBy: none
 		sourceColumn: employee_key
@@ -85,8 +85,8 @@ table fact_workforce_snapshot
 
 	column department_key
 		dataType: int64
-		formatString: 0
 		isHidden
+		formatString: 0
 		lineageTag: 8f246937-b059-5ba2-9f59-d76919ec12c1
 		summarizeBy: none
 		sourceColumn: department_key
@@ -95,8 +95,8 @@ table fact_workforce_snapshot
 
 	column job_role_key
 		dataType: int64
-		formatString: 0
 		isHidden
+		formatString: 0
 		lineageTag: 25c2f6c2-8940-5d8f-b741-346e46ec0802
 		summarizeBy: none
 		sourceColumn: job_role_key
@@ -105,8 +105,8 @@ table fact_workforce_snapshot
 
 	column job_level_key
 		dataType: int64
-		formatString: 0
 		isHidden
+		formatString: 0
 		lineageTag: e61373f6-cd51-51ab-85d3-d4357af25c91
 		summarizeBy: none
 		sourceColumn: job_level_key
@@ -115,8 +115,8 @@ table fact_workforce_snapshot
 
 	column tenure_band_key
 		dataType: int64
-		formatString: 0
 		isHidden
+		formatString: 0
 		lineageTag: f1650dda-f09e-58c4-9416-94cce3214b9a
 		summarizeBy: none
 		sourceColumn: tenure_band_key
@@ -125,16 +125,17 @@ table fact_workforce_snapshot
 
 	column work_pattern_key
 		dataType: int64
-		formatString: 0
 		isHidden
+		formatString: 0
 		lineageTag: 5ab31f7e-4482-57c2-ac48-881f9e1d23e0
 		summarizeBy: none
 		sourceColumn: work_pattern_key
 
 		annotation SummarizationSetBy = Automatic
 
-	column headcount
+	column headcount_flag
 		dataType: int64
+		isHidden
 		formatString: 0
 		lineageTag: f8eaf139-36e4-5327-aab3-59c33f022501
 		summarizeBy: none
@@ -304,3 +305,4 @@ table fact_workforce_snapshot
 				    Typed = Table.TransformColumnTypes(Promoted, {{"employee_key", Int64.Type}, {"department_key", Int64.Type}, {"job_role_key", Int64.Type}, {"job_level_key", Int64.Type}, {"tenure_band_key", Int64.Type}, {"work_pattern_key", Int64.Type}, {"headcount", Int64.Type}, {"attrition_flag", Int64.Type}, {"monthly_income", Int64.Type}, {"internal_pay_ratio", type number}, {"percent_salary_hike", Int64.Type}, {"stock_option_level", Int64.Type}, {"years_at_company", Int64.Type}, {"years_in_current_role", Int64.Type}, {"years_since_last_promotion", Int64.Type}, {"years_with_curr_manager", Int64.Type}, {"performance_rating", Int64.Type}, {"job_involvement", Int64.Type}, {"job_satisfaction", Int64.Type}, {"environment_satisfaction", Int64.Type}, {"relationship_satisfaction", Int64.Type}, {"work_life_balance", Int64.Type}, {"satisfaction_index", type number}, {"training_times_last_year", Int64.Type}}, "en-US")
 				in
 				    Typed
+

@@ -3,8 +3,8 @@ table demo_dim_training_programme
 
 	column programme_key
 		dataType: int64
-		formatString: 0
 		isHidden
+		formatString: 0
 		lineageTag: bc918a83-29c0-51c4-ba35-62a805d6176d
 		summarizeBy: none
 		sourceColumn: programme_key
@@ -85,3 +85,4 @@ table demo_dim_training_programme
 				    Typed = Table.TransformColumnTypes(Promoted, {{"programme_key", Int64.Type}, {"programme_id", type text}, {"programme_name", type text}, {"scope", type text}, {"delivery_mode", type text}, {"duration_hours", Int64.Type}, {"is_synthetic", type logical}, {"record_source", type text}, {"generator_version", type text}}, "en-US")
 				in
 				    Typed
+

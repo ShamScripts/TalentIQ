@@ -1,0 +1,229 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "p5_risk_v10",
+  "position": {
+    "x": 10,
+    "y": 452,
+    "z": 10000,
+    "height": 260,
+    "width": 640,
+    "tabOrder": 10000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_department"
+                    }
+                  },
+                  "Property": "department_name"
+                }
+              },
+              "queryRef": "dim_department.department_name",
+              "nativeQueryRef": "department_name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_job_role"
+                    }
+                  },
+                  "Property": "job_role_name"
+                }
+              },
+              "queryRef": "dim_job_role.job_role_name",
+              "nativeQueryRef": "job_role_name"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_retention_risk"
+                    }
+                  },
+                  "Property": "Scored Employees"
+                }
+              },
+              "queryRef": "fact_retention_risk.Scored Employees",
+              "nativeQueryRef": "Scored Employees"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_retention_risk"
+                    }
+                  },
+                  "Property": "High Risk Employees"
+                }
+              },
+              "queryRef": "fact_retention_risk.High Risk Employees",
+              "nativeQueryRef": "High Risk Employees"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_retention_risk"
+                    }
+                  },
+                  "Property": "High Risk %"
+                }
+              },
+              "queryRef": "fact_retention_risk.High Risk %",
+              "nativeQueryRef": "High Risk %"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_retention_risk"
+                    }
+                  },
+                  "Property": "Avg Retention Risk"
+                }
+              },
+              "queryRef": "fact_retention_risk.Avg Retention Risk",
+              "nativeQueryRef": "Avg Retention Risk"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segment risk (aggregate)'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1B2A41'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "921d9daed3673e786375",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_department"
+              }
+            },
+            "Property": "department_name"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "c88b7843d6ab67074cb4",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_job_role"
+              }
+            },
+            "Property": "job_role_name"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "4b104c7da5a8cc308f49",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_retention_risk"
+              }
+            },
+            "Property": "Scored Employees"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "7cdefdc3b91f8f2f577e",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_retention_risk"
+              }
+            },
+            "Property": "High Risk Employees"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "746c5c6cdcbff3be7a37",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_retention_risk"
+              }
+            },
+            "Property": "High Risk %"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "966b0fd1eed9c759e856",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_retention_risk"
+              }
+            },
+            "Property": "Avg Retention Risk"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

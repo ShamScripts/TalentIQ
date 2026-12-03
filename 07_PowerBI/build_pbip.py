@@ -31,6 +31,9 @@ TABLES = ["dim_employee", "dim_department", "dim_job_role", "dim_job_level", "di
           "demo_dim_training_programme", "demo_fact_training_enrolment"]
 HIDDEN = {"employee_key", "department_key", "job_role_key", "job_level_key", "tenure_band_key", "work_pattern_key",
           "risk_band_order", "min_years", "max_years", "programme_key", "generator_seed", "cohort_seq"}
+# Model column names that differ from the CSV header (Power BI names are case-insensitive: a column "headcount"
+# would clash with the measure "Headcount").
+COLUMN_NAME = {("fact_workforce_snapshot", "headcount"): "headcount_flag"}
 SORT_BY = {("dim_tenure_band", "tenure_band"): "tenure_band_key", ("fact_retention_risk", "risk_band"): "risk_band_order"}
 RELATIONSHIPS = [(f, k, d) for f in ["fact_workforce_snapshot", "fact_retention_risk"] for k, d in [
     ("employee_key", "dim_employee"), ("department_key", "dim_department"), ("job_role_key", "dim_job_role"),
@@ -111,10 +114,11 @@ def build_model(base: Path, data_folder: str) -> None:
         for c in df.columns:
             dt, mtype, fmt = col_type(df[c])
             transforms.append(f'{{"{c}", {mtype}}}')
-            lines += [f"\tcolumn {c}", f"\t\tdataType: {dt}"]
+            cname = COLUMN_NAME.get((t, c), c)
+            lines += [f"\tcolumn {cname}", f"\t\tdataType: {dt}"]
             if fmt:
                 lines.append(f"\t\tformatString: {fmt}")
-            if c in HIDDEN:
+            if c in HIDDEN or (t, c) in COLUMN_NAME:
                 lines.append("\t\tisHidden")
             lines += [f"\t\tlineageTag: {tag(t, c)}", "\t\tsummarizeBy: none", f"\t\tsourceColumn: {c}"]
             if (t, c) in SORT_BY:
