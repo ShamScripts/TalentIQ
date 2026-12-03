@@ -1,11 +1,11 @@
 {
   "status": {
-    "uci": "prepared from raw download",
+    "uci": "committed minimised file, hash verified",
     "rows": 740,
-    "jolts": "awaiting jt.industry and jt.dataelement (needed for official series titles)"
+    "jolts": "committed extract, hash verified"
   },
   "available": {
     "uci": true,
-    "jolts": false
+    "jolts": true
   }
 }

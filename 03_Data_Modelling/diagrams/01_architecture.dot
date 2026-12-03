@@ -8,7 +8,7 @@ digraph architecture {
   subgraph cluster_src { label="Sources"; style="rounded,dashed"; color="#5B6B7F"; fontcolor="#1B2A41";
     src [label="IBM HR Analytics CSV\nfictional, 1,470 x 35\nODbL / DbCL, SHA-256 gated", fillcolor="#EEF2F7"];
     syn [label="SYNTHETIC training demo\ngenerator (seed 2068)\nlabelled, not observed", fillcolor="#FBE9D7", color="#D9822B"];
-    ext [label="External benchmarks (real)\nUCI Absenteeism, CC BY 4.0\nBLS JOLTS, U.S. public data\nminimised, hash-verified", fillcolor="#EDE7F6", color="#6A4C93"]; }
+    ext [label="External benchmarks (real)\nUCI Absenteeism, CC BY 4.0\nBLS JOLTS, public domain\nminimised, hash-verified", fillcolor="#EDE7F6", color="#6A4C93"]; }
 
   subgraph cluster_bronze { label="Bronze"; style="rounded,filled"; fillcolor="#F6EBDD"; color="#D9822B"; fontcolor="#1B2A41";
     bz  [label="6 logical extracts\n(Parquet + batch metadata)"]; }
@@ -20,7 +20,7 @@ digraph architecture {
   subgraph cluster_gold { label="Gold, demo and benchmark schemas (DuckDB)"; style="rounded,filled"; fillcolor="#DFF2EF"; color="#1A9E8F"; fontcolor="#1B2A41";
     gd [label="gold star schema\n6 dims, 2 facts"];
     dm [label="demo schema\n2 SYNTHETIC tables\n7 checks", fillcolor="#FBE9D7", color="#D9822B"];
-    bm [label="benchmark schema\ncontext only: no IBM keys,\nnever used by the model\n13 checks", fillcolor="#EDE7F6", color="#6A4C93"];
+    bm [label="benchmark schema\ncontext only: no IBM keys,\nnever used by the model\n14 checks (12 blocking)", fillcolor="#EDE7F6", color="#6A4C93"];
     an [label="20 SQL analytics\nqueries"]; }
 
   subgraph cluster_ml { label="Machine learning"; style="rounded"; color="#2E6DB4"; fontcolor="#1B2A41";

@@ -1,6 +1,6 @@
-// TalentIQ data flow (v1.1): sources, layers, transformations, outputs. Editable source.
+// TalentIQ data flow (v1.1 core + external benchmarks): sources, layers, transformations, outputs. Editable source.
 digraph dataflow {
-  graph [rankdir=TB, fontname="Helvetica", fontsize=13, nodesep=0.25, ranksep=0.4, pad=0.3, label="TalentIQ data flow. Observed IBM data (blue/teal) and the SYNTHETIC training demo (orange) stay separate.", labelloc=t, fontcolor="#1B2A41"];
+  graph [rankdir=TB, fontname="Helvetica", fontsize=13, nodesep=0.25, ranksep=0.4, pad=0.3, label="TalentIQ data flow. IBM data (blue/teal), the SYNTHETIC training demo (orange) and real external benchmarks (purple) stay separate.", labelloc=t, fontcolor="#1B2A41"];
   node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=10, fillcolor="white", color="#5B6B7F", fontcolor="#1B2A41"];
   edge [color="#5B6B7F", fontname="Helvetica", fontsize=9, fontcolor="#5B6B7F"];
   raw [label="emp_attrition.csv (1,470 x 35)\nhash + row-count gate", fillcolor="#EEF2F7"];
@@ -20,6 +20,10 @@ digraph dataflow {
   t -> gen [style=dashed, label="count only"];
   demo [label="demo.dim_training_programme\ndemo.fact_training_enrolment\n(7 checks; is_synthetic = TRUE)", fillcolor="#FBE9D7", color="#D9822B"];
   gen -> demo; gold -> demo [style=dashed, label="employee / department keys"];
-  { rank=same; o1 [label="20 SQL outputs", shape=note]; o2 [label="Power BI (6 pages)", shape=note]; o3 [label="Streamlit app\n+ AI assistant", shape=note]; o4 [label="Reports / deck", shape=note]; }
-  gold -> o1; gold -> o2; risk -> o2; demo -> o2; gold -> o3; risk -> o3; demo -> o3; o1 -> o4; ml -> o4;
+  ext [label="External downloads (local only, git-ignored)\nUCI Absenteeism zip; BLS JOLTS flat files", fillcolor="#EDE7F6", color="#6A4C93"];
+  prep [label="Minimise UCI (drop health, lifestyle, family,\ndisciplinary fields; pseudonymise; band age)\nExtract 7 JOLTS series; titles from BLS lookups\nSHA-256 manifests", fillcolor="#EDE7F6", color="#6A4C93"];
+  bm [label="benchmark.uci_absence, jolts_series, jolts_rate\n14 checks; no IBM keys; never a model input", fillcolor="#EDE7F6", color="#6A4C93"];
+  ext -> prep -> bm;
+  { rank=same; o1 [label="28 SQL outputs", shape=note]; o2 [label="Power BI (6 pages)", shape=note]; o3 [label="Streamlit app\n+ AI assistant", shape=note]; o4 [label="Reports / deck", shape=note]; }
+  gold -> o1; gold -> o2; risk -> o2; demo -> o2; gold -> o3; risk -> o3; demo -> o3; o1 -> o4; ml -> o4; bm -> o1; bm -> o2 [style=dashed, label="context (optional)"]; bm -> o3 [style=dashed];
 }

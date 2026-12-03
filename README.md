@@ -22,6 +22,7 @@ Where does attrition concentrate, which factors are associated with it, and what
 | Decision threshold | Chosen on out-of-fold training data only (F2 = 0.20), never on the test set |
 | Fairness | Protected attributes excluded from features. Recall gap disclosed: 44% for employees aged 50+ versus 84% for 18 to 29 |
 | Training effectiveness | Not measurable from the IBM data (it records training counts, not outcomes). Demonstrated with a clearly labelled **synthetic** module in a separate schema, never used by the model |
+| External context (real data) | U.S. total-nonfarm quits (BLS JOLTS): sum of monthly rates 24.2 in 2025, peak 33.1 in 2022. UCI absenteeism (one Brazilian company): records over 24 hours are 3.8% of absences but 34.2% of hours lost. Context only; not comparable with IBM's snapshot rate |
 
 ## Architecture
 
@@ -36,6 +37,7 @@ Where does attrition concentrate, which factors are associated with it, and what
 | App | Streamlit (8 modules) with Plotly |
 | AI assistant | Rule-based planner over whitelisted, read-only tools with guardrails and numeric validation. An optional LLM planner exists but is **off by default** and has only been tested with mocks |
 | Cloud (starter) | Microsoft Fabric PySpark notebooks; local Spark run matches DuckDB exactly (7/7 tables). Not yet run in Fabric |
+| External benchmarks | Separate `benchmark` schema: UCI Absenteeism (minimised) and BLS JOLTS (7 series); 14 checks; no IBM keys; never a model input |
 | Quality | pytest, GitHub Actions on Ubuntu and Windows, drift monitor, model registry |
 
 ## Run it
@@ -69,11 +71,14 @@ Windows notes: `10_Documentation/Windows_Setup_and_Run_Guide.md`. Power BI: open
 
 ## Status and limitations
 
+The core implementation is **frozen** as of 3 Dec 2026 (`00_Project_Management/Handover/FINAL_HANDOVER.md`); remaining work is the team's assigned Power BI, Fabric, app and AI tasks.
+
+
 * **Power BI:** the project is schema-validated, but it has not yet been opened and refreshed in Power BI Desktop, so its KPIs are not yet reconciled against the warehouse.
 * **Microsoft Fabric:** notebooks verified locally with PySpark; not yet executed in a Fabric workspace.
 * **AI assistant:** rule-based, not generative AI. Development questions 42/42; first unseen hold-out sets scored 8/15 and 9/13 before fixes.
 * **Data:** one fictional snapshot. No tenure history, no exit interviews, no real pay benchmarks; see `10_Documentation/11_Dataset_Evaluation_and_Integration_Plan.md`.
-* **External benchmarks:** UCI Absenteeism (CC BY 4.0) is integrated as separate, minimised context data; BLS JOLTS is being added. Neither is joined to IBM employees or used by the model; see `10_Documentation/12_External_Benchmarks.md`.
+* **External benchmarks:** UCI Absenteeism and BLS JOLTS are integrated as separate context data. Neither is joined to IBM employees or used by the model, and neither is comparable with IBM's snapshot attrition rate; see `10_Documentation/12_External_Benchmarks.md`.
 
 ## Responsible use
 
@@ -93,7 +98,7 @@ Built with AI assistance (Claude, Anthropic), which the programme permits. Every
 
 * **IBM HR Analytics Employee Attrition & Performance:** ODbL 1.0 (database) and DbCL 1.0 (contents), via [IBM/employee-attrition-aif360](https://github.com/IBM/employee-attrition-aif360). Derived warehouse tables are shared under ODbL 1.0.
 * **UCI Absenteeism at Work:** Martiniano, A. & Ferreira, R. (2012), [DOI 10.24432/C5X882](https://doi.org/10.24432/C5X882), CC BY 4.0, minimised.
-* **BLS JOLTS:** U.S. Bureau of Labor Statistics.
+* **BLS JOLTS:** U.S. Bureau of Labor Statistics, Job Openings and Labor Turnover Survey; public domain, source: BLS.
 
 Full attribution, integrity hashes and changes made: [`DATA_SOURCES.md`](DATA_SOURCES.md).
 

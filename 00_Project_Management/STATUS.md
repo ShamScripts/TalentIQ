@@ -1,4 +1,28 @@
-# TalentIQ STATUS | Checkpoint 5: public release preparation | 3 Dec 2026, afternoon Dubai time
+# TalentIQ STATUS | Checkpoint 6: benchmarks complete, core frozen | 3 Dec 2026, evening Dubai time
+
+## Done (verified)
+| Item | Result |
+|---|---|
+| BLS JOLTS | Licence read on the official BLS copyright page (public domain except previously copyrighted photos and illustrations; cite BLS; emblem not used). 7 series, 994 monthly values (Jan 2015 to Oct 2026) with official titles from `jt.industry` / `jt.dataelement`; spot-checked to the raw file; BJ01-BJ06 0 failures, BJ07 7 preliminary values (info) |
+| UCI Absenteeism | Integrated earlier today; BU checks 0 failures |
+| Independence | Benchmarks in a separate schema with no IBM keys (BU03, BJ06); model code never references them (test). Risk scores and model metrics identical to `v1.1.0` (byte comparison; only run timings differ) |
+| Full rebuild | ALL STEPS OK; IBM DQ 27 pass / 0 fail / 1 info; 65 tests passed, 0 skipped |
+| Documentation | README, `DATA_SOURCES.md` (hashes, citations, changes), `12_External_Benchmarks.md` (findings and caveats), architecture and data-flow diagrams, compliance tracker (new Submission_Readiness sheet) |
+| Handover | `Handover/FINAL_HANDOVER.md` plus the three individual guides, all marked with the freeze rule |
+| Tag | `v1.1.0` verified on GitHub at `09d564b`; tag CI green |
+
+## Core freeze
+The core is frozen from this commit. No new datasets or scope until Jessica and Siddhi complete their assigned work. Recommended: tag this commit `v1.2.0-core` from a laptop.
+
+## Open (owners)
+1. Jessica: J1 Power BI Desktop verification (mandatory); optional J2-J5, J7, J8.
+2. Siddhi: S0 Windows build evidence; optional S1-S7.
+3. Shambhavi: merge J1, regenerate deck, summary and package; registration confirmation; collaborator invitations and `main` protection; final `v1.2.0` tag.
+4. All: contribution register rows; rehearsal; code licence decision.
+
+---
+
+## Checkpoint 5: public release preparation | 3 Dec 2026, afternoon Dubai time
 
 ## Done (verified)
 | Item | Result |

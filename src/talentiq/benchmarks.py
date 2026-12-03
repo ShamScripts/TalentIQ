@@ -66,7 +66,9 @@ JOLTS_SOURCE = {
     "publisher": "U.S. Bureau of Labor Statistics",
     "page": "https://www.bls.gov/jlt/",
     "flat_files": "https://download.bls.gov/pub/time.series/jt/",
-    "licence": "U.S. federal government work (public domain); see https://www.bls.gov/opub/copyright-information.htm",
+    "licence": "Public domain (BLS publications and data, except previously copyrighted photographs and illustrations); BLS asks to be cited as the source. https://www.bls.gov/opub/copyright-information.htm",
+    "licence_verified": "2026-12-03, official BLS copyright page read directly; BLS emblem is a registered trademark and is not used",
+    "citation": "U.S. Bureau of Labor Statistics, Job Openings and Labor Turnover Survey, series as listed, retrieved 3 Dec 2026",
 }
 # Seasonally adjusted national rates (percent of employment).
 JOLTS_SERIES = [
@@ -153,8 +155,9 @@ def prepare_jolts() -> dict:
         d = d.apply(lambda c: c.str.strip())
         d = d[d.series_id.isin(JOLTS_SERIES) & d.period.str.match(r"M(0[1-9]|1[0-2])$")]
         d = d[d.year.astype(int) >= JOLTS_FIRST_YEAR]
-        d = d.assign(year=d.year.astype(int), month=d.period.str[1:].astype(int), rate_pct=d.value.astype(float))
-        d = d[["series_id", "year", "month", "rate_pct"]].sort_values(["series_id", "year", "month"])
+        d = d.assign(year=d.year.astype(int), month=d.period.str[1:].astype(int), rate_pct=d.value.astype(float),
+                     footnote_code=d.footnote_codes.fillna(""))
+        d = d[["series_id", "year", "month", "rate_pct", "footnote_code"]].sort_values(["series_id", "year", "month"])
         d.to_csv(JOLTS_OUT, index=False, lineterminator="\n")
         ind = _bls_lookup(industry, "industry_code", "industry_text")
         ele = _bls_lookup(element, "dataelement_code", "dataelement_text")

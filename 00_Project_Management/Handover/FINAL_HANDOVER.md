@@ -25,9 +25,9 @@ The **core implementation is frozen**. No new scope is added until the team comp
 | Baseline tag `v1.1.0` (commit `09d564b`) | Pushed; CI green on Ubuntu and Windows |
 | `main` and all three team branches | CI green on Ubuntu and Windows (full rebuild from the raw file, all tests) |
 | IBM data quality | 28 checks: 27 pass, 0 fail, 1 informational |
-| Model | Held-out ROC-AUC 0.804, PR-AUC 0.592 (baseline 0.160); unchanged since v1.1.0 |
+| Model | Held-out ROC-AUC 0.804, PR-AUC 0.592 (baseline 0.160); risk scores and metrics byte-compared before and after benchmark integration: unchanged |
 | UCI benchmark | Licence verified (CC BY 4.0); 740 rows reconciled to the download; checks BU01-BU07: 0 failures, 1 informational |
-| BLS JOLTS benchmark | See `10_Documentation/12_External_Benchmarks.md` for current status |
+| BLS JOLTS benchmark | Licence verified on the BLS copyright page (public domain; cite BLS); 7 series, 994 monthly values (Jan 2015 to Oct 2026), spot-checked to the raw file; checks BJ01-BJ06: 0 failures; BJ07: 7 preliminary values |
 | Separation of benchmarks | No IBM keys in the `benchmark` schema (BU03, BJ06); model code never references benchmarks (test) |
 | Public-repo safety | History sanitized; secret scan in CI; test blocks personal paths, personal emails and workspace links |
 

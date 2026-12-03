@@ -1,0 +1,8 @@
+check_id,check_name,failed_records,rule
+BJ01,All 7 requested series present,0,FAIL_IF_NONZERO
+BJ02,Every series has a title,0,FAIL_IF_NONZERO
+BJ03,Rates within 0-20%,0,FAIL_IF_NONZERO
+BJ04,No duplicate series-month,0,FAIL_IF_NONZERO
+BJ05,Gaps inside complete years (excluding latest year),0,FAIL_IF_NONZERO
+BJ06,No IBM employee key or number (structural separation),0,FAIL_IF_NONZERO
+BJ07,Values marked preliminary by BLS (footnote P),7,INFO

@@ -1,5 +1,7 @@
 # Handover: Shambhavi Jha | Core analytics, HR intelligence, governance, integration and submission
 
+> **Status at handover (3 Dec 2026):** the core implementation is frozen (see `FINAL_HANDOVER.md`). Do not change frozen paths (pipeline, SQL 01-09, model, benchmarks, governance, documentation generators) except for a bug fix through a reviewed pull request. Your branch starts from the frozen `main`; CI is green on Ubuntu and Windows.
+
 Branch: `feature/shambhavi-core-integration`; merges into `main` happen here after review.
 
 ## Owned areas
@@ -24,6 +26,6 @@ Branch: `feature/shambhavi-core-integration`; merges into `main` happen here aft
 2. Settings > Branches: protect `main` (require pull request + passing CI). Do not allow force pushes.
 3. Merge order before submission: Jessica J1 -> regenerate deck/summary/package -> Siddhi S0 evidence -> final tag.
 4. Tags: the workspace proxy cannot push tags, so tags are pushed from your laptop (`git push https://github.com/ShamScripts/TalentIQ.git <tag>`). `v1.1.0` = sanitized baseline, CI green.
-5. Tier 1 datasets **approved 3 Dec** (UCI Absenteeism, BLS JOLTS). Download the files listed in `10_Documentation/12_External_Benchmarks.md` into `01_Raw_Datasets/external_downloads/`, run `python 02_Data_Engineering/load_benchmarks.py`, commit only the minimised/extracted files it writes.
+5. Tier 1 datasets: **done 3 Dec.** UCI Absenteeism and BLS JOLTS integrated, licences verified at source, 14 checks, IBM model unchanged. No further datasets until the team's work is complete. To refresh JOLTS later: put the four BLS files in `01_Raw_Datasets/external_downloads/` and rerun `load_benchmarks.py`; commit only the extract and manifest.
 6. Code licence: decide with Jessica and Siddhi (`13_Portfolio/Licensing_Options.md`) and add a `LICENSE` file; until then the code is not licensed for reuse.
 7. Before every push to the public repo: `git diff --staged` for emails, workspace links, local paths and secrets.

@@ -1,0 +1,8 @@
+series_id,series_title,year,month,rate_pct,footnote_code
+JTS000000000000000HIR,"Total nonfarm: Hires rate, seasonally adjusted",2026,10,3.4,P
+JTS000000000000000LDR,"Total nonfarm: Layoffs and discharges rate, seasonally adjusted",2026,10,1.0,P
+JTS000000000000000QUR,"Total nonfarm: Quits rate, seasonally adjusted",2026,10,2.1,P
+JTS000000000000000TSR,"Total nonfarm: Total separations rate, seasonally adjusted",2026,10,3.3,P
+JTS300000000000000QUR,"Manufacturing: Quits rate, seasonally adjusted",2026,10,1.5,P
+JTS540099000000000QUR,"Professional and business services: Quits rate, seasonally adjusted",2026,10,2.2,P
+JTS620000000000000QUR,"Health care and social assistance: Quits rate, seasonally adjusted",2026,10,1.9,P

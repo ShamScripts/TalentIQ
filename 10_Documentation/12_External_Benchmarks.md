@@ -15,7 +15,7 @@ Approved by the team on 3 December 2026, subject to source and licence verificat
 | Source | Verified | Licence | Evidence |
 |---|---|---|---|
 | UCI Absenteeism at Work | 3 Dec 2026, official UCI dataset page | CC BY 4.0 | Page states 740 instances, July 2007 to July 2010, creators Andrea Martiniano and Ricardo Ferreira, DOI 10.24432/C5X882, licence CC BY 4.0. Downloaded file SHA-256 `89ecdfed5f107bb9...`; minimised file reconciles to it (740 rows, 36 workers, 5,124 hours, row-by-row equal); see `01_Raw_Datasets/uci_absenteeism/_manifest.json` |
-| BLS JOLTS | Pending (official page not yet opened in this session) | U.S. federal government work, expected public domain | To be confirmed at the BLS copyright notice before the extract is committed |
+| BLS JOLTS | 3 Dec 2026, official BLS copyright page (read directly; also checked by Shambhavi) | Public domain except previously copyrighted photographs and illustrations; cite BLS as the source; BLS emblem is a registered trademark (not used) | 7 series found in `jt.series`, titles from `jt.industry` and `jt.dataelement`; spot checks against the raw file match (for example 2025 total-nonfarm quits, sum of monthly rates, 24.2); hashes in `01_Raw_Datasets/bls_jolts/_manifest.json`. The browser saved the two lookup files as `jt.txt` and `jt 1.txt`; their content was checked and they were renamed |
 
 ## Manual download (official sources only)
 
@@ -41,9 +41,9 @@ Then run `python 02_Data_Engineering/load_benchmarks.py` (or `python run_all.py`
 | `q20_uci_absence_by_service` | Hours per worker by length-of-service band |
 | `q21_uci_absence_duration_profile` | Share of records and of hours by absence length |
 | `q22_uci_benchmark_dq` | BU01 to BU07 |
-| `q23_jolts_annual` | Annual quits, separations, layoffs and hires rates (sum of 12 monthly rates), 2015 onwards |
-| `q24_jolts_latest` | Latest month per series |
-| `q25_jolts_benchmark_dq` | BJ01 to BJ06 |
+| `q23_jolts_annual` | Sum of the 12 monthly rates per complete year, 2015 to 2025 (an approximation of annual turnover; BLS publishes official annual rates separately) |
+| `q24_jolts_latest` | Latest month per series, with the BLS footnote code (`P` = preliminary) |
+| `q25_jolts_benchmark_dq` | BJ01 to BJ06 (blocking), BJ07 (informational: preliminary values) |
 | `data/gold/benchmark_*.csv` | Tables for Power BI and the app |
 
 JOLTS series (seasonally adjusted, national, percent of employment): total nonfarm quits (`JTS000000000000000QUR`), total separations (`...TSR`), layoffs and discharges (`...LDR`), hires (`...HIR`); quits for manufacturing (`JTS300000000000000QUR`), professional and business services (`JTS540099000000000QUR`) and health care and social assistance (`JTS620000000000000QUR`). The loader fails if any series ID is not found in `jt.series`, so a wrong code cannot pass silently.
@@ -61,17 +61,31 @@ Data-quality checks BU01 to BU05 and BU07: 0 failures. BU06 (informational): 3 r
 
 These describe 36 workers at one company. They are not norms and say nothing about the fictional IBM organisation. HR relevance: a few long absences can drive most lost time, so absence policy should look at both frequency and duration.
 
+## JOLTS results (U.S. labour market; descriptive only)
+
+Data-quality checks BJ01 to BJ06: 0 failures. BJ07 (informational): 7 values (October 2026, one per series) marked preliminary.
+
+| Finding | Value | Source |
+|---|---|---|
+| Total nonfarm quits | Sum of monthly rates 23.6 (2015), peak 33.1 (2022), 24.2 (2025); latest month 2.1% (Oct 2026, preliminary) | `q23`, `q24` |
+| Total separations | 39.5 in 2025, of which quits 24.2 and layoffs and discharges 13.4 | `q23` |
+| Industry range of quits, 2025 | Manufacturing 16.7, health care and social assistance 24.2, professional and business services 28.1 | `q23` |
+| 2020 | Layoffs and discharges doubled (14.5 in 2019 to 28.8) while quits fell (27.8 to 25.0) | `q23` |
+
+HR relevance: voluntary quits are the largest part of U.S. separations, and they rise and fall with the labour market (2021 to 2022). A retention strategy should expect external conditions to move attrition, not only internal factors.
+
 ## Comparability caveats (must accompany any chart)
 
 * IBM's 16.1% is the share of leavers in one undated snapshot of a fictional company. It is **not** an annual turnover rate and must not be ranked against JOLTS.
-* JOLTS annual rates are sums of monthly rates; they include all quits and separations across the U.S. economy.
+* The JOLTS annual figures here are sums of monthly rates, an approximation; they cover all quits and separations across the U.S. economy or the named industry. Recent months are preliminary.
+* IBM is a fictional company; no JOLTS industry is "its" industry. Manufacturing, professional and business services, and health care quits are shown as a range of real-world context only.
 * UCI absence hours come from one company's records; month 0 rows (a source quirk) are excluded from the monthly view and counted by BU06.
 
 ## Impact on each layer
 
 | Layer | Change | Owner |
 |---|---|---|
-| Warehouse | New `benchmark` schema; no change to `gold` | Shambhavi (done) |
+| Warehouse | New `benchmark` schema (`uci_absence`, `jolts_series`, `jolts_rate`); no change to `gold`; 14 checks (12 blocking, 2 informational; `q22`, `q25`) | Shambhavi (done) |
 | ML | None (enforced) | n/a |
 | Power BI | Optional "External context" page reading `benchmark_*.csv`, with the caveats above on the page | Jessica (J7) |
 | Fabric | Optional: same two CSVs into the Lakehouse `benchmark` schema | Jessica (J8, after J2) |

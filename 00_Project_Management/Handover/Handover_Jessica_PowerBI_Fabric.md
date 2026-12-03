@@ -1,5 +1,7 @@
 # Handover: Jessica Thomas | Power BI and Microsoft Fabric
 
+> **Status at handover (3 Dec 2026):** the core implementation is frozen (see `FINAL_HANDOVER.md`). Do not change frozen paths (pipeline, SQL 01-09, model, benchmarks, governance, documentation generators) except for a bug fix through a reviewed pull request. Your branch starts from the frozen `main`; CI is green on Ubuntu and Windows.
+
 Branch: `feature/jessica-powerbi-fabric` (from `main` at or after tag `v1.1.0`). Priority order: **J1 is mandatory and blocks submission**; J2-J5 are bonus.
 Setup first: `10_Documentation/Windows_Setup_and_Run_Guide.md` steps 1-4.
 
@@ -67,7 +69,7 @@ python run_all.py          # must end with ALL STEPS OK before you change anythi
 | J4 | Power BI on Fabric | report in workspace TalentIQ (not shared publicly) | KPIs equal SQL q01 |
 | J5 | Lineage evidence | screenshot of workspace lineage view | Saved in evidence folder |
 | J6 | Benchmark ingestion | Done in core (`02_Data_Engineering/load_benchmarks.py`, `04_SQL_Analytics/08_*.sql`, `09_*.sql`) | Nothing to do |
-| J7 | (After J1) Power BI "External context" page | `07_PowerBI/build_pbip.py` reading `data/gold/benchmark_*.csv`; separate tables with **no relationships** to IBM tables | JOLTS annual quits and UCI absence profile shown; caveat text box on the page (IBM 16.1% is a snapshot share, not an annual rate); values equal `q21`, `q23` |
+| J7 | (After J1) Power BI "External context" page | `07_PowerBI/build_pbip.py` adding `data/gold/benchmark_jolts_rate.csv`, `benchmark_jolts_series.csv`, `benchmark_uci_absence.csv` as separate tables with **no relationships** to IBM tables | JOLTS annual quits (2025 total nonfarm 24.2, from `q23`) and UCI duration profile (`q21`) match the SQL outputs; caveat text box on the page; source credits "U.S. Bureau of Labor Statistics" and "UCI, CC BY 4.0"; no BLS logo |
 | J8 | (After J2) Benchmarks in Fabric | Lakehouse `benchmark` schema with the two committed extracts | Row counts equal DuckDB; no joins to IBM tables |
 
 ## J7 and J8 notes

@@ -1,0 +1,8 @@
+series_id,seasonal,industry_code,industry_text,dataelement_code,dataelement_text,ratelevel_code,series_title
+JTS000000000000000HIR,S,000000,Total nonfarm,HI,Hires,R,"Total nonfarm: Hires rate, seasonally adjusted"
+JTS000000000000000LDR,S,000000,Total nonfarm,LD,Layoffs and discharges,R,"Total nonfarm: Layoffs and discharges rate, seasonally adjusted"
+JTS000000000000000QUR,S,000000,Total nonfarm,QU,Quits,R,"Total nonfarm: Quits rate, seasonally adjusted"
+JTS000000000000000TSR,S,000000,Total nonfarm,TS,Total separations,R,"Total nonfarm: Total separations rate, seasonally adjusted"
+JTS300000000000000QUR,S,300000,Manufacturing,QU,Quits,R,"Manufacturing: Quits rate, seasonally adjusted"
+JTS540099000000000QUR,S,540099,Professional and business services,QU,Quits,R,"Professional and business services: Quits rate, seasonally adjusted"
+JTS620000000000000QUR,S,620000,Health care and social assistance,QU,Quits,R,"Health care and social assistance: Quits rate, seasonally adjusted"

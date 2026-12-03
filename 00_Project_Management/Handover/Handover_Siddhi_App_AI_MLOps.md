@@ -1,5 +1,7 @@
 # Handover: Siddhi Mishra | Streamlit, RAG, Agentic AI, MLOps, CI/CD, Deployment
 
+> **Status at handover (3 Dec 2026):** the core implementation is frozen (see `FINAL_HANDOVER.md`). Do not change frozen paths (pipeline, SQL 01-09, model, benchmarks, governance, documentation generators) except for a bug fix through a reviewed pull request. Your branch starts from the frozen `main`; CI is green on Ubuntu and Windows.
+
 Branch: `feature/siddhi-app-ai-mlops`. Professional background: pending confirmation. Everything here is **bonus/portfolio**: it must not break `python run_all.py`.
 Setup first: `10_Documentation/Windows_Setup_and_Run_Guide.md` steps 1-4 (this doubles as the independent Windows build check, S0).
 

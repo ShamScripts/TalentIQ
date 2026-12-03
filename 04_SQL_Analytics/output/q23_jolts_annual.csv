@@ -1,0 +1,78 @@
+year,series_id,series_title,months,avg_monthly_rate_pct,annual_rate_pct
+2015,JTS000000000000000HIR,"Total nonfarm: Hires rate, seasonally adjusted",12,3.67,44.0
+2016,JTS000000000000000HIR,"Total nonfarm: Hires rate, seasonally adjusted",12,3.69,44.3
+2017,JTS000000000000000HIR,"Total nonfarm: Hires rate, seasonally adjusted",12,3.73,44.7
+2018,JTS000000000000000HIR,"Total nonfarm: Hires rate, seasonally adjusted",12,3.85,46.2
+2019,JTS000000000000000HIR,"Total nonfarm: Hires rate, seasonally adjusted",12,3.87,46.4
+2020,JTS000000000000000HIR,"Total nonfarm: Hires rate, seasonally adjusted",12,4.26,51.1
+2021,JTS000000000000000HIR,"Total nonfarm: Hires rate, seasonally adjusted",12,4.34,52.1
+2022,JTS000000000000000HIR,"Total nonfarm: Hires rate, seasonally adjusted",12,4.2,50.4
+2023,JTS000000000000000HIR,"Total nonfarm: Hires rate, seasonally adjusted",12,3.76,45.1
+2024,JTS000000000000000HIR,"Total nonfarm: Hires rate, seasonally adjusted",12,3.42,41.0
+2025,JTS000000000000000HIR,"Total nonfarm: Hires rate, seasonally adjusted",12,3.32,39.8
+2015,JTS000000000000000LDR,"Total nonfarm: Layoffs and discharges rate, seasonally adjusted",12,1.28,15.3
+2016,JTS000000000000000LDR,"Total nonfarm: Layoffs and discharges rate, seasonally adjusted",12,1.22,14.7
+2017,JTS000000000000000LDR,"Total nonfarm: Layoffs and discharges rate, seasonally adjusted",12,1.22,14.7
+2018,JTS000000000000000LDR,"Total nonfarm: Layoffs and discharges rate, seasonally adjusted",12,1.22,14.6
+2019,JTS000000000000000LDR,"Total nonfarm: Layoffs and discharges rate, seasonally adjusted",12,1.21,14.5
+2020,JTS000000000000000LDR,"Total nonfarm: Layoffs and discharges rate, seasonally adjusted",12,2.4,28.8
+2021,JTS000000000000000LDR,"Total nonfarm: Layoffs and discharges rate, seasonally adjusted",12,0.97,11.6
+2022,JTS000000000000000LDR,"Total nonfarm: Layoffs and discharges rate, seasonally adjusted",12,0.96,11.5
+2023,JTS000000000000000LDR,"Total nonfarm: Layoffs and discharges rate, seasonally adjusted",12,1.07,12.8
+2024,JTS000000000000000LDR,"Total nonfarm: Layoffs and discharges rate, seasonally adjusted",12,1.06,12.7
+2025,JTS000000000000000LDR,"Total nonfarm: Layoffs and discharges rate, seasonally adjusted",12,1.12,13.4
+2015,JTS000000000000000QUR,"Total nonfarm: Quits rate, seasonally adjusted",12,1.97,23.6
+2016,JTS000000000000000QUR,"Total nonfarm: Quits rate, seasonally adjusted",12,2.08,25.0
+2017,JTS000000000000000QUR,"Total nonfarm: Quits rate, seasonally adjusted",12,2.16,25.9
+2018,JTS000000000000000QUR,"Total nonfarm: Quits rate, seasonally adjusted",12,2.26,27.1
+2019,JTS000000000000000QUR,"Total nonfarm: Quits rate, seasonally adjusted",12,2.32,27.8
+2020,JTS000000000000000QUR,"Total nonfarm: Quits rate, seasonally adjusted",12,2.08,25.0
+2021,JTS000000000000000QUR,"Total nonfarm: Quits rate, seasonally adjusted",12,2.71,32.5
+2022,JTS000000000000000QUR,"Total nonfarm: Quits rate, seasonally adjusted",12,2.76,33.1
+2023,JTS000000000000000QUR,"Total nonfarm: Quits rate, seasonally adjusted",12,2.37,28.4
+2024,JTS000000000000000QUR,"Total nonfarm: Quits rate, seasonally adjusted",12,2.07,24.8
+2025,JTS000000000000000QUR,"Total nonfarm: Quits rate, seasonally adjusted",12,2.02,24.2
+2015,JTS000000000000000TSR,"Total nonfarm: Total separations rate, seasonally adjusted",12,3.53,42.3
+2016,JTS000000000000000TSR,"Total nonfarm: Total separations rate, seasonally adjusted",12,3.56,42.7
+2017,JTS000000000000000TSR,"Total nonfarm: Total separations rate, seasonally adjusted",12,3.61,43.3
+2018,JTS000000000000000TSR,"Total nonfarm: Total separations rate, seasonally adjusted",12,3.7,44.4
+2019,JTS000000000000000TSR,"Total nonfarm: Total separations rate, seasonally adjusted",12,3.75,45.0
+2020,JTS000000000000000TSR,"Total nonfarm: Total separations rate, seasonally adjusted",12,4.73,56.8
+2021,JTS000000000000000TSR,"Total nonfarm: Total separations rate, seasonally adjusted",12,3.91,46.9
+2022,JTS000000000000000TSR,"Total nonfarm: Total separations rate, seasonally adjusted",12,3.96,47.5
+2023,JTS000000000000000TSR,"Total nonfarm: Total separations rate, seasonally adjusted",12,3.63,43.6
+2024,JTS000000000000000TSR,"Total nonfarm: Total separations rate, seasonally adjusted",12,3.33,40.0
+2025,JTS000000000000000TSR,"Total nonfarm: Total separations rate, seasonally adjusted",12,3.29,39.5
+2015,JTS300000000000000QUR,"Manufacturing: Quits rate, seasonally adjusted",12,1.08,13.0
+2016,JTS300000000000000QUR,"Manufacturing: Quits rate, seasonally adjusted",12,1.2,14.4
+2017,JTS300000000000000QUR,"Manufacturing: Quits rate, seasonally adjusted",12,1.54,18.5
+2018,JTS300000000000000QUR,"Manufacturing: Quits rate, seasonally adjusted",12,1.64,19.7
+2019,JTS300000000000000QUR,"Manufacturing: Quits rate, seasonally adjusted",12,1.63,19.6
+2020,JTS300000000000000QUR,"Manufacturing: Quits rate, seasonally adjusted",12,1.62,19.4
+2021,JTS300000000000000QUR,"Manufacturing: Quits rate, seasonally adjusted",12,2.37,28.4
+2022,JTS300000000000000QUR,"Manufacturing: Quits rate, seasonally adjusted",12,2.32,27.8
+2023,JTS300000000000000QUR,"Manufacturing: Quits rate, seasonally adjusted",12,1.97,23.6
+2024,JTS300000000000000QUR,"Manufacturing: Quits rate, seasonally adjusted",12,1.61,19.3
+2025,JTS300000000000000QUR,"Manufacturing: Quits rate, seasonally adjusted",12,1.39,16.7
+2015,JTS540099000000000QUR,"Professional and business services: Quits rate, seasonally adjusted",12,2.74,32.9
+2016,JTS540099000000000QUR,"Professional and business services: Quits rate, seasonally adjusted",12,2.98,35.7
+2017,JTS540099000000000QUR,"Professional and business services: Quits rate, seasonally adjusted",12,3.04,36.5
+2018,JTS540099000000000QUR,"Professional and business services: Quits rate, seasonally adjusted",12,3.01,36.1
+2019,JTS540099000000000QUR,"Professional and business services: Quits rate, seasonally adjusted",12,3.03,36.4
+2020,JTS540099000000000QUR,"Professional and business services: Quits rate, seasonally adjusted",12,2.68,32.2
+2021,JTS540099000000000QUR,"Professional and business services: Quits rate, seasonally adjusted",12,3.33,40.0
+2022,JTS540099000000000QUR,"Professional and business services: Quits rate, seasonally adjusted",12,3.34,40.1
+2023,JTS540099000000000QUR,"Professional and business services: Quits rate, seasonally adjusted",12,2.63,31.6
+2024,JTS540099000000000QUR,"Professional and business services: Quits rate, seasonally adjusted",12,2.42,29.1
+2025,JTS540099000000000QUR,"Professional and business services: Quits rate, seasonally adjusted",12,2.34,28.1
+2015,JTS620000000000000QUR,"Health care and social assistance: Quits rate, seasonally adjusted",12,1.77,21.3
+2016,JTS620000000000000QUR,"Health care and social assistance: Quits rate, seasonally adjusted",12,1.78,21.3
+2017,JTS620000000000000QUR,"Health care and social assistance: Quits rate, seasonally adjusted",12,1.87,22.4
+2018,JTS620000000000000QUR,"Health care and social assistance: Quits rate, seasonally adjusted",12,2.01,24.1
+2019,JTS620000000000000QUR,"Health care and social assistance: Quits rate, seasonally adjusted",12,2.0,24.0
+2020,JTS620000000000000QUR,"Health care and social assistance: Quits rate, seasonally adjusted",12,2.04,24.5
+2021,JTS620000000000000QUR,"Health care and social assistance: Quits rate, seasonally adjusted",12,2.53,30.4
+2022,JTS620000000000000QUR,"Health care and social assistance: Quits rate, seasonally adjusted",12,2.62,31.4
+2023,JTS620000000000000QUR,"Health care and social assistance: Quits rate, seasonally adjusted",12,2.4,28.8
+2024,JTS620000000000000QUR,"Health care and social assistance: Quits rate, seasonally adjusted",12,2.19,26.3
+2025,JTS620000000000000QUR,"Health care and social assistance: Quits rate, seasonally adjusted",12,2.02,24.2
