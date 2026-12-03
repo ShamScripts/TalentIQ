@@ -3,7 +3,7 @@
 ## Option A (primary): open the generated project
 1. Requires Power BI Desktop (a recent version that opens PBIP with the PBIR report format; enable *File > Options > Preview features > Power BI Project (.pbip) save option* and *Store reports using enhanced metadata format (PBIR)* if prompted).
 2. Regenerate the project with your local path to the Gold CSVs (note the trailing backslash):
-   `python 07_PowerBI/build_pbip.py "C:\\Users\\<you>\\Documents\\TalentIQ\\data\\gold\\"`
+   `python 07_PowerBI/build_pbip.py "<your clone>\\data\\gold\\"`
 3. Open `07_PowerBI/TalentIQ/TalentIQ.pbip`, then **Refresh**. If the path is wrong: *Transform data > Edit parameters > DataFolder*.
 4. Verify against SQL (then run `python tools/verify_powerbi_export.py 07_PowerBI/exports/TalentIQ_report.pdf --sales <value> --overtime <value>`) (`04_SQL_Analytics/output/q01_headline_kpis.csv`): Headcount 1,470; Leavers 237; Attrition Rate 16.1%; Avg Satisfaction Index 2.72; High Risk % 18.1%.
 5. Test slicers: Department = Sales should show attrition 20.6% (SQL q02). Overtime = Yes should show 30.5%.

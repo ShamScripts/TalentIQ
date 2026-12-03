@@ -9,7 +9,7 @@
 |---|---|
 | Full rebuild | ALL STEPS OK (15 steps, ~56 s); 59 passed |
 | Baseline | Tag `v1.1.0` on the verified commit |
-| Fabric | BITS account confirmed (no employer account); free Fabric + Power BI trial activated with explicit approval; workspace `TalentIQ` and Lakehouse `talentiq_lh` created |
+| Fabric | University (BITS) account confirmed; no employer account used; free Fabric + Power BI trial activated with explicit approval; workspace `TalentIQ` and Lakehouse `talentiq_lh` created |
 | Fabric notebooks | Bronze/Silver/Gold PySpark notebooks executed locally: Gold identical to DuckDB (7/7 tables); not yet run in Fabric |
 | RAG starter | Retrieval with citations; recall@3 = 0.9, then 0.8 after two new documents joined the corpus |
 | LLM framework | Disabled by default; budget, dry-run, identifier guard, grounding check; mock-tested; no live calls, no charges |
@@ -57,7 +57,7 @@ Trackers: `TalentIQ_Compliance_Tracker.xlsx` (Mandatory_Compliance and Portfolio
 | Technical audit | `10_Documentation/07_Technical_Audit.md` | 19 findings; 5 fixed; blockers listed |
 | Deck (20 slides) / executive summary (2 pages) | `11_Presentation`, `12_Final_Submission` | OOXML valid; page count 2; overclaims removed |
 | Power BI model extended | PBIP: 10 tables, 15 relationships, 27 measures, 6 pages, 79 visuals | PBIR schema: 0 errors (engine not yet run) |
-| Laptop sync | `C:\TalentIQ` | Latest commit present |
+| Laptop sync | Team member laptop (Windows) | Latest commit present |
 
 ## Integration findings (verified, not assumed)
 - **Computer use:** disabled by organisation policy (screenshot from user). Power BI Desktop cannot be driven by Claude.

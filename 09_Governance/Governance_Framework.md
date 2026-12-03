@@ -5,7 +5,7 @@ Applies to v1.0 and v1.1. Team: Shambhavi Jha, Jessica Thomas and Siddhi Mishra.
 ## 1. Data
 | Principle | TalentIQ practice |
 |---|---|
-| Lawful, licensed source | Public IBM fictional dataset, ODbL 1.0 / DbCL 1.0, attribution in README. No confidential employer data is used anywhere. |
+| Lawful, licensed source | Public IBM fictional dataset, ODbL 1.0 / DbCL 1.0, attribution in README. No confidential employer or personal employee data is used anywhere. |
 | Provenance | Source URL and SHA-256 recorded; the load stops if the hash changes (`data/bronze/_manifest.json`). |
 | Minimisation | No names or contact data exist. Constant and undocumented fields are dropped before Gold. Public demos show aggregate segments only. |
 | Lineage | Bronze -> Silver -> Gold -> outputs, documented in the data-flow diagram, STTM and SQL scripts (`lineage.md`). |

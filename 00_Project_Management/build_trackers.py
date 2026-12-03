@@ -54,7 +54,7 @@ RUBRIC = [("R01", "Business Understanding & Problem Definition", 10, "D01, D13",
           ("R09", "Documentation & Governance", 5, "09_Governance; 10_Documentation", V), ("R10", "Final Presentation & Business Recommendations", 10, "D11-D13", P)]
 for rid, name, w, ev, st in RUBRIC:
     M.append((rid, f"Rubric ({w}%)", name, "Evidence: " + ev, ev, "Linked deliverables verified", "", st, ""))
-BON = [("B01", "Microsoft Fabric", "Partial: trial active (BITS account), workspace + Lakehouse created; Spark notebooks pass exact local parity; not yet run in Fabric", "fabric/; workspace <workspace-id>"),
+BON = [("B01", "Microsoft Fabric", "Partial: trial active (BITS account), workspace + Lakehouse created; Spark notebooks pass exact local parity; not yet run in Fabric", "fabric/; Fabric workspace TalentIQ (link shared privately)"),
        ("B02", "Databricks", "Not pursued", ""),
        ("B03", "Real-time Streaming", "Not pursued", ""),
        ("B04", "RAG", "Partial: retrieval starter (TF-IDF, citations, recall@3 0.8 on current corpus); no LLM synthesis yet", "src/talentiq/rag.py"),

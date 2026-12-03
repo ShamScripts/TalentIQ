@@ -14,7 +14,6 @@ PBIR visual JSON files (68) are omitted for brevity; see `07_PowerBI/TalentIQ/Ta
 | `00_Project_Management/02_TECHNICAL_BLUEPRINT.md` | 5,242 | ff5371eafb40 |
 | `00_Project_Management/03_COMPLIANCE_AND_QA.md` | 3,367 | 83c72ca8968f |
 | `00_Project_Management/04_DELIVERY_AND_PORTFOLIO.md` | 2,156 | 0ca286c4c174 |
-| `00_Project_Management/05_Official_Capstone_Brief.pdf` | 4,164,638 | 69938e2dc26c |
 | `00_Project_Management/06_Execution_Tracker.xlsx` | 12,915 | 43ab2c169dc2 |
 | `00_Project_Management/STATUS.md` | 3,748 | 31b58afbadad |
 | `01_Raw_Datasets/ibm_hr_attrition/emp_attrition.csv` | 227,977 | a5c31e38bd7f |

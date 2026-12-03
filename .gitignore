@@ -19,3 +19,6 @@ derby.log
 rag/index.joblib
 mlops/monitoring_report.json
 warehouse/*.duckdb
+
+# Programme brief: third-party course material, kept locally, never redistributed
+00_Project_Management/05_Official_Capstone_Brief.pdf

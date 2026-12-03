@@ -16,6 +16,8 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 GOLD = ROOT / "data/gold"
+# Neutral default committed to the public repo; each user sets DataFolder to their own clone in Power BI Desktop.
+PLACEHOLDER_FOLDER = "C:\\TalentIQ\\data\\gold\\"
 OUT = ROOT / "07_PowerBI/TalentIQ"
 NS = uuid.UUID("6f1c1a52-7d0e-4c55-9a43-2d6b1b7f0a11")  # deterministic lineage tags
 
@@ -337,7 +339,7 @@ def build_report(base: Path) -> None:
 
 
 def main():
-    data_folder = sys.argv[1] if len(sys.argv) > 1 else str(GOLD) + "/"
+    data_folder = sys.argv[1] if len(sys.argv) > 1 else PLACEHOLDER_FOLDER
     if OUT.exists():
         shutil.rmtree(OUT)
     OUT.mkdir(parents=True)

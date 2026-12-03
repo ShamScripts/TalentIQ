@@ -1,7 +1,7 @@
 {
   "_note": "Single source of truth for team details used by all generators. Never fill a field without the member's confirmation.",
   "team_size": 3,
-  "registration_status": "UNCONFIRMED: the official brief (05_Official_Capstone_Brief.pdf, 11 pages) contains no team-size or registration rules; confirm the change from 2 to 3 members with the Techoholic programme coordinators before submission.",
+  "registration_status": "UNCONFIRMED: the official brief (programme document, kept locally and not redistributed) contains no team-size or registration rules; confirm the change from 2 to 3 members with the Techoholic programme coordinators before submission.",
   "members": [
     {"name": "Shambhavi Jha", "background": "Human Resources and AI-enabled Human Capital Management", "background_confirmed": true},
     {"name": "Jessica Thomas", "background": "Data Analytics", "background_confirmed": true},

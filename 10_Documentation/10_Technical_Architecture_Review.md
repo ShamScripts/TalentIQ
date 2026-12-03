@@ -58,7 +58,7 @@ Evidence: measured in the repository (sizes, timings, tests) unless marked as ju
 
 ## 7. Security, dependency management and reproducibility
 - **Secrets:** `.env.example` and `secrets.toml.example` contain no values; real files are git-ignored; a secret scan runs in tests and CI. LLM calls are off by default and block employee identifiers.
-- **Data:** fictional, public, ODbL; repository private. The generated PBIP contains a local Windows path (`C:\Users\<user>\...`); regenerate with a neutral path before any public release.
+- **Data:** fictional, public, ODbL 1.0 (see `DATA_SOURCES.md`). The repository is public; it contains no personal data, credentials or local machine paths. The PBIP `DataFolder` parameter ships with a neutral placeholder (`C:\TalentIQ\data\gold\`) that each user changes in Power BI Desktop.
 - **Dependencies:** exact versions pinned in `requirements.txt` (pip). Not hash-locked; transitive versions can drift. Recommendation: add `pip-audit` to CI and generate a lock file with `pip-compile` (pip-tools) or `uv pip compile`; do not switch package managers now.
 - **Optional dependencies, not required for the core build:** PySpark (local Fabric parity), Playwright (screenshots), Node.js (deck and summary generators), Graphviz (diagram rendering). Documented in the Windows guide; not in `requirements.txt` by design.
 - **GitHub Actions** use version tags (`@v4`, `@v5`); pinning to commit SHAs is stricter but optional for a private student repo.

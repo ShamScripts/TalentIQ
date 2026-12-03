@@ -8,8 +8,8 @@ Setup first: `10_Documentation/Windows_Setup_and_Run_Guide.md` steps 1-4.
 |---|---|
 | PBIP project (10 tables, 15 relationships, 27 measures, 6 pages) | Generated; report JSON schema-valid. **Never opened in Power BI Desktop.** |
 | Export verifier `tools/verify_powerbi_export.py` | Tested on generated PDFs |
-| Fabric trial (BITS account <university account>) | **Active** (60 days from 2 Dec 2026), activated in the browser with Shambhavi's approval |
-| Fabric workspace `TalentIQ` (id <workspace-id>) and Lakehouse `talentiq_lh` (id <lakehouse-id>) | **Created** (empty) |
+| Fabric trial (Shambhavi's BITS university account) | **Active** (60 days from 2 Dec 2026), activated in the browser with Shambhavi's approval |
+| Fabric workspace `TalentIQ` and Lakehouse `talentiq_lh` (links shared privately by Shambhavi) | **Created** (empty) |
 | Fabric notebooks `fabric/notebooks/*.ipynb` (_common, nb01 Bronze, nb02 Silver, nb03 Gold) | Executed **locally with PySpark 4.0.5**: Gold matches DuckDB exactly (7/7 tables). **Not yet run in Fabric.** |
 | Power BI Service | Power BI trial active on the BITS account (publishing to the TalentIQ workspace allowed) |
 

@@ -5,9 +5,9 @@ Rule: "Verified" means executed and checked in this session; anything else is st
 ## Accounts and platforms
 | Platform | Account | Status | Evidence | Next step / owner |
 |---|---|---|---|---|
-| Microsoft Fabric | BITS: <university account> (tenant BITS PILANI). No employer account used. | **Trial active** (Fabric + Power BI, 60 days, West Europe capacity), activated with Shambhavi's explicit approval | Profile panel showed the BITS account and "Free account" before activation; "Your Fabric and Power BI trials are active" dialog | Add Jessica as workspace Member (Shambhavi) |
-| Fabric workspace | same | **Created**: `TalentIQ` on Fabric Trial capacity | URL /groups/<workspace-id> | Jessica J2 |
-| Fabric Lakehouse | same | **Created**: `talentiq_lh` (schemas enabled; SQL analytics endpoint provisioning) | URL .../lakehouses/<lakehouse-id> | Jessica imports and runs notebooks |
+| Microsoft Fabric | Shambhavi's university (BITS Pilani) account. No employer account used. | **Trial active** (Fabric + Power BI, 60 days, West Europe capacity), activated with Shambhavi's explicit approval | Profile panel showed the BITS account and "Free account" before activation; "Your Fabric and Power BI trials are active" dialog | Add Jessica as workspace Member (Shambhavi) |
+| Fabric workspace | same | **Created**: `TalentIQ` on Fabric Trial capacity | Workspace link shared privately with the team | Jessica J2 |
+| Fabric Lakehouse | same | **Created**: `talentiq_lh` (schemas enabled; SQL analytics endpoint provisioning) | Lakehouse link shared privately with the team | Jessica imports and runs notebooks |
 | Fabric notebooks | n/a | **Executed locally** in PySpark 4.0.5: Gold identical to DuckDB (7/7 tables, 0 numeric difference). **Not executed in Fabric** | `fabric/local_parity_results.csv`, `tests/test_infra.py` | Jessica J2 |
 | Power BI Service | BITS | **Power BI trial active** (59 days shown); publishing to the TalentIQ workspace permitted by licence | Fabric header "Power BI trial: 59 days left" | Jessica J1/J4 (publish only after Desktop verification) |
 | Power BI Desktop | team member's laptop | **Not opened** (computer use disabled by organisation) | none | **Jessica J1 (mandatory)** |

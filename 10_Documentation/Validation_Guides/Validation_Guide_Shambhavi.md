@@ -6,7 +6,7 @@
 
 ## 1. Problem statement and KPIs
 
-**Files to inspect:** `10_Documentation/01_Problem_Statement.md`; `00_Project_Management/05_Official_Capstone_Brief.pdf (p. 9)`
+**Files to inspect:** `10_Documentation/01_Problem_Statement.md`; `Official Techoholic capstone brief, Project 9 (p. 9; programme document kept locally, not in the public repo)`
 
 **Commands (PowerShell, repository root, venv active):**
 ```powershell
