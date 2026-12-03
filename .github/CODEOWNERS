@@ -1,0 +1,38 @@
+# Frozen core (see 00_Project_Management/Handover/FINAL_HANDOVER.md). With branch protection
+# 'Require review from Code Owners' enabled, pull requests touching these paths need the owner's approval.
+
+/01_Raw_Datasets/ @ShamScripts
+/02_Data_Engineering/ @ShamScripts
+/03_Data_Modelling/ @ShamScripts
+/04_SQL_Analytics/ @ShamScripts
+/05_EDA/ @ShamScripts
+/06_Machine_Learning/ @ShamScripts
+/09_Governance/ @ShamScripts
+/10_Documentation/ @ShamScripts
+/data/ @ShamScripts
+/DATA_SOURCES.md @ShamScripts
+/08_AI_Insights/insights_engine.py @ShamScripts
+/08_AI_Insights/facts.json @ShamScripts
+/08_AI_Insights/AI_Insights_Report.md @ShamScripts
+/src/talentiq/config.py @ShamScripts
+/src/talentiq/log.py @ShamScripts
+/src/talentiq/features.py @ShamScripts
+/src/talentiq/training_demo.py @ShamScripts
+/src/talentiq/benchmarks.py @ShamScripts
+/src/talentiq/registry.py @ShamScripts
+/src/talentiq/bootstrap.py @ShamScripts
+/tests/test_talentiq.py @ShamScripts
+/tests/test_benchmarks.py @ShamScripts
+/run_all.py @ShamScripts
+/.gitattributes @ShamScripts
+/11_Presentation/ @ShamScripts
+/12_Final_Submission/ @ShamScripts
+/logs/ @ShamScripts
+/00_Project_Management/TalentIQ_Compliance_Tracker.xlsx @ShamScripts
+/requirements.txt @ShamScripts
+/README.md @ShamScripts
+/.gitignore @ShamScripts
+/.github/ @ShamScripts
+/tests/test_infra.py @ShamScripts
+/CONTRIBUTING.md @ShamScripts
+/00_Project_Management/ @ShamScripts

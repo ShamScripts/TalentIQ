@@ -1,6 +1,9 @@
 # TalentIQ final handover and core freeze
 
 Prepared 3 Dec 2026. Submission deadline: 5 Dec 2026. Repository: https://github.com/ShamScripts/TalentIQ (public).
+Package index: `00_START_HERE.md`. Dependencies and limitations: `DEPENDENCIES_AND_LIMITATIONS.md`. Agent prompts: `AGENT_PROMPT_Jessica.md`, `AGENT_PROMPT_Siddhi.md`. Shambhavi's checklist: `SHAMBHAVI_Final_Integration_and_Submission_Checklist.md`.
+
+**Guard:** `python tools/check_frozen.py` lists frozen files changed on a branch (must be 0); `--restore` discards rebuild noise. `.github/CODEOWNERS` assigns frozen paths to Shambhavi for review.
 
 ## 1. What is frozen
 
@@ -43,7 +46,8 @@ Claude does not implement J- or S-tasks.
 
 ## 4. Rules for everyone
 
-1. Work on your own branch; open a pull request into `main`; Shambhavi reviews and merges. `main` should be protected (pull request + passing CI, no force pushes).
+1. Work on your own branch; open a pull request into `main`; Shambhavi reviews and merges. `main` should be protected (pull request + passing CI + code-owner review, no force pushes).
+   Run `python tools/check_frozen.py` before every commit.
 2. Re-clone if your clone predates 3 Dec 2026 (history was rewritten).
 3. Never commit secrets, `.pbix` files, Power BI `.pbi` cache files, raw benchmark downloads, personal emails, workspace links or paths with your username. Run `git diff --staged` before each commit.
 4. Never join benchmark tables to IBM employees or use them as model features. Show the comparability caveat wherever they appear.

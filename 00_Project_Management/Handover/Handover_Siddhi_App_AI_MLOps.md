@@ -32,8 +32,8 @@ Follow the Windows guide in a fresh folder. **Acceptance:** `ALL STEPS OK`, all 
 Ideas: page-level explanations, export of an aggregate PDF/CSV report, scenario explorer at **segment** level, accessibility (keyboard, contrast). **Acceptance:** `tests/test_app.py` extended for new features and passing; new screenshots via `tools/screenshot_app.py`.
 
 ## S4 MLOps and CI/CD
-- After the repo is pushed: confirm `ci.yml` is green on ubuntu-latest **and windows-latest**; add branch protection on `main` (require CI).
-- Extend `mlops/monitor.py` (scheduled report artifact, thresholds in config, alert summary); optionally log runs with MLflow.
+- CI is already green on ubuntu-latest and windows-latest. Add a dependency audit step (`pip-audit`) to `ci.yml`; branch protection on `main` is set by Shambhavi (repo owner).
+- Extend `mlops/monitor.py` (scheduled report artifact, thresholds in config, alert summary); no MLflow: the architecture review found it unnecessary at this scale.
 - **Acceptance:** CI run links; monitor report artifact from the workflow. **Evidence:** links/screenshots in `00_Project_Management/evidence/siddhi/`.
 
 ## S5 Deployment
@@ -52,6 +52,7 @@ py -3.13 -m venv .venv; .\.venv\Scripts\Activate.ps1; pip install -r requirement
 python run_all.py          # must end with ALL STEPS OK before you change anything
 ```
 3. Work in small commits on `feature/siddhi-app-ai-mlops`; push with `git push`. CI runs on every push (Linux + Windows); keep it green.
+   **Before every commit:** `python tools/check_frozen.py`. It must report `FROZEN: 0`. A plain `python run_all.py` rewrites about 20 frozen files with run-specific noise (batch IDs, timings, model bytes); discard it with `python tools/check_frozen.py --restore`. If you believe a frozen file has a real bug, open an issue or a separate bug-fix PR for Shambhavi instead of changing it on your branch.
 4. Open a pull request into `main` when a task meets its acceptance criteria; Shambhavi reviews and merges. Do not push to `main` directly.
 5. Never commit `.env`, `.streamlit/secrets.toml`, keys, passwords, `.pbix` files over 50 MB, or any employer or real employee data. Also keep out personal emails, Fabric or Power BI workspace IDs and links, and local paths containing your username (for example in the PBIP `DataFolder`: set it in Desktop, do not commit it). Run `git diff --staged` before every commit.
 
@@ -62,7 +63,7 @@ python run_all.py          # must end with ALL STEPS OK before you change anythi
 | S1 | RAG v2 (better retrieval + `search_docs` tool) | `src/talentiq/rag.py`, `src/talentiq/assistant.py`, `rag/retrieval_eval.json` | recall@3 >= 0.9 (current baseline 0.7) on an expanded, pre-registered question set; tests added |
 | S2 | LLM planner routed through `talentiq.llm` + evaluation | `src/talentiq/assistant.py`, `08_AI_Insights/llm_eval_*.csv` | No fabricated numbers accepted; refusals hold; approval recorded for any paid API |
 | S3 | Streamlit enhancements | `app/talentiq_ui.py`, `tests/test_app.py`, new screenshots | Tests pass; screenshots captured |
-| S4 | CI green on Linux + Windows; `pip-audit`; branch protection | `.github/workflows/ci.yml` | Green run links recorded |
+| S4 | `pip-audit` in CI; monitor report artifact | `.github/workflows/ci.yml`, `mlops/monitor.py` | CI green on Linux + Windows with the new steps; run links recorded |
 | S5 | Private deployment (Streamlit Cloud or Docker) | `deploy/` notes + URL in evidence | All 8 pages load; access restricted |
 | S7 | (Optional) benchmark panel in the app | `app/talentiq_ui.py` reading `benchmark.*` via `src/talentiq/data.py`; test in `tests/test_app.py` | Panel shows source, licence and the comparability caveat; hidden gracefully when `benchmark_status.json` says data is awaiting download |
 | S6 | Architecture follow-ups | see `10_Documentation/10_Technical_Architecture_Review.md` sections 5-7 | Each item closed or justified |

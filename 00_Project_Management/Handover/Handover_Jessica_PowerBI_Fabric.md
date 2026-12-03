@@ -24,7 +24,7 @@ Workspace access: Shambhavi adds you as **Member** of the TalentIQ workspace (Ma
   `python tools\verify_powerbi_export.py 07_PowerBI\exports\TalentIQ_report.pdf --sales <card value> --overtime <card value>`.
 - **Acceptance:** `07_PowerBI/verification.json` status `verified`; all 6 pages render; slicers filter both facts; page 6 is clearly labelled synthetic.
 - **Evidence:** verification.json, the PDF, page PNGs (auto-generated), any generator fixes committed (the `.pbix` stays local: it embeds data and your path); register rows W12/W13.
-- **Then:** Shambhavi rebuilds deck/summary/package (`node 11_Presentation/build/build_deck.js`, `node 12_Final_Submission/build/build_exec_summary.js`, `python tools/build_submission.py`).
+- **Hand-off to Shambhavi:** open a PR with `verification.json`, the PDF and the page PNGs; send the `.pbix` to Shambhavi **privately** (Teams/OneDrive, not Git) because the submission package needs it. Shambhavi then has the deck and summary regenerated with your screenshots and builds the package.
 
 ## J2 (bonus): run the medallion pipeline in Fabric
 - **Files:** `fabric/notebooks/*.ipynb`, `fabric/run_local.py` (local reference), `fabric/local_parity_results.csv`
@@ -55,6 +55,7 @@ py -3.13 -m venv .venv; .\.venv\Scripts\Activate.ps1; pip install -r requirement
 python run_all.py          # must end with ALL STEPS OK before you change anything
 ```
 3. Work in small commits on `feature/jessica-powerbi-fabric`; push with `git push`. CI runs on every push (Linux + Windows); keep it green.
+   **Before every commit:** `python tools/check_frozen.py`. It must report `FROZEN: 0`. A plain `python run_all.py` rewrites about 20 frozen files with run-specific noise (batch IDs, timings, model bytes); discard it with `python tools/check_frozen.py --restore`. If you believe a frozen file has a real bug, open an issue or a separate bug-fix PR for Shambhavi instead of changing it on your branch.
 4. Open a pull request into `main` when a task meets its acceptance criteria; Shambhavi reviews and merges. Do not push to `main` directly.
 5. Never commit `.env`, `.streamlit/secrets.toml`, keys, passwords, `.pbix` files over 50 MB, or any employer or real employee data. Also keep out personal emails, Fabric or Power BI workspace IDs and links, and local paths containing your username (for example in the PBIP `DataFolder`: set it in Desktop, do not commit it). Run `git diff --staged` before every commit.
 

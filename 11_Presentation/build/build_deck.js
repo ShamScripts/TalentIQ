@@ -281,10 +281,10 @@ const recs = [["Workload review", "Start with entry-level staff in years 0-2 on 
 recs.forEach((r, i) => { const x = 0.5 + (i % 2) * 2.65, y = 1.15 + Math.floor(i / 2) * 1.9; card(s, x, y, 2.5, 1.75);
   txt(s, r[0], { x: x + 0.15, y: y + 0.12, w: 2.2, h: 0.45, fontSize: 15, bold: true, color: HEX.teal, fontFace: "Cambria" });
   txt(s, r[1], { x: x + 0.15, y: y + 0.6, w: 2.2, h: 1.1, fontSize: 12 }); });
-const road = [["Completed and tested", "Warehouse, 28 DQ checks, model, risk bands, app (8 modules), assistant, synthetic training demo", HEX.navy, "FFFFFF", "CFE3F0"],
+const road = [["Completed and tested", "Warehouse, 28 DQ checks, model, risk bands, app, assistant, synthetic demo, benchmarks; CI green", HEX.navy, "FFFFFF", "CFE3F0"],
               ["To finish before submission", (PBI_OK ? "" : "Power BI Desktop verification; ") + "team reviews, rehearsal, registration check", "FBE9D7", HEX.orange, HEX.ink],
-              ["Portfolio v1.1 (after submission)", "Private repo + CI on Windows, demo video, public release after approval", HEX.tint, HEX.navy, HEX.ink],
-              ["Future v2.0", "Dated data, survival analysis, monitoring, intervention evaluation, Fabric, live LLM evaluation", HEX.tint, HEX.navy, HEX.ink]];
+              ["Portfolio v1.1 (after submission)", "Fabric run, app and AI enhancements on team branches, demo video", HEX.tint, HEX.navy, HEX.ink],
+              ["Future v2.0", "Dated data, survival analysis, monitoring, intervention evaluation, live LLM evaluation", HEX.tint, HEX.navy, HEX.ink]];
 road.forEach((r, i) => { const y = 1.1 + i * 0.98; card(s, 5.95, y, 3.55, 0.88, r[2]);
   txt(s, r[0], { x: 6.1, y: y + 0.06, w: 3.3, h: 0.28, fontSize: 13, bold: true, color: r[3] });
   txt(s, r[1], { x: 6.1, y: y + 0.35, w: 3.3, h: 0.5, fontSize: 11, color: r[4] }); });

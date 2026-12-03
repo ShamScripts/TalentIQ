@@ -1,8 +1,8 @@
 {
   "status": {
-    "uci": "committed minimised file, hash verified",
-    "rows": 740,
-    "jolts": "committed extract, hash verified"
+    "uci": "prepared from raw download",
+    "rows": 994,
+    "jolts": "prepared from raw download"
   },
   "available": {
     "uci": true,

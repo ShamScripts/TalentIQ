@@ -10,7 +10,7 @@
 
 ## Rules
 1. Branch from `main`; open a pull request back to `main`; at least one other member reviews it.
-2. Before every pull request: `python run_all.py` must end with `ALL STEPS OK` (it runs all tests).
+2. Before every pull request: `python run_all.py` must end with `ALL STEPS OK` (it runs all tests). Then `python tools/check_frozen.py --restore` to discard rebuild noise, and `python tools/check_frozen.py` must show `FROZEN: 0`: the core is frozen (`00_Project_Management/Handover/FINAL_HANDOVER.md`).
 3. Never commit `.env`, `.streamlit/secrets.toml`, credentials, tokens, employer data or real employee data.
 4. Mandatory capstone deliverables take priority; bonus work must not break the baseline. If it does, revert and fix on the feature branch.
 5. Record what you built and validated in `00_Project_Management/Contribution_Register.xlsx` (date + evidence). Do not record others' work as yours.
