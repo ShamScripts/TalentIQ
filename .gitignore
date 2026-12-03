@@ -28,3 +28,8 @@ warehouse/*.duckdb
 01_Raw_Datasets/**/absenteeism+at+work.zip
 01_Raw_Datasets/**/Absenteeism_at_work.*
 01_Raw_Datasets/**/jt.*
+
+# Power BI Desktop local artefacts (embed data, user paths and machine settings)
+*.pbix
+**/.pbi/localSettings.json
+**/.pbi/cache.abf

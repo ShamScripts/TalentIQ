@@ -11,7 +11,7 @@ Setup first: `10_Documentation/Windows_Setup_and_Run_Guide.md` steps 1-4 (this d
 | RAG starter (TF-IDF retrieval + citations) | Working; recall@3 = 0.9 on the original corpus, 0.8 after the review documents were added, **0.7 after the benchmark documents were added on 3 Dec (current baseline)**. Misses: the data-quality question now retrieves the benchmark doc; the IBM licence question retrieves the dataset-evaluation doc | `src/talentiq/rag.py`, `rag/retrieval_eval.json` |
 | LLM framework (anthropic / openai_compat / mock; budget, dry-run, identifier guard, grounding check) | Mock-tested only; **no live call made** | `src/talentiq/llm.py`, `tests/test_infra.py` |
 | MLOps monitor (integrity + PSI drift) | Working; detects injected drift in tests | `mlops/monitor.py`, `.github/workflows/model-monitor.yml` |
-| CI (Linux + Windows), Dockerfile, deploy guide, secrets templates | Written; **CI not yet executed** (repo not pushed); Docker not built | `.github/workflows/ci.yml`, `Dockerfile`, `deploy/STREAMLIT_CLOUD.md`, `.env.example`, `.streamlit/secrets.toml.example` |
+| CI (Linux + Windows), Dockerfile, deploy guide, secrets templates | **CI green on Ubuntu and Windows** for `main`, the three team branches and tag `v1.1.0`; Docker image not built | `.github/workflows/ci.yml`, `Dockerfile`, `deploy/STREAMLIT_CLOUD.md`, `.env.example`, `.streamlit/secrets.toml.example` |
 
 ## S0 (needed for submission): independent Windows build
 Follow the Windows guide in a fresh folder. **Acceptance:** `ALL STEPS OK`, all tests pass. **Evidence:** console output saved to `00_Project_Management/evidence/siddhi/windows_build.txt`.

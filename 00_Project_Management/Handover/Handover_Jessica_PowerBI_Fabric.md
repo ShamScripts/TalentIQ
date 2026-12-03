@@ -17,10 +17,11 @@ Workspace access: Shambhavi adds you as **Member** of the TalentIQ workspace (Ma
 
 ## J1 (mandatory, 3 Dec): verify the Power BI report in Desktop
 - **Files:** `07_PowerBI/TalentIQ/TalentIQ.pbip`, `07_PowerBI/build_pbip.py`, `07_PowerBI/POWERBI_GUIDE.md`, `07_PowerBI/TalentIQ_Measures.dax`
-- **Steps:** regenerate with your path (`python 07_PowerBI\build_pbip.py "C:\...\TalentIQ\data\gold\"`), open the .pbip, Refresh, fix any load errors **in `build_pbip.py`** (not by hand only), save `07_PowerBI\TalentIQ.pbix`, export PDF to `07_PowerBI\exports\TalentIQ_report.pdf`, then
+- **Path rule (public repo):** the committed `DataFolder` is `C:\TalentIQ\data\gold\`. Easiest: clone the repo to `C:\TalentIQ` so it works unchanged. Otherwise set your path only inside Desktop (Transform data > Edit parameters > DataFolder) and **do not commit** `expressions.tmdl` with it (`git checkout -- 07_PowerBI/TalentIQ/TalentIQ.SemanticModel/definition/expressions.tmdl` before committing); the privacy test fails CI if a `C:\Users\<name>` path is committed.
+- **Steps:** open the .pbip, Refresh, fix any load errors **in `build_pbip.py`** (not by hand only), save `07_PowerBI\TalentIQ.pbix`, export PDF to `07_PowerBI\exports\TalentIQ_report.pdf`, then
   `python tools\verify_powerbi_export.py 07_PowerBI\exports\TalentIQ_report.pdf --sales <card value> --overtime <card value>`.
 - **Acceptance:** `07_PowerBI/verification.json` status `verified`; all 6 pages render; slicers filter both facts; page 6 is clearly labelled synthetic.
-- **Evidence:** verification.json, the PDF, `.pbix`, page PNGs (auto-generated), any generator fixes committed; register rows W12/W13.
+- **Evidence:** verification.json, the PDF, page PNGs (auto-generated), any generator fixes committed (the `.pbix` stays local: it embeds data and your path); register rows W12/W13.
 - **Then:** Shambhavi rebuilds deck/summary/package (`node 11_Presentation/build/build_deck.js`, `node 12_Final_Submission/build/build_exec_summary.js`, `python tools/build_submission.py`).
 
 ## J2 (bonus): run the medallion pipeline in Fabric

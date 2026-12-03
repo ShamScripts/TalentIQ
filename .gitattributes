@@ -1,0 +1,2 @@
+# Hash-verified source and benchmark files must be checked out byte-for-byte on every OS (no CRLF conversion)
+01_Raw_Datasets/** -text
