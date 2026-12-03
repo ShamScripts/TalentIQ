@@ -79,13 +79,13 @@ PORT = [
  ("P12", "LLM framework", "src/talentiq/llm.py", "Mock tests only; no live call", "Partial", "Approval for paid API; or local Ollama"),
  ("P13", "MLOps monitor", "mlops/monitor.py", "Integrity OK; injected drift detected (test)", "Partial", "Scheduling/alerting"),
  ("P14", "Deployment configs", "Dockerfile; deploy/", "Not built/deployed", "Written", "Streamlit Cloud sign-in by user"),
- ("P15", "Private GitHub repo", "-", "Cannot be created from this session", "Blocked", "User creates empty private ShamScripts/TalentIQ"),
- ("P10", "Public GitHub release", "-", "-", "Not started", "Approval + licence choice"),
+ ("P15", "GitHub repository", "github.com/ShamScripts/TalentIQ (public, history sanitized)", "GitHub Actions CI on ubuntu-latest and windows-latest: see STATUS.md", "Verified", "v1.1.0 tag pushed from a team laptop (workspace proxy refuses tags)"),
+ ("P10", "Public portfolio release", "README.md; DATA_SOURCES.md", "Personal data, IDs, local paths and programme brief removed from all history", "Partially verified", "Code licence to be chosen by the three authors"),
 ]
 out = ROOT / "00_Project_Management/TalentIQ_Compliance_Tracker.xlsx"
 with pd.ExcelWriter(out) as w:
-    pd.DataFrame(M, columns=C).to_excel(w, "Mandatory_Compliance", index=False)
-    pd.DataFrame(PORT, columns=["ID", "Enhancement", "Artifact", "Verification / test result", "Status", "Limitation"]).to_excel(w, "Portfolio_Enhancements", index=False)
+    pd.DataFrame(M, columns=C).to_excel(w, sheet_name="Mandatory_Compliance", index=False)
+    pd.DataFrame(PORT, columns=["ID", "Enhancement", "Artifact", "Verification / test result", "Status", "Limitation"]).to_excel(w, sheet_name="Portfolio_Enhancements", index=False)
 wb = load_workbook(out)
 fills = {"Verified": "D7F0EC", "Partially verified": "FFF2CC", "Blocked": "F8D7DA"}
 for ws in wb:
