@@ -1,13 +1,14 @@
-// TalentIQ implemented architecture (v1.1, local). Editable source; render: dot -Tsvg / -Tpng
+// TalentIQ implemented architecture (v1.1 core + external benchmarks, local). Editable source; render: dot -Tsvg / -Tpng
 digraph architecture {
   graph [rankdir=LR, fontname="Helvetica", fontsize=13, nodesep=0.35, ranksep=0.45, bgcolor="white", pad=0.3, newrank=true,
-         label="TalentIQ v1.1 implemented architecture: Python 3.13 + DuckDB + Parquet (local). Microsoft Fabric not implemented.", labelloc=t, fontcolor="#1B2A41"];
+         label="TalentIQ implemented architecture: Python 3.13 + DuckDB + Parquet (local). Fabric notebooks verified locally, not yet run in Fabric.", labelloc=t, fontcolor="#1B2A41"];
   node  [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11, color="#5B6B7F", fillcolor="#FFFFFF", fontcolor="#1B2A41", margin="0.15,0.08"];
   edge  [color="#5B6B7F", fontname="Helvetica", fontsize=9, fontcolor="#5B6B7F"];
 
   subgraph cluster_src { label="Sources"; style="rounded,dashed"; color="#5B6B7F"; fontcolor="#1B2A41";
     src [label="IBM HR Analytics CSV\nfictional, 1,470 x 35\nODbL / DbCL, SHA-256 gated", fillcolor="#EEF2F7"];
-    syn [label="SYNTHETIC training demo\ngenerator (seed 2068)\nlabelled, not observed", fillcolor="#FBE9D7", color="#D9822B"]; }
+    syn [label="SYNTHETIC training demo\ngenerator (seed 2068)\nlabelled, not observed", fillcolor="#FBE9D7", color="#D9822B"];
+    ext [label="External benchmarks (real)\nUCI Absenteeism, CC BY 4.0\nBLS JOLTS, U.S. public data\nminimised, hash-verified", fillcolor="#EDE7F6", color="#6A4C93"]; }
 
   subgraph cluster_bronze { label="Bronze"; style="rounded,filled"; fillcolor="#F6EBDD"; color="#D9822B"; fontcolor="#1B2A41";
     bz  [label="6 logical extracts\n(Parquet + batch metadata)"]; }
@@ -16,9 +17,10 @@ digraph architecture {
     sv [label="typed, decoded\nsilver.* tables"];
     dq [label="28 DQ checks\n+ negative tests"]; }
 
-  subgraph cluster_gold { label="Gold + demo (DuckDB)"; style="rounded,filled"; fillcolor="#DFF2EF"; color="#1A9E8F"; fontcolor="#1B2A41";
+  subgraph cluster_gold { label="Gold, demo and benchmark schemas (DuckDB)"; style="rounded,filled"; fillcolor="#DFF2EF"; color="#1A9E8F"; fontcolor="#1B2A41";
     gd [label="gold star schema\n6 dims, 2 facts"];
     dm [label="demo schema\n2 SYNTHETIC tables\n7 checks", fillcolor="#FBE9D7", color="#D9822B"];
+    bm [label="benchmark schema\ncontext only: no IBM keys,\nnever used by the model\n13 checks", fillcolor="#EDE7F6", color="#6A4C93"];
     an [label="20 SQL analytics\nqueries"]; }
 
   subgraph cluster_ml { label="Machine learning"; style="rounded"; color="#2E6DB4"; fontcolor="#1B2A41";
@@ -31,10 +33,11 @@ digraph architecture {
     ai  [label="AI assistant\nguarded read-only tools"];
     docs [label="Reports, deck,\nexecutive summary"]; }
 
-  { rank=same; src; syn; }
+  { rank=same; src; syn; ext; }
   { rank=same; bz; }
-  { rank=same; gd; dm; }
+  { rank=same; gd; dm; bm; }
   src -> bz [weight=10]; ml -> gd [style=invis]; bz -> sv; sv -> dq; sv -> gd; gd -> dq [style=dashed]; syn -> dm; gd -> dm [style=dashed, label="employee key"];
   gd -> an; sv -> ml; ml -> art; art -> gd [label="risk fact"];
   gd -> pbi; dm -> pbi; gd -> app; dm -> app; art -> app; an -> ai; art -> ai; ai -> app; an -> docs; pbi -> docs;
+  ext -> bm; bm -> pbi [style=dashed, label="context page (optional)"]; bm -> app [style=dashed];
 }

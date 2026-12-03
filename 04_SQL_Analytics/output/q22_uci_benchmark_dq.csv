@@ -1,0 +1,8 @@
+check_id,check_name,failed_records,rule
+BU01,Row count equals the source (740),0,FAIL_IF_NONZERO
+BU02,"No health, lifestyle, family or disciplinary column present",0,FAIL_IF_NONZERO
+BU03,No IBM employee key or number (structural separation),0,FAIL_IF_NONZERO
+BU04,Absence hours are non-negative,0,FAIL_IF_NONZERO
+BU05,Weekday code within 2-6,0,FAIL_IF_NONZERO
+BU06,Records with month 0 (source quirk; excluded from monthly view),3,INFO
+BU07,Month outside 0-12,0,FAIL_IF_NONZERO

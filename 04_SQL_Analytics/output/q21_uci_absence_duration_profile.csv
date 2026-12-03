@@ -1,0 +1,6 @@
+duration_band,absence_records,pct_records,total_hours,pct_hours
+"0 h (recorded, no time lost)",44,5.9,0.0,0.0
+1-4 h,417,56.4,978.0,19.1
+5-8 h (up to one day),216,29.2,1706.0,33.3
+9-24 h,35,4.7,688.0,13.4
+over 24 h,28,3.8,1752.0,34.2

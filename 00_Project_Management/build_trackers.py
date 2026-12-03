@@ -80,6 +80,7 @@ PORT = [
  ("P13", "MLOps monitor", "mlops/monitor.py", "Integrity OK; injected drift detected (test)", "Partial", "Scheduling/alerting"),
  ("P14", "Deployment configs", "Dockerfile; deploy/", "Not built/deployed", "Written", "Streamlit Cloud sign-in by user"),
  ("P15", "GitHub repository", "github.com/ShamScripts/TalentIQ (public, history sanitized)", "GitHub Actions CI on ubuntu-latest and windows-latest: see STATUS.md", "Verified", "v1.1.0 tag pushed from a team laptop (workspace proxy refuses tags)"),
+ ("P16", "External benchmarks (UCI Absenteeism, BLS JOLTS)", "src/talentiq/benchmarks.py; 04_SQL_Analytics/08_benchmarks_uci.sql, 09_benchmarks_jolts.sql; 10_Documentation/12_External_Benchmarks.md", "UCI: licence verified (CC BY 4.0); 740 rows reconciled to the download; BU checks 0 failures; separation enforced by checks and tests. JOLTS: pending lookups and licence check", "Partially verified", "Context only: never joined to IBM employees, never a model feature; Power BI page J7 and Fabric J8 (Jessica), app panel S7 (Siddhi)"),
  ("P10", "Public portfolio release", "README.md; DATA_SOURCES.md", "Personal data, IDs, local paths and programme brief removed from all history", "Partially verified", "Code licence to be chosen by the three authors"),
 ]
 out = ROOT / "00_Project_Management/TalentIQ_Compliance_Tracker.xlsx"

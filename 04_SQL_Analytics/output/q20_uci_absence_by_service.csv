@@ -1,0 +1,5 @@
+service_band,workers,absence_records,total_hours,hours_per_worker
+0-4 yrs,3,47,338.0,112.7
+5-9 yrs,8,153,732.0,91.5
+10-14 yrs,18,324,2566.0,142.6
+15+ yrs,8,216,1488.0,186.0

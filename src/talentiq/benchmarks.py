@@ -8,15 +8,18 @@ Rules enforced here (see DATA_SOURCES.md and 10_Documentation/12_External_Benchm
 * JOLTS is reduced to a small set of national series, committed as a public-domain extract.
 
 Inputs (manual downloads, git-ignored), in 01_Raw_Datasets/external_downloads/:
-  Absenteeism_at_work.csv   (inside UCI's absenteeism+at+work.zip; semicolon separated)
-  jt.series, jt.data.1.AllItems   (BLS JOLTS flat files, tab separated)
+  absenteeism+at+work.zip (as downloaded from UCI) or the extracted Absenteeism_at_work.csv
+  jt.series, jt.data.1.AllItems, jt.industry, jt.dataelement   (BLS JOLTS flat files, tab separated)
+Series titles are built only from BLS's own jt.industry and jt.dataelement lookups, never from hard-coded names.
 Outputs (committed): 01_Raw_Datasets/uci_absenteeism/uci_absence_minimised.csv,
   01_Raw_Datasets/bls_jolts/jolts_selected.csv, jolts_series.csv, and a manifest per source.
 """
 from __future__ import annotations
 
 import hashlib
+import io
 import json
+import zipfile
 from datetime import date
 from pathlib import Path
 
@@ -103,13 +106,26 @@ def minimise_uci(raw: Path) -> pd.DataFrame:
     return out
 
 
+def _uci_raw() -> Path | None:
+    """Return the raw CSV path, extracting it from the UCI zip if only the zip was downloaded."""
+    csv, zp = DL / "Absenteeism_at_work.csv", DL / "absenteeism+at+work.zip"
+    if not csv.exists() and zp.exists():
+        with zipfile.ZipFile(zp) as z:
+            csv.write_bytes(z.read("Absenteeism_at_work.csv"))
+    return csv if csv.exists() else None
+
+
 def prepare_uci() -> dict:
-    raw = DL / "Absenteeism_at_work.csv"
-    if raw.exists():
+    raw = _uci_raw()
+    zp = DL / "absenteeism+at+work.zip"
+    if raw is not None:
         UCI_DIR.mkdir(parents=True, exist_ok=True)
         out = minimise_uci(raw)
         out.to_csv(UCI_OUT, index=False, lineterminator="\n")
-        man = dict(UCI_SOURCE, raw_file=raw.name, raw_sha256=sha256(raw), raw_rows=int(len(out)),
+        man = dict(UCI_SOURCE, download_file=zp.name if zp.exists() else None,
+                   download_sha256=sha256(zp) if zp.exists() else None,
+                   raw_file=raw.name, raw_sha256=sha256(raw), raw_rows=int(len(out)),
+                   raw_total_absence_hours=float(out.absence_hours.sum()), raw_workers=int(out.worker_pseudonym.nunique()),
                    dropped_columns=UCI_DROPPED, minimised_sha256=sha256(UCI_OUT), prepared=str(date.today()))
         (UCI_DIR / "_manifest.json").write_text(json.dumps(man, indent=2), encoding="utf-8")
         return {"uci": "prepared from raw download", "rows": len(out)}
@@ -123,6 +139,9 @@ def prepare_uci() -> dict:
 
 def prepare_jolts() -> dict:
     data, series = DL / "jt.data.1.AllItems", DL / "jt.series"
+    industry, element = DL / "jt.industry", DL / "jt.dataelement"
+    if data.exists() and series.exists() and not (industry.exists() and element.exists()):
+        return {"jolts": "awaiting jt.industry and jt.dataelement (needed for official series titles)"}
     if data.exists() and series.exists():
         JOLTS_DIR.mkdir(parents=True, exist_ok=True)
         s = pd.read_csv(series, sep="\t", dtype=str)
@@ -137,10 +156,15 @@ def prepare_jolts() -> dict:
         d = d.assign(year=d.year.astype(int), month=d.period.str[1:].astype(int), rate_pct=d.value.astype(float))
         d = d[["series_id", "year", "month", "rate_pct"]].sort_values(["series_id", "year", "month"])
         d.to_csv(JOLTS_OUT, index=False, lineterminator="\n")
-        keep = [c for c in ["series_id", "seasonal", "industry_code", "dataelement_code", "ratelevel_code", "series_title"] if c in s.columns]
-        s[keep].to_csv(JOLTS_SERIES_OUT, index=False, lineterminator="\n")
+        ind = _bls_lookup(industry, "industry_code", "industry_text")
+        ele = _bls_lookup(element, "dataelement_code", "dataelement_text")
+        s = s.assign(industry_text=s.industry_code.map(ind), dataelement_text=s.dataelement_code.map(ele))
+        s["series_title"] = s.industry_text + ": " + s.dataelement_text + " rate, seasonally adjusted"
+        s = s[["series_id", "seasonal", "industry_code", "industry_text", "dataelement_code", "dataelement_text",
+               "ratelevel_code", "series_title"]]
+        s.to_csv(JOLTS_SERIES_OUT, index=False, lineterminator="\n")
         found = sorted(set(d.series_id))
-        man = dict(JOLTS_SOURCE, raw_files={data.name: sha256(data), series.name: sha256(series)},
+        man = dict(JOLTS_SOURCE, raw_files={f.name: sha256(f) for f in (data, series, industry, element)},
                    series_requested=JOLTS_SERIES, series_found=found, first_year=JOLTS_FIRST_YEAR,
                    last_period=f"{d.year.max()}-{d[d.year == d.year.max()].month.max():02d}",
                    extract_sha256=sha256(JOLTS_OUT), prepared=str(date.today()))
@@ -154,6 +178,13 @@ def prepare_jolts() -> dict:
             raise ValueError("jolts_selected.csv does not match its manifest hash")
         return {"jolts": "committed extract, hash verified"}
     return {"jolts": "awaiting manual download"}
+
+
+def _bls_lookup(path: Path, code: str, text: str) -> dict:
+    t = pd.read_csv(path, sep="\t", dtype=str)
+    t.columns = [c.strip() for c in t.columns]
+    t = t.apply(lambda c: c.str.strip())
+    return dict(zip(t[code], t[text]))
 
 
 def available() -> dict:

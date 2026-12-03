@@ -14,7 +14,7 @@ Approved by the team on 3 December 2026, subject to source and licence verificat
 
 | Source | Verified | Licence | Evidence |
 |---|---|---|---|
-| UCI Absenteeism at Work | 3 Dec 2026, official UCI dataset page | CC BY 4.0 | Page states 740 instances, July 2007 to July 2010, creators Andrea Martiniano and Ricardo Ferreira, DOI 10.24432/C5X882, licence CC BY 4.0 |
+| UCI Absenteeism at Work | 3 Dec 2026, official UCI dataset page | CC BY 4.0 | Page states 740 instances, July 2007 to July 2010, creators Andrea Martiniano and Ricardo Ferreira, DOI 10.24432/C5X882, licence CC BY 4.0. Downloaded file SHA-256 `89ecdfed5f107bb9...`; minimised file reconciles to it (740 rows, 36 workers, 5,124 hours, row-by-row equal); see `01_Raw_Datasets/uci_absenteeism/_manifest.json` |
 | BLS JOLTS | Pending (official page not yet opened in this session) | U.S. federal government work, expected public domain | To be confirmed at the BLS copyright notice before the extract is committed |
 
 ## Manual download (official sources only)
@@ -47,6 +47,19 @@ Then run `python 02_Data_Engineering/load_benchmarks.py` (or `python run_all.py`
 | `data/gold/benchmark_*.csv` | Tables for Power BI and the app |
 
 JOLTS series (seasonally adjusted, national, percent of employment): total nonfarm quits (`JTS000000000000000QUR`), total separations (`...TSR`), layoffs and discharges (`...LDR`), hires (`...HIR`); quits for manufacturing (`JTS300000000000000QUR`), professional and business services (`JTS540099000000000QUR`) and health care and social assistance (`JTS620000000000000QUR`). The loader fails if any series ID is not found in `jt.series`, so a wrong code cannot pass silently.
+
+## UCI results (one Brazilian courier company, 2007 to 2010; descriptive only)
+
+Data-quality checks BU01 to BU05 and BU07: 0 failures. BU06 (informational): 3 records with month 0, excluded from the monthly view.
+
+| Finding | Value | Source |
+|---|---|---|
+| Absence length | 85.6% of records are one working day or less (1 to 8 hours), but records over 24 hours are 3.8% of records and 34.2% of all hours lost | `q21` |
+| Weekday | Monday has the most hours lost (1,489 h, 9.25 h per record); Thursday the fewest (553 h, 4.42 h per record) | `q19` |
+| Length of service | Hours per worker are highest for 15+ years of service (186 h) and lowest for 5 to 9 years (91.5 h); groups are small (3 to 18 workers) | `q20` |
+| Month | Highest average hours per record in July (10.96 h); lowest in February (4.08 h) | `q18` |
+
+These describe 36 workers at one company. They are not norms and say nothing about the fictional IBM organisation. HR relevance: a few long absences can drive most lost time, so absence policy should look at both frequency and duration.
 
 ## Comparability caveats (must accompany any chart)
 

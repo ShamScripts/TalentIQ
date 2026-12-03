@@ -25,3 +25,6 @@ warehouse/*.duckdb
 
 # Manual benchmark downloads (raw UCI file contains health fields; only the minimised file is committed)
 01_Raw_Datasets/external_downloads/
+01_Raw_Datasets/**/absenteeism+at+work.zip
+01_Raw_Datasets/**/Absenteeism_at_work.*
+01_Raw_Datasets/**/jt.*

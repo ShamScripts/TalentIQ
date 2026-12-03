@@ -1,0 +1,32 @@
+{
+  "name": "Absenteeism at work",
+  "creators": "Andrea Martiniano; Ricardo Ferreira",
+  "publisher": "UCI Machine Learning Repository",
+  "doi": "https://doi.org/10.24432/C5X882",
+  "page": "https://archive.ics.uci.edu/dataset/445/absenteeism+at+work",
+  "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
+  "licence_verified": "2026-12-03, UCI dataset page",
+  "changes": "Health, lifestyle, family, education, pay-related and disciplinary fields dropped; worker ID replaced by a sequential pseudonym; age banded; rows otherwise unchanged.",
+  "download_file": "absenteeism+at+work.zip",
+  "download_sha256": "89ecdfed5f107bb97015c335b1d812d7ecbe86e601a23b56516967d8657e53c4",
+  "raw_file": "Absenteeism_at_work.csv",
+  "raw_sha256": "41930631aa5b14f91fde29ae595cefad2beac464ddf837bf8150487e40038320",
+  "raw_rows": 740,
+  "raw_total_absence_hours": 5124.0,
+  "raw_workers": 36,
+  "dropped_columns": [
+    "Reason for absence",
+    "Transportation expense",
+    "Disciplinary failure",
+    "Education",
+    "Son",
+    "Social drinker",
+    "Social smoker",
+    "Pet",
+    "Weight",
+    "Height",
+    "Body mass index"
+  ],
+  "minimised_sha256": "377f8fcf2cc60558c9efe47874e4cdbe08a42431ab9f7bbb94b55529f4fa7544",
+  "prepared": "2026-12-03"
+}

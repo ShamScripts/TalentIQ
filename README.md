@@ -55,7 +55,7 @@ Windows notes: `10_Documentation/Windows_Setup_and_Run_Guide.md`. Power BI: open
 
 | Folder | Contents |
 |---|---|
-| `01_Raw_Datasets` | IBM source file (unmodified) and benchmark extracts |
+| `01_Raw_Datasets` | IBM source file (unmodified); minimised UCI and extracted JOLTS benchmark files with hash manifests |
 | `02_Data_Engineering` | Ingestion, pipeline runner, loaders |
 | `03_Data_Modelling` | Architecture, data-flow and star-schema diagrams; source-to-target mapping |
 | `04_SQL_Analytics` | DDL, loads, validation and analytics SQL with saved outputs |
@@ -73,7 +73,7 @@ Windows notes: `10_Documentation/Windows_Setup_and_Run_Guide.md`. Power BI: open
 * **Microsoft Fabric:** notebooks verified locally with PySpark; not yet executed in a Fabric workspace.
 * **AI assistant:** rule-based, not generative AI. Development questions 42/42; first unseen hold-out sets scored 8/15 and 9/13 before fixes.
 * **Data:** one fictional snapshot. No tenure history, no exit interviews, no real pay benchmarks; see `10_Documentation/11_Dataset_Evaluation_and_Integration_Plan.md`.
-* **External benchmarks:** UCI Absenteeism (CC BY 4.0) and BLS JOLTS are being added as separate context data; see `10_Documentation/12_External_Benchmarks.md`.
+* **External benchmarks:** UCI Absenteeism (CC BY 4.0) is integrated as separate, minimised context data; BLS JOLTS is being added. Neither is joined to IBM employees or used by the model; see `10_Documentation/12_External_Benchmarks.md`.
 
 ## Responsible use
 

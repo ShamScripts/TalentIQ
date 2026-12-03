@@ -42,6 +42,8 @@ def test_committed_uci_extract():
     assert b.sha256(b.UCI_OUT) == man["minimised_sha256"]
     df = pd.read_csv(b.UCI_OUT)
     assert len(df) == 740 and df.worker_pseudonym.nunique() == 36
+    assert df.absence_hours.sum() == man["raw_total_absence_hours"] and man["raw_rows"] == 740  # reconciles to raw download
+    assert man["download_sha256"] and man["raw_sha256"]
     assert "CC BY 4.0" in man["licence"] and set(man["dropped_columns"]) == set(b.UCI_DROPPED)
 
 

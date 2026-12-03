@@ -1,10 +1,11 @@
 {
   "status": {
-    "uci": "awaiting manual download",
-    "jolts": "awaiting manual download"
+    "uci": "prepared from raw download",
+    "rows": 740,
+    "jolts": "awaiting jt.industry and jt.dataelement (needed for official series titles)"
   },
   "available": {
-    "uci": false,
+    "uci": true,
     "jolts": false
   }
 }

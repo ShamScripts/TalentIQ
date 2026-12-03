@@ -73,7 +73,7 @@ def main() -> int:
     GOLD.mkdir(parents=True, exist_ok=True)
     counts = {}
     for t in GOLD_TABLES:
-        df = con.execute(f"SELECT * FROM gold.{t}").df()
+        df = con.execute(f"SELECT * FROM gold.{t} ORDER BY 1").df()  # deterministic row order for reproducible files
         df.to_parquet(GOLD / f"{t}.parquet", index=False)
         df.to_csv(GOLD / f"{t}.csv", index=False)
         counts[t] = len(df)
