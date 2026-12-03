@@ -33,3 +33,4 @@ warehouse/*.duckdb
 *.pbix
 **/.pbi/localSettings.json
 **/.pbi/cache.abf
+01_Raw_Datasets/jt*.txt
