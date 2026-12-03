@@ -1,7 +1,7 @@
 {
   "k": 3,
   "questions": 10,
-  "recall_at_k": 0.8,
+  "recall_at_k": 0.7,
   "rows": [
     {
       "question": "How was the decision threshold chosen?",
@@ -20,7 +20,7 @@
       "top": [
         "08_AI_Insights/AI_Insights_Report.md",
         "10_Documentation/03_Data_Model.md",
-        "07_PowerBI/POWERBI_GUIDE.md"
+        "08_AI_Insights/AI_Insights_Report.md"
       ]
     },
     {
@@ -29,8 +29,8 @@
       "hit": true,
       "top": [
         "09_Governance/Governance_Framework.md",
-        "08_AI_Insights/AI_Insights_Report.md",
-        "10_Documentation/Windows_Setup_and_Run_Guide.md"
+        "README.md",
+        "08_AI_Insights/AI_Insights_Report.md"
       ]
     },
     {
@@ -38,8 +38,8 @@
       "expected": "09_Governance/Data_Licence_and_Provenance.md",
       "hit": false,
       "top": [
-        "README.md",
         "10_Documentation/06_Training_Effectiveness_Demo.md",
+        "10_Documentation/11_Dataset_Evaluation_and_Integration_Plan.md",
         "10_Documentation/11_Dataset_Evaluation_and_Integration_Plan.md"
       ]
     },
@@ -56,11 +56,11 @@
     {
       "question": "Which data quality checks were run?",
       "expected": "10_Documentation/02_Data_Quality_Report.md",
-      "hit": true,
+      "hit": false,
       "top": [
         "10_Documentation/07_Technical_Audit.md",
-        "10_Documentation/01_Problem_Statement.md",
-        "10_Documentation/02_Data_Quality_Report.md"
+        "10_Documentation/12_External_Benchmarks.md",
+        "10_Documentation/01_Problem_Statement.md"
       ]
     },
     {
@@ -80,7 +80,7 @@
       "top": [
         "07_PowerBI/POWERBI_GUIDE.md",
         "10_Documentation/02_Data_Quality_Report.md",
-        "10_Documentation/05_Business_Recommendations_and_Roadmap.md"
+        "README.md"
       ]
     },
     {
@@ -100,7 +100,7 @@
       "top": [
         "10_Documentation/Windows_Setup_and_Run_Guide.md",
         "10_Documentation/Windows_Setup_and_Run_Guide.md",
-        "07_PowerBI/POWERBI_GUIDE.md"
+        "README.md"
       ]
     }
   ]

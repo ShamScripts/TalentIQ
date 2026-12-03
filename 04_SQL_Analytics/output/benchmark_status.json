@@ -1,0 +1,10 @@
+{
+  "status": {
+    "uci": "awaiting manual download",
+    "jolts": "awaiting manual download"
+  },
+  "available": {
+    "uci": false,
+    "jolts": false
+  }
+}

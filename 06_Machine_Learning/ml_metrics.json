@@ -65,7 +65,7 @@
       "cv_pr_auc_mean": 0.646,
       "cv_pr_auc_sd": 0.0542,
       "cv_brier_mean": 0.0913,
-      "seconds": 0.6
+      "seconds": 0.5
     },
     {
       "model": "Random forest",
@@ -74,7 +74,7 @@
       "cv_pr_auc_mean": 0.5706,
       "cv_pr_auc_sd": 0.0582,
       "cv_brier_mean": 0.1049,
-      "seconds": 4.3
+      "seconds": 3.8
     },
     {
       "model": "Gradient boosting (LightGBM)",

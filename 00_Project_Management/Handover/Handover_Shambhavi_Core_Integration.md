@@ -10,6 +10,7 @@ Branch: `feature/shambhavi-core-integration`; merges into `main` happen here aft
 | Training-effectiveness demo labelling | `10_Documentation/06_*.md`, PBI page 6, app Experience page | "SYNTHETIC" visible everywhere; never used in model or findings | Screenshot notes |
 | Integration of Jessica's and Siddhi's pull requests | `main` | `python run_all.py` ALL STEPS OK after each merge | PR links |
 | Final submission | `tools/build_submission.py`, `12_Final_Submission/` | Manifest shows 13/13 Verified; deck 15-20 slides; summary exactly 2 pages | Package zip + manifest |
+| External benchmarks | `src/talentiq/benchmarks.py`, `02_Data_Engineering/load_benchmarks.py`, `04_SQL_Analytics/08_*.sql`, `09_*.sql`, `DATA_SOURCES.md` | Separate schema; BU and BJ checks pass; never in the model | `q22`, `q25` outputs |
 | Registration | programme coordinators | Three-member team confirmed | Email/confirmation |
 
 ## Final integration checklist (5 Dec)
@@ -19,7 +20,10 @@ Branch: `feature/shambhavi-core-integration`; merges into `main` happen here aft
 4. Tag `v1.2.0` (or `v1.1.1` for fixes only) on the submitted commit.
 
 ## GitHub administration (Shambhavi)
-1. Repo `ShamScripts/TalentIQ` stays **private**. Settings > Collaborators: invite Jessica and Siddhi (Write access).
+1. Repo `ShamScripts/TalentIQ` is **public** (instructor review, portfolio). History was sanitized on 3 Dec 2026 (personal email, Fabric IDs, local paths, employer references and the programme brief removed from every commit). Settings > Collaborators: invite Jessica and Siddhi (Write access); tell them to re-clone.
 2. Settings > Branches: protect `main` (require pull request + passing CI). Do not allow force pushes.
 3. Merge order before submission: Jessica J1 -> regenerate deck/summary/package -> Siddhi S0 evidence -> final tag.
-4. Dataset Tier 1 decision: see `10_Documentation/11_Dataset_Evaluation_and_Integration_Plan.md`.
+4. Tags: the workspace proxy cannot push tags, so tags are pushed from your laptop (`git push https://github.com/ShamScripts/TalentIQ.git <tag>`). `v1.1.0` = sanitized baseline, CI green.
+5. Tier 1 datasets **approved 3 Dec** (UCI Absenteeism, BLS JOLTS). Download the files listed in `10_Documentation/12_External_Benchmarks.md` into `01_Raw_Datasets/external_downloads/`, run `python 02_Data_Engineering/load_benchmarks.py`, commit only the minimised/extracted files it writes.
+6. Code licence: decide with Jessica and Siddhi (`13_Portfolio/Licensing_Options.md`) and add a `LICENSE` file; until then the code is not licensed for reuse.
+7. Before every push to the public repo: `git diff --staged` for emails, workspace links, local paths and secrets.

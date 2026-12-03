@@ -30,7 +30,7 @@ Workspace access: Shambhavi adds you as **Member** of the TalentIQ workspace (Ma
 - **Evidence:** screenshots of the Lakehouse tables and notebook outputs; the SQL endpoint query result; a short note in `fabric/FABRIC_RUN_LOG.md`.
 
 ## J3 (bonus): extend Fabric to risk scores and the synthetic demo
-- Write nb04 to load `data/gold/fact_retention_risk.csv` and `data/gold/demo_*.csv` (upload to Files/gold or fetch from the private repo) into Delta tables, keeping `is_synthetic`. **Acceptance:** row counts 1470 and 4115/8; demo tables stay prefixed `demo_`.
+- Write nb04 to load `data/gold/fact_retention_risk.csv` and `data/gold/demo_*.csv` (upload to Files/gold or fetch from the GitHub repo) into Delta tables, keeping `is_synthetic`. **Acceptance:** row counts 1470 and 4115/8; demo tables stay prefixed `demo_`.
 
 ## J4 (bonus): Power BI on Fabric
 - Build a Direct Lake (or import) semantic model on the gold_ tables, reuse the DAX in `TalentIQ_Measures.dax`, recreate or publish the report to the TalentIQ workspace.
@@ -40,8 +40,9 @@ Workspace access: Shambhavi adds you as **Member** of the TalentIQ workspace (Ma
 - Data pipeline in Fabric running nb01 -> nb02 -> nb03; capture the workspace lineage view screenshot for the Data Lineage bonus.
 
 
-## GitHub workflow (private repo `ShamScripts/TalentIQ`)
-1. Accept the collaborator invitation from Shambhavi (GitHub > Settings > Collaborators). Never make the repo public.
+## GitHub workflow (public repo `ShamScripts/TalentIQ`)
+1. Accept the collaborator invitation from Shambhavi (GitHub > Settings > Collaborators). The repo is **public** (instructor review and portfolio): everything you push, including commit messages, is visible to anyone.
+   History was rewritten on 3 Dec 2026 to remove personal data. If you cloned before that, delete the old clone and clone again; never push from an old clone.
 2. Clone and switch to your branch (PowerShell):
 ```powershell
 git clone https://github.com/ShamScripts/TalentIQ.git
@@ -52,7 +53,7 @@ python run_all.py          # must end with ALL STEPS OK before you change anythi
 ```
 3. Work in small commits on `feature/jessica-powerbi-fabric`; push with `git push`. CI runs on every push (Linux + Windows); keep it green.
 4. Open a pull request into `main` when a task meets its acceptance criteria; Shambhavi reviews and merges. Do not push to `main` directly.
-5. Never commit `.env`, `.streamlit/secrets.toml`, keys, passwords, `.pbix` files over 50 MB, or any employer or real employee data.
+5. Never commit `.env`, `.streamlit/secrets.toml`, keys, passwords, `.pbix` files over 50 MB, or any employer or real employee data. Also keep out personal emails, Fabric or Power BI workspace IDs and links, and local paths containing your username (for example in the PBIP `DataFolder`: set it in Desktop, do not commit it). Run `git diff --staged` before every commit.
 
 ## Exact deliverables checklist
 | ID | Deliverable | Path | Done when |
@@ -64,7 +65,12 @@ python run_all.py          # must end with ALL STEPS OK before you change anythi
 | J3 | Risk + synthetic demo in Fabric | `fabric/notebooks/nb04_risk_and_demo.py/.ipynb` | Counts 1470, 4115, 8; synthetic flag preserved |
 | J4 | Power BI on Fabric | report in workspace TalentIQ (not shared publicly) | KPIs equal SQL q01 |
 | J5 | Lineage evidence | screenshot of workspace lineage view | Saved in evidence folder |
-| J6 | (If Tier 1 approved) benchmark ingestion | `01_Raw_Datasets/benchmarks/`, `04_SQL_Analytics/08_benchmarks.sql` | See `10_Documentation/11_Dataset_Evaluation_and_Integration_Plan.md` |
+| J6 | Benchmark ingestion | Done in core (`02_Data_Engineering/load_benchmarks.py`, `04_SQL_Analytics/08_*.sql`, `09_*.sql`) | Nothing to do |
+| J7 | (After J1) Power BI "External context" page | `07_PowerBI/build_pbip.py` reading `data/gold/benchmark_*.csv`; separate tables with **no relationships** to IBM tables | JOLTS annual quits and UCI absence profile shown; caveat text box on the page (IBM 16.1% is a snapshot share, not an annual rate); values equal `q21`, `q23` |
+| J8 | (After J2) Benchmarks in Fabric | Lakehouse `benchmark` schema with the two committed extracts | Row counts equal DuckDB; no joins to IBM tables |
+
+## J7 and J8 notes
+Read `10_Documentation/12_External_Benchmarks.md` first. The benchmark tables are context only: never relate them to `dim_employee` or the facts, and never put them on a page without the comparability caveat. Skip both if J1 is not finished; J1 is the only mandatory item.
 
 ## Dependencies
 Power BI Desktop (latest), Python 3.13 env from `requirements.txt`; Fabric trial capacity (expires ~31 Jan 2027).

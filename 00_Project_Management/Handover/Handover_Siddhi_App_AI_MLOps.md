@@ -8,7 +8,7 @@ Setup first: `10_Documentation/Windows_Setup_and_Run_Guide.md` steps 1-4 (this d
 |---|---|---|
 | Streamlit app, 8 modules | Working; headless tests on every page | `app/TalentIQ.py`, `app/talentiq_ui.py`, `src/talentiq/data.py`, `tests/test_app.py` |
 | Assistant (rule-based planner + guarded tools) | Working; dev bank 42/42, hold-outs 8/15 and 9/13 before fixes | `src/talentiq/assistant.py`, `08_AI_Insights/eval_assistant.py` |
-| RAG starter (TF-IDF retrieval + citations) | Working; recall@3 = 0.9 on the original corpus, 0.8 after the review documents were added (current baseline) | `src/talentiq/rag.py`, `rag/retrieval_eval.json` |
+| RAG starter (TF-IDF retrieval + citations) | Working; recall@3 = 0.9 on the original corpus, 0.8 after the review documents were added, **0.7 after the benchmark documents were added on 3 Dec (current baseline)**. Misses: the data-quality question now retrieves the benchmark doc; the IBM licence question retrieves the dataset-evaluation doc | `src/talentiq/rag.py`, `rag/retrieval_eval.json` |
 | LLM framework (anthropic / openai_compat / mock; budget, dry-run, identifier guard, grounding check) | Mock-tested only; **no live call made** | `src/talentiq/llm.py`, `tests/test_infra.py` |
 | MLOps monitor (integrity + PSI drift) | Working; detects injected drift in tests | `mlops/monitor.py`, `.github/workflows/model-monitor.yml` |
 | CI (Linux + Windows), Dockerfile, deploy guide, secrets templates | Written; **CI not yet executed** (repo not pushed); Docker not built | `.github/workflows/ci.yml`, `Dockerfile`, `deploy/STREAMLIT_CLOUD.md`, `.env.example`, `.streamlit/secrets.toml.example` |
@@ -35,11 +35,12 @@ Ideas: page-level explanations, export of an aggregate PDF/CSV report, scenario 
 - **Acceptance:** CI run links; monitor report artifact from the workflow. **Evidence:** links/screenshots in `00_Project_Management/evidence/siddhi/`.
 
 ## S5 Deployment
-Follow `deploy/STREAMLIT_CLOUD.md`. Private/restricted first; public only with all three members' approval. **Acceptance:** all 8 pages load on the deployed URL. **Evidence:** URL + screenshots.
+Follow `deploy/STREAMLIT_CLOUD.md`. Private/restricted first; a public deployment only with all three members' approval and Shambhavi's go-ahead (the repo being public does not approve a public app). **Acceptance:** all 8 pages load on the deployed URL. **Evidence:** URL + screenshots.
 
 
-## GitHub workflow (private repo `ShamScripts/TalentIQ`)
-1. Accept the collaborator invitation from Shambhavi (GitHub > Settings > Collaborators). Never make the repo public.
+## GitHub workflow (public repo `ShamScripts/TalentIQ`)
+1. Accept the collaborator invitation from Shambhavi (GitHub > Settings > Collaborators). The repo is **public** (instructor review and portfolio): everything you push, including commit messages, is visible to anyone.
+   History was rewritten on 3 Dec 2026 to remove personal data. If you cloned before that, delete the old clone and clone again; never push from an old clone.
 2. Clone and switch to your branch (PowerShell):
 ```powershell
 git clone https://github.com/ShamScripts/TalentIQ.git
@@ -50,17 +51,18 @@ python run_all.py          # must end with ALL STEPS OK before you change anythi
 ```
 3. Work in small commits on `feature/siddhi-app-ai-mlops`; push with `git push`. CI runs on every push (Linux + Windows); keep it green.
 4. Open a pull request into `main` when a task meets its acceptance criteria; Shambhavi reviews and merges. Do not push to `main` directly.
-5. Never commit `.env`, `.streamlit/secrets.toml`, keys, passwords, `.pbix` files over 50 MB, or any employer or real employee data.
+5. Never commit `.env`, `.streamlit/secrets.toml`, keys, passwords, `.pbix` files over 50 MB, or any employer or real employee data. Also keep out personal emails, Fabric or Power BI workspace IDs and links, and local paths containing your username (for example in the PBIP `DataFolder`: set it in Desktop, do not commit it). Run `git diff --staged` before every commit.
 
 ## Exact deliverables checklist
 | ID | Deliverable | Path | Done when |
 |---|---|---|---|
 | S0 | Windows build evidence (**needed for submission**) | `00_Project_Management/evidence/siddhi/windows_build.txt` | ALL STEPS OK on Windows; tests pass |
-| S1 | RAG v2 (better retrieval + `search_docs` tool) | `src/talentiq/rag.py`, `src/talentiq/assistant.py`, `rag/retrieval_eval.json` | recall@3 >= 0.9 (current baseline 0.8) on an expanded, pre-registered question set; tests added |
+| S1 | RAG v2 (better retrieval + `search_docs` tool) | `src/talentiq/rag.py`, `src/talentiq/assistant.py`, `rag/retrieval_eval.json` | recall@3 >= 0.9 (current baseline 0.7) on an expanded, pre-registered question set; tests added |
 | S2 | LLM planner routed through `talentiq.llm` + evaluation | `src/talentiq/assistant.py`, `08_AI_Insights/llm_eval_*.csv` | No fabricated numbers accepted; refusals hold; approval recorded for any paid API |
 | S3 | Streamlit enhancements | `app/talentiq_ui.py`, `tests/test_app.py`, new screenshots | Tests pass; screenshots captured |
 | S4 | CI green on Linux + Windows; `pip-audit`; branch protection | `.github/workflows/ci.yml` | Green run links recorded |
 | S5 | Private deployment (Streamlit Cloud or Docker) | `deploy/` notes + URL in evidence | All 8 pages load; access restricted |
+| S7 | (Optional) benchmark panel in the app | `app/talentiq_ui.py` reading `benchmark.*` via `src/talentiq/data.py`; test in `tests/test_app.py` | Panel shows source, licence and the comparability caveat; hidden gracefully when `benchmark_status.json` says data is awaiting download |
 | S6 | Architecture follow-ups | see `10_Documentation/10_Technical_Architecture_Review.md` sections 5-7 | Each item closed or justified |
 
 ## Dependencies

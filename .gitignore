@@ -22,3 +22,6 @@ warehouse/*.duckdb
 
 # Programme brief: third-party course material, kept locally, never redistributed
 00_Project_Management/05_Official_Capstone_Brief.pdf
+
+# Manual benchmark downloads (raw UCI file contains health fields; only the minimised file is committed)
+01_Raw_Datasets/external_downloads/

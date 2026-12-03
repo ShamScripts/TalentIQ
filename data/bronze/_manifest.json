@@ -1,6 +1,6 @@
 {
-  "batch_id": "38c0695a-6074-4438-8d8c-88b76aaa905b",
-  "ingested_at_utc": "2026-12-02T19:40:20+00:00",
+  "batch_id": "a637f81e-92bd-454b-b24f-0de7de489e7d",
+  "ingested_at_utc": "2026-12-03T11:41:00+00:00",
   "source_file": "01_Raw_Datasets/ibm_hr_attrition/emp_attrition.csv",
   "source_url": "https://raw.githubusercontent.com/IBM/employee-attrition-aif360/master/data/emp_attrition.csv",
   "source_sha256": "a5c31e38bd7fafc9bc333884eb181b06b41b8e5e488e8f7ccb27199fb3be7659",

@@ -16,6 +16,7 @@ steps = [
     [PY, "02_Data_Engineering/load_risk_scores.py"],
     [PY, "tools/py2nb.py", "06_Machine_Learning/04_fairness_investigation.py"],
     [PY, "02_Data_Engineering/load_training_demo.py"],
+    [PY, "02_Data_Engineering/load_benchmarks.py"],
     [PY, "03_Data_Modelling/build_sttm.py"],
     [PY, "-c", "import sys; sys.path.insert(0, 'src'); from talentiq import registry; registry.main()"],
     [PY, "08_AI_Insights/insights_engine.py"],

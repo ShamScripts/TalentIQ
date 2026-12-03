@@ -1,8 +1,8 @@
 # Deploying the TalentIQ app (owner: Siddhi Mishra). Do not deploy publicly without all three members' approval.
 
 ## Streamlit Community Cloud
-1. Repository must be on GitHub (private `ShamScripts/TalentIQ`). Community Cloud can deploy from private repos when the
-   Streamlit account is linked to GitHub with private-repo access; verify the current plan limits on the Streamlit site before relying on it.
+1. Repository: public `ShamScripts/TalentIQ`. A public repo does **not** mean a public app: when deploying, restrict viewers in the app's sharing settings,
+   and make the app public only with all three members' approval. Verify current plan limits on the Streamlit site before relying on them.
 2. share.streamlit.io > Create app > repo `ShamScripts/TalentIQ`, branch `main`, main file `app/TalentIQ.py`, Python 3.13.
 3. Secrets: paste `.streamlit/secrets.toml.example` values (LLM stays disabled by default).
 4. Access: keep the app **private / viewer-restricted** until approval. Data is fictional and public, but labelling and claims must be reviewed first.

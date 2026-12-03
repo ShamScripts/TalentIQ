@@ -1,4 +1,28 @@
-# TalentIQ STATUS | Checkpoint 4: pre-handover infrastructure | 2 Dec 2026, ~23:59 Dubai time
+# TalentIQ STATUS | Checkpoint 5: public release preparation | 3 Dec 2026, afternoon Dubai time
+
+## Done (verified)
+| Item | Result |
+|---|---|
+| Repository | `github.com/ShamScripts/TalentIQ` is **public** by team decision (instructor review, portfolio) |
+| Sanitization | Personal email, Fabric workspace and Lakehouse IDs, local user paths and employer references removed from the tree **and from every commit** (history rewritten, force-pushed). Every historical blob scanned, including text inside Office and PDF files: no remaining hits. The programme brief PDF is no longer distributed (kept locally, git-ignored). Old warehouse binaries dropped from history |
+| Secrets | None found in the tree or history; CI secret scan plus a new test blocking local paths, personal emails and workspace links |
+| CI | **Green on ubuntu-latest and windows-latest** (run 47096386171, commit 09d564b): full rebuild, DQ 27 pass / 0 fail / 1 info, 59 tests, ALL STEPS OK. Two earlier failures fixed: missing `python-pptx` pin; pandas 3 keyword-only `sheet_name` |
+| README, attribution | Public README; `DATA_SOURCES.md` with licences, integrity hash (IBM file byte-identical to IBM's GitHub copy) and changes made |
+| External benchmarks | UCI Absenteeism licence verified (CC BY 4.0, official page). BLS licence verification pending. Separate `benchmark` schema, minimisation, 13 checks and tests built; **data not yet loaded** (downloads blocked from the workspace; manual download steps in `10_Documentation/12_External_Benchmarks.md`) |
+| Handover guides | Public-repo rules, re-clone instruction, new tasks J7, J8 (Jessica) and S7 (Siddhi), RAG baseline 0.7 |
+| Local rebuild | ALL STEPS OK; 63 passed, 2 skipped (benchmark data tests, until the files are present) |
+
+## Open
+1. **v1.1.0 tag**: the workspace proxy refuses tag pushes; push from the laptop (commands in the handover for Shambhavi).
+2. **Benchmark data**: download UCI and JOLTS files manually, run `load_benchmarks.py`, commit the extracts; verify the BLS licence page.
+3. **D10 Power BI Desktop verification (mandatory)**: Jessica J1.
+4. **Code licence**: to be chosen by the three authors.
+5. Collaborator invitations, `main` branch protection, registration confirmation, contribution register reviews, Siddhi S0.
+6. GitHub may keep the pre-rewrite commits reachable by their old SHA until garbage collection; for guaranteed removal, contact GitHub Support (no secrets were in them).
+
+---
+
+## Checkpoint 4: pre-handover infrastructure | 2 Dec 2026, ~23:59 Dubai time
 
 ## Added after checkpoint 4 (3 Dec, ~00:15)
 - Architecture review (`10_Documentation/10_Technical_Architecture_Review.md`); dataset evaluation and plan (`10_Documentation/11_Dataset_Evaluation_and_Integration_Plan.md`).
