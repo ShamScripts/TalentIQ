@@ -1,8 +1,9 @@
 {
   "status": {
     "uci": "prepared from raw download",
-    "rows": 994,
-    "jolts": "prepared from raw download"
+    "uci_rows": 740,
+    "jolts": "prepared from raw download",
+    "jolts_rows": 994
   },
   "available": {
     "uci": true,

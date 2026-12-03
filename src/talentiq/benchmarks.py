@@ -130,12 +130,12 @@ def prepare_uci() -> dict:
                    raw_total_absence_hours=float(out.absence_hours.sum()), raw_workers=int(out.worker_pseudonym.nunique()),
                    dropped_columns=UCI_DROPPED, minimised_sha256=sha256(UCI_OUT), prepared=str(date.today()))
         (UCI_DIR / "_manifest.json").write_text(json.dumps(man, indent=2), encoding="utf-8")
-        return {"uci": "prepared from raw download", "rows": len(out)}
+        return {"uci": "prepared from raw download", "uci_rows": len(out)}
     if UCI_OUT.exists():
         man = json.loads((UCI_DIR / "_manifest.json").read_text(encoding="utf-8"))
         if sha256(UCI_OUT) != man["minimised_sha256"]:
             raise ValueError("uci_absence_minimised.csv does not match its manifest hash")
-        return {"uci": "committed minimised file, hash verified", "rows": man["raw_rows"]}
+        return {"uci": "committed minimised file, hash verified", "uci_rows": man["raw_rows"]}
     return {"uci": "awaiting manual download"}
 
 
@@ -174,7 +174,7 @@ def prepare_jolts() -> dict:
         (JOLTS_DIR / "_manifest.json").write_text(json.dumps(man, indent=2), encoding="utf-8")
         if len(found) != len(JOLTS_SERIES):
             raise ValueError(f"JOLTS series not found: {sorted(set(JOLTS_SERIES) - set(found))}")
-        return {"jolts": "prepared from raw download", "rows": len(d)}
+        return {"jolts": "prepared from raw download", "jolts_rows": len(d)}
     if JOLTS_OUT.exists():
         man = json.loads((JOLTS_DIR / "_manifest.json").read_text(encoding="utf-8"))
         if sha256(JOLTS_OUT) != man["extract_sha256"]:
