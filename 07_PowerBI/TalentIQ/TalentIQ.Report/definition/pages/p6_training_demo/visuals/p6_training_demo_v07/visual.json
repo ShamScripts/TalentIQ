@@ -1,17 +1,16 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
   "name": "p6_training_demo_v07",
   "position": {
     "x": 540,
     "y": 184,
     "z": 7000,
-    "width": 510,
     "height": 300,
+    "width": 510,
     "tabOrder": 7000
   },
   "visual": {
     "visualType": "clusteredBarChart",
-    "drillFilterOtherVisuals": true,
     "query": {
       "queryState": {
         "Category": {
@@ -28,7 +27,8 @@
                 }
               },
               "queryRef": "demo_dim_training_programme.programme_name",
-              "nativeQueryRef": "programme_name"
+              "nativeQueryRef": "programme_name",
+              "active": true
             }
           ]
         },
@@ -134,6 +134,39 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "8bdb9d5bda0dc7e6cc10",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "demo_dim_training_programme"
+              }
+            },
+            "Property": "programme_name"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "215e51084ce025136e9a",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "demo_fact_training_enrolment"
+              }
+            },
+            "Property": "SYN Pass Rate"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }

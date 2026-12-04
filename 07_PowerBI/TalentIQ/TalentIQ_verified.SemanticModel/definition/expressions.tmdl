@@ -1,0 +1,5 @@
+expression DataFolder = "C:\TalentIQ\data\gold\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 41194160-5046-552c-837b-2d63218f8db7
+
+	annotation PBI_ResultType = Text
+

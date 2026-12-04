@@ -6,6 +6,10 @@ model Model
 		legacyRedirects
 		returnErrorValuesAsNull
 
+annotation PBI_QueryOrder = ["dim_employee","dim_department","dim_job_role","dim_job_level","dim_tenure_band","dim_work_pattern","fact_workforce_snapshot","fact_retention_risk","demo_dim_training_programme","demo_fact_training_enrolment","DataFolder"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
 ref table dim_employee
 ref table dim_department
 ref table dim_job_role
@@ -17,4 +21,3 @@ ref table fact_retention_risk
 ref table demo_dim_training_programme
 ref table demo_fact_training_enrolment
 
-ref expression DataFolder

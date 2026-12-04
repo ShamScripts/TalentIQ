@@ -3,8 +3,8 @@ table dim_work_pattern
 
 	column work_pattern_key
 		dataType: int64
-		formatString: 0
 		isHidden
+		formatString: 0
 		lineageTag: 94453cd6-5af4-54fb-8090-5b3454064b1e
 		summarizeBy: none
 		sourceColumn: work_pattern_key
@@ -36,3 +36,4 @@ table dim_work_pattern
 				    Typed = Table.TransformColumnTypes(Promoted, {{"work_pattern_key", Int64.Type}, {"overtime", type text}, {"business_travel", type text}}, "en-US")
 				in
 				    Typed
+

@@ -1,0 +1,13 @@
+{
+  "name": "talentiq-docs-build",
+  "private": true,
+  "description": "Node dependencies for the presentation and executive-summary generators (python run_all.py does not need them).",
+  "scripts": {
+    "deck": "node 11_Presentation/build/build_deck.js",
+    "summary": "node 12_Final_Submission/build/build_exec_summary.js"
+  },
+  "dependencies": {
+    "docx": "9.8.1",
+    "pptxgenjs": "4.0.1"
+  }
+}

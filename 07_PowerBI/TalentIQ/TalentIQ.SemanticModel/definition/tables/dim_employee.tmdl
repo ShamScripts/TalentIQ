@@ -3,8 +3,8 @@ table dim_employee
 
 	column employee_key
 		dataType: int64
-		formatString: 0
 		isHidden
+		formatString: 0
 		lineageTag: 4f8e8d3f-0eed-5e74-a9ac-10c829a0d2c1
 		summarizeBy: none
 		sourceColumn: employee_key
@@ -114,3 +114,4 @@ table dim_employee
 				    Typed = Table.TransformColumnTypes(Promoted, {{"employee_key", Int64.Type}, {"employee_number", Int64.Type}, {"gender", type text}, {"marital_status", type text}, {"age", Int64.Type}, {"age_band", type text}, {"education_level", Int64.Type}, {"education_label", type text}, {"education_field", type text}, {"distance_from_home", Int64.Type}, {"num_companies_worked", Int64.Type}, {"total_working_years", Int64.Type}}, "en-US")
 				in
 				    Typed
+

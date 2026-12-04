@@ -1,0 +1,94 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "p5_risk_v11",
+  "position": {
+    "x": 660,
+    "y": 452,
+    "z": 11000,
+    "width": 390,
+    "height": 260,
+    "tabOrder": 11000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Model card (summary)",
+                    "textStyle": {
+                      "fontSize": "12pt",
+                      "fontWeight": "bold",
+                      "color": "#1B2A41"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Held-out test (n=294): ROC-AUC 0.804, PR-AUC 0.592 vs 0.160 baseline.",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#1B2A41"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Bands: High >= 0.30, Medium 0.20-0.30, Low < 0.20 (chosen on development data).",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#1B2A41"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Gender, age and marital status are excluded from model inputs and used only for fairness audit.",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#1B2A41"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Known gap: recall is lower for employees aged 50+ (small sample).",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#1B2A41"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Use for supportive, aggregate workforce planning. No automated termination, promotion denial or discipline.",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "fontWeight": "bold",
+                      "color": "#D9822B"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

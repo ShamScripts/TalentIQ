@@ -1,2 +1,2 @@
 """TalentIQ: workforce intelligence and retention analytics (prototype)."""
-__version__ = "1.1.0"
+__version__ = "1.2.0"

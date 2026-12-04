@@ -1,0 +1,16 @@
+{
+  "_comment": "Single source of implementation status for the deck, executive summary and README. Update only after independent verification. Power BI status is read from 07_PowerBI/verification.json, not from here.",
+  "updated": "2026-12-04",
+  "fabric": {
+    "status": "local_verified",
+    "text": "Spark notebooks reproduce the Gold tables exactly when run locally (7/7 tables); workspace and Lakehouse exist; the cloud run is a bonus still in progress (trial Spark capacity limits).",
+    "allowed": ["local_verified", "partial", "verified"]
+  },
+  "siddhi_enhancements": {
+    "status": "not_received",
+    "text": "Team enhancements to the app, retrieval and MLOps are on Siddhi's branch and are not part of this release until reviewed.",
+    "allowed": ["not_received", "under_review", "merged"]
+  },
+  "siddhi_windows_build": {"status": "pending"},
+  "registration_confirmed": false
+}

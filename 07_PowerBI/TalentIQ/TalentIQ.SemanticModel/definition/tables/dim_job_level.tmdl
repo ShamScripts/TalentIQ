@@ -3,8 +3,8 @@ table dim_job_level
 
 	column job_level_key
 		dataType: int64
-		formatString: 0
 		isHidden
+		formatString: 0
 		lineageTag: 86424add-c59e-5a53-bd86-c6984b88792d
 		summarizeBy: none
 		sourceColumn: job_level_key
@@ -37,3 +37,4 @@ table dim_job_level
 				    Typed = Table.TransformColumnTypes(Promoted, {{"job_level_key", Int64.Type}, {"job_level", Int64.Type}, {"level_band", type text}}, "en-US")
 				in
 				    Typed
+

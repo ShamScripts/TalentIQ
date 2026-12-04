@@ -1,40 +1,10 @@
-# TalentIQ | Speaker script, demo plan and viva preparation
+# TalentIQ | Speaker script and quick viva revision
 
-Speaker allocation is a **provisional proposal for three presenters** (Shambhavi Jha, Jessica Thomas, Siddhi Mishra), balanced at six slides each with slides 2 and 20 shared. It mirrors `00_Project_Management/Contribution_Register.xlsx` (Presentation_Allocation sheet) and must be adjusted so each person presents work they actually performed or validated. Siddhi Mishra's background and contributions are pending, so Siddhi's allocation is provisional.
-
-## Speaking script (provisional: six slides each)
-
-| # | Slide | Speaker | Key line (say in your own words) |
-|---|---|---|---|
-| 1 | Title | Shambhavi Jha | TalentIQ is a workforce intelligence prototype built on fictional public IBM data. |
-| 2 | Why we chose this project | All three | A commonly explored topic, chosen because it combines our three perspectives; each member introduces their own (Siddhi's to be confirmed). |
-| 3 | Business problem | Shambhavi Jha | We answer "who" at segment level and "what actions" as testable hypotheses. |
-| 4 | Scope and status | Shambhavi Jha | Mandatory tasks and their verification status; training effectiveness shown on a labelled synthetic demo. |
-| 5 | Dataset | Jessica Thomas | 1,470 fictional employees, one snapshot, ODbL, hash-verified; gaps stated, not filled. |
-| 6 | Architecture | Jessica Thomas | Local medallion pipeline in DuckDB; Fabric was not verified, so we did not claim it. |
-| 7 | Data flow | Jessica Thomas | Trace OverTime from Bronze to the dashboard and the model. |
-| 8 | Data quality | Jessica Thomas | 28 checks, 0 failures, and negative tests that prove the checks work. |
-| 9 | Dimensional model | Jessica Thomas | One row per employee; no date dimension because inventing dates would fabricate history. |
-| 10 | Tenure and level | Siddhi Mishra | First-year attrition is 34.9%; part of this is how tenure is recorded for leavers. |
-| 11 | Workload and role | Siddhi Mishra | Overtime: 30.5% vs 10.4%; the highest segment is 61.5%. These are associations. |
-| 12 | Training effectiveness | Shambhavi Jha | Observed: not measurable. Synthetic demo shows the capability; never used by the model. |
-| 13 | ML method | Siddhi Mishra | Split first, pipelines, threshold on development data, test used once. |
-| 14 | Evaluation | Siddhi Mishra | ROC-AUC 0.804, PR-AUC 0.592 vs 0.160; accuracy is not our selection metric. |
-| 15 | Risk and explainability | Siddhi Mishra | High band observed attrition 52.6% vs 6.4% Low; overtime is the top driver. |
-| 16 | Power BI | Jessica Thomas | Live demo (below). |
-| 17 | AI insights and governance | Shambhavi Jha | Every AI-drafted number is machine-checked; unsupported questions are refused. |
-| 18 | Web app and AI assistant | Siddhi Mishra | Same warehouse and model; assistant answers only via guarded tools; honest hold-out results. |
-| 19 | Recommendations and roadmap | Shambhavi Jha | Actions to pilot; v1.1 and v2.0 scope. |
-| 20 | Conclusion | All three | Understand, then support; state the limits plainly. |
-
-## Live demo plan (4 minutes)
-1. `python run_all.py` output already captured: show the "ALL STEPS OK" log and the DQ table (30 s).
-2. Power BI, Executive overview: point out the KPI definitions panel; select Department = Sales and watch every card change (60 s).
-3. Attrition intelligence: overtime and job role visuals (45 s).
-4. Predictive retention: risk bands and back-test; read the model card text box (60 s).
-5. `08_AI_Insights/AI_Insights_Report.md`: show one grounded insight and one refused question (45 s).
+**Slide-by-slide speaking points are in each slide's speaker notes** (`TalentIQ_Final_Presentation.pptx`). The slide allocation, storyline and live demo sequence are in `Project_Demonstration_Guide.md`; the full question bank (54 questions with sources) is `Viva_Question_Bank.md`. This file keeps a short list for last-minute revision.
 
 ## Viva questions and honest answers
+
+
 
 **Data**
 1. *Is this real employee data?* No. It is a fictional dataset created by IBM data scientists. We chose it because it is licensed, documented and covers most source areas in the brief; we never used employer data.
@@ -61,11 +31,11 @@ Speaker allocation is a **provisional proposal for three presenters** (Shambhavi
 18. *Are the scores predictions of the future?* No. They are retrospective out-of-fold classifications; future validation needs dated data.
 
 **BI, AI and governance**
-19. *How do you know the dashboard numbers are right?* The DAX measures use the same definitions as SQL, and headline KPIs are reconciled (headcount 1,470, leavers 237, 16.1%). Tests check Gold CSVs against SQL.
+19. *How do you know the dashboard numbers are right?* The DAX measures use the same definitions as SQL, and `tools/verify_powerbi_export.py` checks the exported report against the SQL KPIs (headcount 1,470, leavers 237, 16.1%). Claim reconciliation only once `07_PowerBI/verification.json` says `verified`.
 20. *Is the AI insight generation real AI?* The narratives were drafted by an AI model (Claude) from aggregate facts. Every number is bound to a verified fact and machine-checked. A template-only baseline is labelled separately.
 21. *What stops misuse of risk scores?* The governance framework lists prohibited uses, requires human review and recommends aggregate use; the dashboard shows the warning on the first page.
-25. *Why is the assistant rule-based?* No LLM API was approved for cost; the rule planner is deterministic and honest about it. An optional Claude tool-use planner exists under the same guardrails but was only tested with mocks.
-22. *Did you use Microsoft Fabric?* No. Access was not verified on a non-employer tenant, so we implemented and documented a local fallback rather than claim it.
-23. *What would you do with real data?* Fresh privacy, legal and fairness assessment, employee consultation, dated data, temporal validation and monitoring before any use.
-24. *What did each of you contribute?* Answer only from `Contribution_Register.xlsx`, which records who built and who validated each workstream, with dates and evidence. Be explicit that implementation was AI-assisted, as the programme permits.
+22. *Why is the assistant rule-based?* No LLM API was approved for cost; the rule planner is deterministic and honest about it. An optional Claude tool-use planner exists under the same guardrails but was only tested with mocks.
+23. *Did you use Microsoft Fabric?* Answer from `fabric/FABRIC_RUN_LOG.md` only. Verified: workspace and Lakehouse on a university account; Spark notebooks reproduce the Gold tables exactly when run locally. Cloud run limited by trial Spark capacity (HTTP 430); Warehouse T-SQL fallback prepared.
+24. *What would you do with real data?* Fresh privacy, legal and fairness assessment, employee consultation, dated data, temporal validation and monitoring before any use.
+25. *What did each of you contribute?* Answer only from `Contribution_Register.xlsx`, which records who built and who validated each workstream, with dates and evidence. Be explicit that implementation was AI-assisted, as the programme permits.
 26. *Your team grew from two to three members. How did you divide the work?* Answer from the contribution register; do not claim work that is not recorded there.

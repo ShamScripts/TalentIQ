@@ -1,4 +1,33 @@
-# TalentIQ STATUS | Checkpoint 6: benchmarks complete, core frozen | 3 Dec 2026, evening Dubai time
+# TalentIQ STATUS | Checkpoint 8: Power BI merged, 13/13 mandatory deliverables verified | 4 Dec 2026
+
+| Item | Result |
+|---|---|
+| Jessica's Power BI (PR #1, commit `070f9fb`, author Jessica23) | Reviewed and merged with a merge commit (authorship preserved). Changes confined to `07_PowerBI/`; frozen core untouched; CI green on Ubuntu and Windows; GitGuardian clean |
+| Independent verification | `tools/verify_powerbi_export.py` re-run on her PDF reproduces `verification.json` exactly (11/11 value checks). 12 further dashboard figures checked against the warehouse (overtime share, travel, median income by level, years since promotion, no-training share, age-band attrition, Sales Rep risk): all match. Slicer checks (Sales 20.6%, Overtime 30.5%) are Jessica's Desktop readings and equal SQL |
+| Visual review | 6 consistent pages; governance and synthetic labels present. Cosmetic only: raw field names in slicer headers; right-most columns cut off in three tables (pages 4-6) |
+| Integration fixes | Removed a corrupted third project copy (`TalentIQ.pbix.*`, 7 files of zero bytes) from `main`; it remains in commit `070f9fb`. Power BI guide notes the Desktop-saved project is now the source of truth and `build_pbip.py` must not be re-run |
+| Deck and summary | Regenerated: real Power BI pages on slide 16, "Power BI verified" on slides 4 and 19; summary still exactly 2 pages |
+| Trackers | Mandatory 13/13 verified; readiness gates G01-G08 verified; contribution register W13 records Jessica's work with evidence, validation columns left for members |
+| Build | ALL STEPS OK; 66 passed; submission package builds with no NOT READY line |
+| Still open | Siddhi S0 and enhancements (nothing pushed); Fabric (bonus, needs sign-in); registration confirmation; members' own register rows; rehearsal; v1.2.0 tag |
+
+---
+
+## Checkpoint 7: final presentation and summary prepared | 4 Dec 2026
+
+| Item | Result |
+|---|---|
+| Presentation | Rebuilt as one platform story in four acts (20 slides): new platform-overview and three-datasets slides, simplified native architecture, data-flow and star-schema diagrams (detailed versions stay in `03_Data_Modelling/diagrams/`), external-context slide, merged model slide, stronger conclusion. Speaker notes rewritten (no outdated Fabric statements). Validated; all 20 slides visually checked; PPTX and PDF |
+| Executive summary | Exactly 2 pages with about 2 lines of slack: three data sources and their purposes, benchmark findings, verified / not-yet-verified status |
+| Single status source | `00_Project_Management/integration_status.json` drives the deck and summary; Power BI status comes only from `07_PowerBI/verification.json` |
+| Consistency | 16 key figures cross-checked across deck, summary, README, demonstration guide and viva bank: no contradictions; no claim that Power BI or Fabric is verified |
+| Guides | `11_Presentation/Project_Demonstration_Guide.md` (allocation, storyline, 5-minute demo with fallbacks; demo questions tested), viva bank, README final |
+| Build | ALL STEPS OK; 66 passed; submission package builds: 11/13 verified, D10 and D11 wait for Jessica's Power BI work |
+| Team branches | No new commits from Jessica or Siddhi as of this checkpoint |
+
+---
+
+## Checkpoint 6: benchmarks complete, core frozen | 3 Dec 2026, evening Dubai time
 
 ## Done (verified)
 | Item | Result |
@@ -6,7 +35,7 @@
 | BLS JOLTS | Licence read on the official BLS copyright page (public domain except previously copyrighted photos and illustrations; cite BLS; emblem not used). 7 series, 994 monthly values (Jan 2015 to Oct 2026) with official titles from `jt.industry` / `jt.dataelement`; spot-checked to the raw file; BJ01-BJ06 0 failures, BJ07 7 preliminary values (info) |
 | UCI Absenteeism | Integrated earlier today; BU checks 0 failures |
 | Independence | Benchmarks in a separate schema with no IBM keys (BU03, BJ06); model code never references them (test). Risk scores and model metrics identical to `v1.1.0` (byte comparison; only run timings differ) |
-| Full rebuild | ALL STEPS OK; IBM DQ 27 pass / 0 fail / 1 info; 65 tests passed, 0 skipped |
+| Full rebuild | ALL STEPS OK; IBM DQ 27 pass / 0 fail / 1 info; 66 passed, 0 skipped (4 Dec) |
 | Documentation | README, `DATA_SOURCES.md` (hashes, citations, changes), `12_External_Benchmarks.md` (findings and caveats), architecture and data-flow diagrams, compliance tracker (new Submission_Readiness sheet) |
 | Handover | Team handover package (`Handover/00_START_HERE.md`): three guides, `FINAL_HANDOVER.md`, `DEPENDENCIES_AND_LIMITATIONS.md`, agent prompts for Jessica and Siddhi, Shambhavi's integration and submission checklist. Frozen-core guard `tools/check_frozen.py` and `.github/CODEOWNERS`. Deck roadmap slide corrected (20 slides, validated) |
 | Tag | `v1.1.0` verified on GitHub at `09d564b`; tag CI green |

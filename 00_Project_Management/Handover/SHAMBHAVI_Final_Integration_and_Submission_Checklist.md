@@ -24,7 +24,7 @@ Deadline: **5 Dec 2026**. Tick each box; record evidence in `00_Project_Manageme
 ## C. After Jessica's J1 is merged (critical path)
 - [ ] `07_PowerBI/verification.json` says `"status": "verified"`; `07_PowerBI/exports/page-*.png` and the PDF are in `main`.
 - [ ] Receive the `.pbix` privately; save it locally as `07_PowerBI/TalentIQ.pbix` (Git ignores it).
-- [ ] Ask Claude (this workspace) to regenerate the deck and executive summary: the deck generator needs a theme helper that only exists there. Both pick up the Power BI screenshots and reconciled status automatically, and the summary will then reflect the benchmarks and current status. Check: deck 15-20 slides, summary exactly 2 pages, no "pending" Power BI text.
+- [ ] Regenerate the deck and executive summary (either ask Claude, or on any laptop with Node.js: `npm install` once, then `npm run deck` and `npm run summary`; the theme helper is now vendored in the repo). Both pick up the Power BI screenshots and reconciled status automatically. Convert the summary .docx to PDF in Word (Save as PDF) if regenerating on a laptop. Check: deck 15-20 slides, summary exactly 2 pages, no "pending" Power BI text.
 - [ ] If Siddhi's background arrived: update `00_Project_Management/team.json` in the same regeneration.
 - [ ] `python tools/build_submission.py` prints no `NOT READY` line.
 

@@ -7,10 +7,10 @@ Status as of 3 Dec 2026 (core frozen). Owners: **J** = Jessica Thomas, **S** = S
 | # | Dependency | From | To | What is handed over | Blocks |
 |---|---|---|---|---|---|
 | 1 | Power BI verified (J1) | J | SJ | PR with `07_PowerBI/verification.json` (status `verified`), `07_PowerBI/exports/TalentIQ_report.pdf` and `page-*.png`; the `.pbix` sent **privately** (not in Git) | Deck and summary regeneration, submission package, D10/D11 sign-off |
-| 2 | Deck and summary regenerated | SJ | All | Updated `11_Presentation/*.pptx`, `12_Final_Submission/*.pdf/.docx` (regenerated in Claude's workspace: the deck generator uses a theme helper that is not on team laptops) | Rehearsal |
+| 2 | Deck and summary regenerated | SJ | All | Updated `11_Presentation/*.pptx`, `12_Final_Submission/*.pdf/.docx` (`npm install`, then `npm run deck` and `npm run summary` on any laptop; theme helper vendored 4 Dec) | Rehearsal |
 | 3 | Windows build evidence (S0) | S | SJ | `00_Project_Management/evidence/siddhi/windows_build.txt` | Submission readiness gate G09 |
-| 4 | Fabric workspace access | SJ | J | Member access to workspace `TalentIQ` (J signs in with her own account) | J2-J5, J8 |
-| 5 | Fabric run (J2) | J | J | Bronze/Silver/Gold Delta tables in `talentiq_lh` | J3, J4, J5, J8 |
+| 4 | Fabric workspace access | SJ | SJ | Not needed any more: Fabric reassigned to Shambhavi (4 Dec), who owns the workspace | none |
+| 5 | Fabric run (J2) | SJ | SJ | Bronze/Silver/Gold Delta tables in `talentiq_lh` | J3, J4, J5, J8 |
 | 6 | Power BI benchmark page (J7) | J | J | Needs J1 finished first | none |
 | 7 | RAG v2 (S1) | S | S | Better retrieval + `search_docs` tool | S2 uses it |
 | 8 | Live LLM (S2) | team | S | Written approval and budget before any paid API call; free local model allowed | S2 evaluation |
@@ -50,8 +50,9 @@ Status as of 3 Dec 2026 (core frozen). Owners: **J** = Jessica Thomas, **S** = S
 | U5 | Contribution register: all member validations pending | All | Yes |
 | U6 | Siddhi's professional background not yet provided (shown as "to be confirmed" in deck and summary) | S, SJ | Recommended |
 | U7 | Collaborators not invited; `main` not protected; CODEOWNERS review not enforced | SJ | Recommended |
-| U8 | Fabric notebooks not run in Fabric (J2) | J | No (bonus) |
+| U8 | Fabric notebooks not run in Fabric (J2; reassigned, `fabric/FABRIC_RUNBOOK.md`) | SJ | No (bonus) |
 | U9 | Code licence not chosen | All | No |
 | U10 | Old pre-sanitization commits may stay reachable on GitHub by SHA until GitHub's cleanup (no secrets in them) | SJ | No; GitHub Support can purge |
 | U11 | Tags cannot be pushed from Claude's workspace; push them from a laptop | SJ | Process note |
 | U12 | Streamlit app not deployed; Docker image not built | S | No |
+| U13 | Query labels q18-q20 are used twice (training demo and UCI benchmark). Output files have distinct full names, so nothing is overwritten; renumber the benchmark queries to q21-q28 after submission | SJ | No |

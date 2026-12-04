@@ -1,25 +1,46 @@
-// TalentIQ final presentation (20 slides). Data from deck_data.json (generated from executed evidence).
-// Run from repo root: node 11_Presentation/build/build_deck.js
+// TalentIQ final presentation (20 slides): one platform story in four acts.
+// Facts: deck_data.json (executed evidence), SQL outputs, 00_Project_Management/integration_status.json, 07_PowerBI/verification.json.
+// Run from repo root: npm run deck   (or: node 11_Presentation/build/build_deck.js)
 const pptxgen = require("pptxgenjs");
 const fs = require("fs");
 const path = require("path");
-const SKILL = process.env.PPTX_SKILL;
-const { applyTheme } = require(path.join(SKILL, "scripts/apply_theme.js"));
+const { execSync } = require("child_process");
+// Vendored (Apache-2.0) so the deck builds from this repo alone; see vendor/README.md.
+const { applyTheme } = require(path.join(__dirname, "vendor", "apply_theme.js"));
+
 const D = JSON.parse(fs.readFileSync("11_Presentation/build/deck_data.json"));
 const F = D.facts;
 const OUT = "11_Presentation/TalentIQ_Final_Presentation.pptx";
 const TEAM = JSON.parse(fs.readFileSync("00_Project_Management/team.json"));
 const PRESENTERS = JSON.parse(fs.readFileSync("11_Presentation/build/presenters.json"));
+const ST = JSON.parse(fs.readFileSync("00_Project_Management/integration_status.json"));
+const VERSION = (fs.readFileSync("src/talentiq/__init__.py", "utf8").match(/__version__ = "([^"]+)"/) || [, "?"])[1];
 const NAMES = TEAM.members.map(m => m.name);
-const PERSPECTIVES = TEAM.members.map(m => m.name + ": " + (m.background_confirmed ? m.background : "perspective to be confirmed")).join(". ") + ".";
 const PBI_DIR = "07_PowerBI/exports";
-const PBI_PAGES = fs.existsSync(PBI_DIR) ? fs.readdirSync(PBI_DIR).filter(f => /^page-\d+\.png$/.test(f)).sort() : [];
+const PBI_PAGES = fs.existsSync(PBI_DIR) ? fs.readdirSync(PBI_DIR).filter(f => /^page-\d+\.png$/.test(f)).sort((a, b) => parseInt(a.match(/\d+/)) - parseInt(b.match(/\d+/))) : [];
 const PBI_OK = PBI_PAGES.length > 0 && fs.existsSync("07_PowerBI/verification.json") && JSON.parse(fs.readFileSync("07_PowerBI/verification.json")).status === "verified";
+const FABRIC_OK = ST.fabric.status === "verified";
+const SIDDHI_MERGED = ST.siddhi_enhancements.status === "merged";
+const PY = process.env.PYTHON || (process.platform === "win32" ? "python" : "python3");
+// Benchmark facts straight from the SQL outputs (pandas handles the quoted series titles).
+const BM = JSON.parse(execSync(PY + ` -c "
+import json, pandas as pd
+a = pd.read_csv('04_SQL_Analytics/output/q23_jolts_annual.csv'); q = a[a.series_id == 'JTS000000000000000QUR']
+u = pd.read_csv('04_SQL_Analytics/output/q21_uci_absence_duration_profile.csv').set_index('duration_band').loc['over 24 h']
+print(json.dumps({'years': [int(y) for y in q.year], 'quits': [float(v) for v in q.annual_rate_pct],
+  'long_records': float(u.pct_records), 'long_hours': float(u.pct_hours)}))"`).toString());
+const Q = Object.fromEntries(BM.years.map((y, i) => [y, BM.quits[i]]));
+const qPeakYear = BM.years[BM.quits.indexOf(Math.max(...BM.quits))];
+const qLast = BM.years[BM.years.length - 1];
+const PERSPECTIVES = TEAM.members.map(m => [m.name, m.background_confirmed ? m.background : "Perspective to be confirmed by Siddhi"]);
 
 const THEME = { name: "TalentIQ", headFontFace: "Cambria", bodyFontFace: "Calibri",
   colors: { dk1: "1B2A41", lt1: "FFFFFF", dk2: "14324F", lt2: "EEF3F8", accent1: "1A9E8F", accent2: "2E6DB4", accent3: "D9822B",
             accent4: "7A5BA6", accent5: "5B6B7F", accent6: "8FB8DE", hlink: "2E6DB4", folHlink: "7A5BA6" } };
-const HEX = { navy: "14324F", ink: "1B2A41", teal: "1A9E8F", blue: "2E6DB4", orange: "D9822B", muted: "5B6B7F", grid: "E3E8EE", tint: "EEF3F8" };
+const HEX = { navy: "14324F", ink: "1B2A41", teal: "1A9E8F", blue: "2E6DB4", orange: "D9822B", purple: "7A5BA6", muted: "5B6B7F",
+              grid: "E3E8EE", tint: "EEF3F8", sand: "FBE9D7", lilac: "EFEAF6", mint: "E3F4F1", pale: "CFE3F0" };
+// One colour per data world, used on every slide: IBM core = teal, synthetic = orange, real benchmarks = purple.
+const ACT = { "Why TalentIQ": HEX.teal, "The foundation": HEX.blue, "What we learned": HEX.orange, "From insight to action": HEX.purple };
 
 const pres = new pptxgen();
 pres.layout = "LAYOUT_16x9";
@@ -29,277 +50,342 @@ pres.author = NAMES.slice(0, -1).join(", ") + " and " + NAMES[NAMES.length - 1];
 let SLIDE_NO = 0;
 const _addSlide = pres.addSlide.bind(pres);
 pres.addSlide = (o) => { SLIDE_NO++; const no = SLIDE_NO; const sl = _addSlide(o); const _n = sl.addNotes.bind(sl);
-  sl.addNotes = (t) => _n("Presenter (provisional, see Contribution_Register.xlsx): " + (PRESENTERS[no] || "to be assigned") + ". " + t.replace(/^Suggested speakers?:[^.]*\.\s*/, ""));
+  sl.addNotes = (t) => _n("Presenter (provisional, confirm in Contribution_Register.xlsx): " + (PRESENTERS[no] || "to be assigned") + ".\n\n" + t);
   return sl; };
 const C = pres.SchemeColor;
 
 pres.defineSlideMaster({ title: "DARK", background: { color: HEX.navy },
-  objects: [{ placeholder: { options: { name: "title", type: "title", x: 0.6, y: 1.5, w: 8.8, h: 1.2, fontSize: 40, bold: true, color: C.background1, fontFace: "Cambria", valign: "bottom", align: "left" }, text: "" } },
-            { placeholder: { options: { name: "body", type: "body", x: 0.6, y: 2.8, w: 8.8, h: 1.6, fontSize: 16, color: "CFE3F0", valign: "top" }, text: "" } }] });
+  objects: [{ placeholder: { options: { name: "title", type: "title", x: 0.6, y: 1.2, w: 8.8, h: 1.2, fontSize: 40, bold: true, color: C.background1, fontFace: "Cambria", valign: "bottom", align: "left" }, text: "" } },
+            { placeholder: { options: { name: "body", type: "body", x: 0.6, y: 2.5, w: 8.8, h: 2.4, fontSize: 16, color: HEX.pale, valign: "top" }, text: "" } }] });
 pres.defineSlideMaster({ title: "CONTENT", background: { color: "FFFFFF" },
-  objects: [{ placeholder: { options: { name: "title", type: "title", x: 0.5, y: 0.25, w: 9.0, h: 0.7, fontSize: 26, bold: true, color: C.text1, fontFace: "Cambria", valign: "middle", align: "left", margin: 0 }, text: "" } },
-            { text: { text: "TalentIQ | Project 9 | Fictional IBM HR data", options: { x: 0.5, y: 5.25, w: 6, h: 0.25, fontSize: 9, color: HEX.muted, margin: 0 } } }],
-  slideNumber: { x: 9.0, y: 5.25, w: 0.5, h: 0.25, fontSize: 9, color: HEX.muted, align: "right" } });
+  objects: [{ placeholder: { options: { name: "title", type: "title", x: 0.5, y: 0.42, w: 9.0, h: 0.6, fontSize: 24, bold: true, color: C.text1, fontFace: "Cambria", valign: "middle", align: "left", margin: 0 }, text: "" } },
+            { text: { text: "TalentIQ v" + VERSION + "  |  Techoholic Capstone, Project 9  |  IBM data is fictional", options: { x: 0.5, y: 5.28, w: 6.5, h: 0.22, fontSize: 9, color: HEX.muted, margin: 0 } } }],
+  slideNumber: { x: 9.0, y: 5.28, w: 0.5, h: 0.22, fontSize: 9, color: HEX.muted, align: "right" } });
 
-const sec = (t) => pres.addSection({ title: t });
-function content(section, title, notes) {
-  const s = pres.addSlide({ masterName: "CONTENT", sectionTitle: section });
+const ACTS = Object.keys(ACT);
+function content(act, title, notes) {
+  const s = pres.addSlide({ masterName: "CONTENT", sectionTitle: act });
+  const n = ACTS.indexOf(act) + 1;
+  s.addShape(pres.shapes.RECTANGLE, { x: 0, y: 0, w: 10, h: 0.08, fill: { color: ACT[act] }, line: { color: ACT[act] } });
+  s.addText(("0" + n + "  " + act).toUpperCase(), { x: 0.5, y: 0.16, w: 6, h: 0.24, fontSize: 10, bold: true, color: ACT[act], charSpacing: 2, margin: 0, isTextBox: true });
   s.addText(title, { placeholder: "title" });
   if (notes) s.addNotes(notes);
   return s;
 }
 function txt(s, text, o) { s.addText(text, Object.assign({ isTextBox: true, fontSize: 14, color: HEX.ink, valign: "top", margin: 0 }, o)); }
-function card(s, x, y, w, h, fill) { s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y, w, h, fill: { color: fill || HEX.tint }, line: { color: fill || HEX.tint }, rectRadius: 0.08 }); }
-function stat(s, x, y, w, big, label, color) {
-  card(s, x, y, w, 1.25);
-  txt(s, big, { x: x + 0.15, y: y + 0.12, w: w - 0.3, h: 0.6, fontSize: 30, bold: true, color: color || HEX.navy, fontFace: "Cambria" });
-  txt(s, label, { x: x + 0.15, y: y + 0.75, w: w - 0.3, h: 0.45, fontSize: 11, color: HEX.muted });
+function card(s, x, y, w, h, fill, line) { s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y, w, h, fill: { color: fill || HEX.tint }, line: { color: line || fill || HEX.tint, width: line ? 1.25 : 0.75 }, rectRadius: 0.08 }); }
+function stat(s, x, y, w, big, label, color, fill) {
+  card(s, x, y, w, 1.2, fill);
+  txt(s, big, { x: x + 0.15, y: y + 0.1, w: w - 0.3, h: 0.6, fontSize: 28, bold: true, color: color || HEX.navy, fontFace: "Cambria" });
+  txt(s, label, { x: x + 0.15, y: y + 0.7, w: w - 0.3, h: 0.45, fontSize: 11, color: HEX.muted });
 }
 function bullets(s, items, o) {
   s.addText(items.map((t, i) => ({ text: t, options: { bullet: true, breakLine: i < items.length - 1 } })),
-            Object.assign({ isTextBox: true, fontSize: 14, color: HEX.ink, valign: "top", paraSpaceAfter: 6, margin: 0.05 }, o));
+            Object.assign({ isTextBox: true, fontSize: 13, color: HEX.ink, valign: "top", paraSpaceAfter: 5, margin: 0.05 }, o));
+}
+function chip(s, x, y, w, label, ok) {
+  const fill = ok === true ? HEX.teal : ok === false ? HEX.orange : HEX.muted;
+  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y, w, h: 0.24, fill: { color: fill }, line: { color: fill }, rectRadius: 0.06 });
+  txt(s, label, { x, y, w, h: 0.24, fontSize: 9, bold: true, color: "FFFFFF", align: "center", valign: "middle" });
+}
+function seg(s, x1, y1, x2, y2, line) { s.addShape(pres.shapes.LINE, { x: Math.min(x1, x2), y: Math.min(y1, y2), w: Math.abs(x2 - x1) || 0.001, h: Math.abs(y2 - y1) || 0.001,
+  flipH: x2 < x1, flipV: y2 < y1, line }); }
+function arrow(s, x1, y1, x2, y2, color) { seg(s, x1, y1, x2, y2, { color: color || HEX.muted, width: 1.5, endArrowType: "triangle" }); }
+function takeaway(s, text, color) {
+  s.addShape(pres.shapes.RECTANGLE, { x: 0.5, y: 4.72, w: 0.07, h: 0.42, fill: { color: color || HEX.teal }, line: { color: color || HEX.teal } });
+  txt(s, text, { x: 0.7, y: 4.72, w: 8.8, h: 0.42, fontSize: 13, bold: true, color: HEX.ink, valign: "middle" });
 }
 const chartBase = (title, color) => ({ showTitle: true, title, titleFontSize: 12, titleColor: HEX.ink, titleFontFace: "+mn-lt", showLegend: false,
   chartColors: [color || HEX.blue], showValue: true, dataLabelFontSize: 10, dataLabelColor: HEX.ink, dataLabelFontFace: "+mn-lt", dataLabelFormatCode: "0.0",
   catAxisLabelColor: HEX.muted, valAxisLabelColor: HEX.muted, catAxisLabelFontSize: 10, valAxisLabelFontSize: 9, catAxisLabelFontFace: "+mn-lt", valAxisLabelFontFace: "+mn-lt",
   valGridLine: { color: HEX.grid, size: 0.5 }, catGridLine: { style: "none" }, barGapWidthPct: 60 });
 function img(s, file, x, y, w, h) { s.addImage({ path: file, x, y, w, h, sizing: { type: "contain", w, h }, altText: path.basename(file) }); }
+const FABRIC_LINE = FABRIC_OK ? "Microsoft Fabric: pipeline run verified in a Fabric workspace (bonus)." : ST.fabric.status === "partial"
+  ? "Microsoft Fabric (bonus): partially implemented; see fabric/FABRIC_RUN_LOG.md." : "Microsoft Fabric (bonus): notebooks verified locally; cloud run not yet verified.";
 
-// 1 Title
-sec("Introduction");
-let s = pres.addSlide({ masterName: "DARK", sectionTitle: "Introduction" });
+// ---------------- Act 1: Why TalentIQ ----------------
+pres.addSection({ title: ACTS[0] });
+let s = pres.addSlide({ masterName: "DARK", sectionTitle: ACTS[0] });
 s.addText("TalentIQ", { placeholder: "title" });
-s.addText([{ text: "AI-Powered Workforce Intelligence & Retention Analytics Platform", options: { breakLine: true, bold: true, color: "FFFFFF" } },
+s.addText([{ text: "One workforce intelligence platform: from trusted HR data to supportive retention action", options: { breakLine: true, bold: true, color: "FFFFFF", fontSize: 20 } },
+           { text: " ", options: { breakLine: true, fontSize: 8 } },
            { text: "Techoholic Capstone | Project 9: Workforce Analytics & Employee Attrition Prediction", options: { breakLine: true } },
-           { text: NAMES.join("  |  ") + "  |  December 2026" }], { placeholder: "body" });
-s.addNotes("Suggested speaker: Shambhavi. Introduce TalentIQ in one line: a workforce intelligence prototype that helps HR leaders understand attrition and act supportively. State up front that it uses a fictional public IBM dataset.");
+           { text: NAMES.join("  |  ") + "  |  December 2026  |  v" + VERSION }], { placeholder: "body" });
+s.addNotes("Open with the purpose, not the technology: TalentIQ helps HR leaders understand where attrition concentrates and act supportively. Say up front that the employee data is IBM's fictional sample, so findings are about a fictional organisation.");
 
-// 2 Why
-s = content("Introduction", "Why we chose this project",
-  "Suggested speakers: both. Acknowledge that attrition prediction is a common topic; explain we chose it because it combines our three perspectives (each member introduces their own; Siddhi's to be confirmed), builds our portfolios, and let us learn data engineering, ML and AI on a real workforce problem. Close on the philosophy.");
-const why = [["A familiar topic, chosen deliberately", "Attrition prediction is a commonly explored problem. We chose it because it brings together our team's professional interests and technical perspectives."],
-             ["Three perspectives", PERSPECTIVES],
-             ["Our philosophy", "Predictive analytics should help organizations understand and support their employees, not simply predict who might leave."]];
-why.forEach((w, i) => { card(s, 0.5 + i * 3.05, 1.25, 2.85, 3.6); txt(s, w[0], { x: 0.7 + i * 3.05, y: 1.45, w: 2.45, h: 0.8, fontSize: 17, bold: true, color: i == 2 ? HEX.teal : HEX.navy, fontFace: "Cambria" });
-  txt(s, w[1], { x: 0.7 + i * 3.05, y: 2.35, w: 2.45, h: 2.4, fontSize: 14 }); });
+s = content(ACTS[0], "A familiar problem, chosen for the perspectives we bring",
+  "Acknowledge that attrition prediction is a commonly explored topic. Each member introduces their own perspective in one sentence (Siddhi's wording is hers to give). Close on the philosophy: it shapes every design choice that follows.");
+PERSPECTIVES.forEach((p, i) => { const x = 0.5 + i * 3.05; card(s, x, 1.25, 2.85, 2.0);
+  txt(s, p[0], { x: x + 0.2, y: 1.4, w: 2.45, h: 0.4, fontSize: 15, bold: true, color: HEX.navy, fontFace: "Cambria" });
+  txt(s, p[1], { x: x + 0.2, y: 1.85, w: 2.45, h: 1.3, fontSize: 13, color: TEAM.members[i].background_confirmed ? HEX.ink : HEX.muted, italic: !TEAM.members[i].background_confirmed }); });
+card(s, 0.5, 3.45, 9.0, 1.15, HEX.navy);
+txt(s, "Our philosophy", { x: 0.75, y: 3.55, w: 8.5, h: 0.3, fontSize: 12, color: HEX.pale });
+txt(s, "Predictive analytics should help organizations understand and support their employees, not simply predict who might leave.",
+    { x: 0.75, y: 3.85, w: 8.5, h: 0.65, fontSize: 17, bold: true, color: "FFFFFF", fontFace: "Cambria" });
 
-// 3 Problem
-s = content("Introduction", "The business problem",
-  "Suggested speaker: Shambhavi. Read the official success question. Explain that we answer 'who' at segment level and 'what actions' as testable hypotheses, because the data cannot measure intervention effects.");
-card(s, 0.5, 1.2, 4.4, 3.7, HEX.navy);
-txt(s, "Official success question", { x: 0.75, y: 1.4, w: 4, h: 0.4, fontSize: 13, color: "CFE3F0" });
-txt(s, "Which employees are likely to leave, and what actions can prevent it?", { x: 0.75, y: 1.85, w: 3.9, h: 1.6, fontSize: 22, bold: true, color: "FFFFFF", fontFace: "Cambria" });
-txt(s, "Brief: organizations face workforce attrition and talent retention challenges.", { x: 0.75, y: 3.7, w: 3.9, h: 0.9, fontSize: 13, color: "CFE3F0" });
-bullets(s, ["Exits are seen after they happen, across fragmented HRMS, payroll, review, training and exit records",
-            "Leaders need to know where risk concentrates, not just the headline rate",
-            "Our answer: segment-level risk from a validated model, plus evidence-linked actions to test",
-            "Constraint: associations are not causes, so actions are hypotheses, not promises"], { x: 5.2, y: 1.25, w: 4.3, h: 3.6 });
+s = content(ACTS[0], "Who will leave, and what can prevent it?",
+  "Read the official success question. Explain the platform's answer in three parts: understand where risk concentrates, predict at segment level with a validated model, and act through evidence-linked hypotheses. Because the data cannot measure intervention effects, actions are proposals to pilot, not promises.");
+card(s, 0.5, 1.2, 3.9, 3.35, HEX.navy);
+txt(s, "Official success question", { x: 0.75, y: 1.35, w: 3.4, h: 0.3, fontSize: 12, color: HEX.pale });
+txt(s, "Which employees are likely to leave, and what actions can prevent it?", { x: 0.75, y: 1.7, w: 3.4, h: 1.5, fontSize: 21, bold: true, color: "FFFFFF", fontFace: "Cambria" });
+txt(s, "Exits are seen only after they happen, across fragmented HR, payroll, review, training and exit records.", { x: 0.75, y: 3.35, w: 3.4, h: 1.0, fontSize: 12, color: HEX.pale });
+[["Understand", "Where does attrition concentrate, and with which factors?", HEX.teal], ["Predict", "Which segments carry the most risk, validated without leakage?", HEX.blue],
+ ["Act", "Which supportive actions should be piloted, under governance?", HEX.purple]].forEach((r, i) => { const y = 1.2 + i * 1.15;
+  card(s, 4.7, y, 4.8, 1.0); s.addShape(pres.shapes.RECTANGLE, { x: 4.7, y, w: 0.09, h: 1.0, fill: { color: r[2] }, line: { color: r[2] } });
+  txt(s, r[0], { x: 4.95, y: y + 0.1, w: 4.4, h: 0.35, fontSize: 16, bold: true, color: r[2], fontFace: "Cambria" });
+  txt(s, r[1], { x: 4.95, y: y + 0.48, w: 4.4, h: 0.45, fontSize: 13 }); });
+takeaway(s, "TalentIQ answers \"who\" at segment level and \"what\" as testable, supportive actions.", HEX.teal);
 
-// 4 Objectives & scope
-s = content("Introduction", "Scope and delivery status",
-  "Suggested speaker: Jessica. Walk the table quickly. Be explicit that training effectiveness is not measurable from this data and we say so rather than invent a proxy.");
-const scope = [["Mandatory task (brief)", "Delivered in TalentIQ"],
-  ["Employee analytics warehouse", "DuckDB Bronze / Silver / Gold star schema, 28 DQ checks"],
-  ["Analyze workforce trends", "20 SQL queries + 4 executed notebooks"],
-  ["Attrition risk model + risk scoring", "Logistic regression; out-of-fold scores and bands for all 1,470"],
-  ["CHRO dashboard", "Native Power BI project: 6 pages, 27 DAX measures" + (PBI_OK ? " (opened, refreshed, reconciled)" : " (Desktop verification pending)")],
-  ["KPIs", "Attrition, satisfaction, retention risk observed; training effectiveness shown on a labelled synthetic demo"],
-  ["Beyond the brief (v1.1)", "Streamlit web app (8 modules) and a guarded AI workforce assistant"]];
-s.addTable(scope.map((r, i) => r.map(c => ({ text: c, options: { bold: i == 0, color: i == 0 ? "FFFFFF" : HEX.ink, fill: { color: i == 0 ? HEX.navy : (i % 2 ? "FFFFFF" : HEX.tint) } } }))),
-  { x: 0.5, y: 1.15, w: 9.0, colW: [3.0, 6.0], fontSize: 12, fontFace: "Calibri", border: { type: "solid", color: HEX.grid, pt: 0.5 }, rowH: 0.5 });
+s = content(ACTS[0], "TalentIQ at a glance: one platform, four layers",
+  "This is the map for the rest of the talk. Data flows left to right through one governed warehouse; every experience (dashboard, app, assistant) reads the same numbers, so they cannot disagree. Status chips show what is verified today. Governance runs underneath everything.");
+const layers = [["Foundation", ["3 datasets, kept separate", "Hash-verified ingestion", "Medallion warehouse", "28 data-quality checks"], HEX.blue, [["Verified", true]]],
+                ["Intelligence", ["SQL workforce analytics", "Attrition model + risk bands", "Grounded AI insights"], HEX.teal, [["Verified", true]]],
+                ["Experiences", ["Power BI CHRO dashboard", "Streamlit web app", "Guarded AI assistant"], HEX.orange, [[PBI_OK ? "Power BI verified" : "Power BI pending", PBI_OK], ["App verified", true]]],
+                ["Action", ["Evidence-linked recommendations", "Pilots with comparison groups", "Roadmap"], HEX.purple, [["Proposed", null]]]];
+layers.forEach((l, i) => { const x = 0.5 + i * 2.3;
+  card(s, x, 1.2, 2.05, 2.75, "FFFFFF", l[2]);
+  txt(s, l[0], { x: x + 0.15, y: 1.3, w: 1.75, h: 0.4, fontSize: 16, bold: true, color: l[2], fontFace: "Cambria" });
+  bullets(s, l[1], { x: x + 0.1, y: 1.72, w: 1.9, h: 1.6, fontSize: 11, paraSpaceAfter: 3 });
+  l[3].forEach((c, k) => chip(s, x + 0.15, 3.35 + k * 0.28, 1.75, c[0], c[1]));
+  if (i < 3) arrow(s, x + 2.07, 2.55, x + 2.28, 2.55, HEX.muted); });
+card(s, 0.5, 4.08, 8.95, 0.5, HEX.navy);
+txt(s, "Governance and reproducibility: licensed data, fairness audit, prohibited uses, one-command rebuild, CI on Linux and Windows",
+    { x: 0.7, y: 4.08, w: 8.6, h: 0.5, fontSize: 12, bold: true, color: "FFFFFF", valign: "middle" });
+takeaway(s, "Every view of the workforce comes from one governed source of truth.", HEX.teal);
 
-// 5 Dataset
-sec("Data and engineering");
-s = content("Data and engineering", "Dataset and provenance",
-  "Emphasise honesty: fictional IBM data, one snapshot, logical split into source extracts from one file; HRDataset was rejected (no-derivatives licence); no employer data used. Then separate the synthetic training module clearly: generated outcomes that demonstrate a KPI the IBM data cannot measure, kept in its own schema and never used by the model.");
-stat(s, 0.5, 1.2, 2.1, "1,470", "employees (one undated snapshot)");
-stat(s, 2.75, 1.2, 2.1, "35", "fields, 0 missing values");
-stat(s, 5.0, 1.2, 2.1, F.attrition_rate + "%", "recorded attrition (237 leavers)", HEX.orange);
-stat(s, 7.25, 1.2, 2.25, "ODbL", "IBM GitHub; SHA-256 verified", HEX.teal);
-txt(s, "Original IBM dataset (observed)", { x: 0.5, y: 2.6, w: 5.6, h: 0.35, fontSize: 14, bold: true, color: HEX.navy });
-bullets(s, ["Fictional data created by IBM data scientists, not real employees; no employer data used",
-            "Split into 6 logical extracts (HRMS, payroll, reviews, survey, training, exit) from one common file, disclosed",
-            "Gaps stated: no dates (no annual turnover), no training outcomes, no market pay benchmark",
-            "Used for every KPI, the model and all findings"], { x: 0.5, y: 2.95, w: 5.6, h: 2.15, fontSize: 13 });
-card(s, 6.35, 2.6, 3.15, 2.45, "FBE9D7");
-txt(s, "Separate SYNTHETIC module", { x: 6.5, y: 2.7, w: 2.9, h: 0.35, fontSize: 14, bold: true, color: HEX.orange });
-txt(s, [{ text: "Training-effectiveness demo only: " + D.td.enrolments.toLocaleString("en-US") + " generated enrolments, 8 programmes.", options: { breakLine: true } },
-        { text: "Own schema (demo), labelled everywhere, never used by the model or findings.", options: { breakLine: true } },
-        { text: "Only real input: each employee's training count." }], { x: 6.5, y: 3.1, w: 2.9, h: 1.9, fontSize: 12, paraSpaceAfter: 4 });
+// ---------------- Act 2: The foundation ----------------
+pres.addSection({ title: ACTS[1] });
+s = content(ACTS[1], "Three datasets, three purposes, never mixed",
+  "Introduce each dataset by its purpose. IBM HR Analytics is the core: fictional employees created by IBM data scientists, used for every KPI, finding and the model. The training-effectiveness module is synthetic, generated by us, because IBM records training counts but no outcomes. UCI Absenteeism and BLS JOLTS are real public data, used only as external context: they describe different people, so they are never joined to IBM employees and never enter the model. Separate schemas, checks and tests enforce this.");
+const ds = [["IBM HR Analytics", "CORE  |  fictional", HEX.teal, HEX.mint, ["1,470 employees, 35 fields, one undated snapshot", "Created by IBM data scientists; ODbL 1.0", "SHA-256 verified against IBM's copy"], "Used for: every KPI, finding and the model"],
+            ["Training outcomes demo", "SYNTHETIC  |  generated by us", HEX.orange, HEX.sand, [D.td.enrolments.toLocaleString("en-US") + " enrolments, 8 programmes (seed 2068)", "Only real input: each employee's training count", "Own schema; labelled everywhere"], "Used for: showing the training KPI only"],
+            ["UCI Absenteeism + BLS JOLTS", "EXTERNAL  |  real", HEX.purple, HEX.lilac, ["UCI: 740 absence records, Brazil 2007-2010, CC BY 4.0, health fields removed", "JOLTS: 7 U.S. turnover series, 2015-2026, public domain"], "Used for: real-world context only"]];
+ds.forEach((d, i) => { const x = 0.5 + i * 3.05; card(s, x, 1.2, 2.85, 3.35, d[3]);
+  txt(s, d[1], { x: x + 0.15, y: 1.3, w: 2.55, h: 0.25, fontSize: 9, bold: true, color: d[2], charSpacing: 1 });
+  txt(s, d[0], { x: x + 0.15, y: 1.55, w: 2.55, h: 0.45, fontSize: 15, bold: true, color: HEX.ink, fontFace: "Cambria" });
+  bullets(s, d[4], { x: x + 0.1, y: 2.05, w: 2.65, h: 1.75, fontSize: 11, paraSpaceAfter: 3 });
+  txt(s, d[5], { x: x + 0.15, y: 3.95, w: 2.55, h: 0.5, fontSize: 11, bold: true, color: d[2] }); });
+takeaway(s, "Separate schemas, checks and tests keep fictional, synthetic and real data from ever being combined.", HEX.blue);
 
-// 6 Architecture
-s = content("Data and engineering", "Implemented architecture",
-  "Suggested speaker: Jessica. Local medallion architecture in Python, DuckDB and Parquet. Walk left to right: hash-gated source, Bronze, Silver with the DQ gate, Gold star schema plus the separate synthetic demo schema, ML, then Power BI, the Streamlit app and the assistant. Fabric was the preferred target but no eligible non-employer account was available, so the local implementation is what is diagrammed.");
-img(s, "03_Data_Modelling/diagrams/01_architecture.png", 0.4, 1.05, 9.2, 3.3);
-txt(s, "Bronze, Silver, Gold in DuckDB + Parquet; 20 SQL queries; Power BI (6 pages); Streamlit (8 modules); separate synthetic demo schema. One command rebuilds it: python run_all.py. Microsoft Fabric: not implemented.",
-    { x: 0.5, y: 4.5, w: 9.0, h: 0.6, fontSize: 13, color: HEX.muted });
+s = content(ACTS[1], "Architecture: one warehouse feeds every experience",
+  "Walk left to right. Sources enter through a hash gate; Bronze keeps raw extracts with batch IDs; Silver types, decodes and must pass the data-quality gate; Gold holds the star schema, with the synthetic demo and external benchmarks in their own schemas. SQL, the model and the insights engine read Gold; Power BI, the app and the assistant read the same tables. Fabric status: " + FABRIC_LINE + " The detailed diagram is in 03_Data_Modelling/diagrams/01_architecture.svg.");
+const colX = [0.5, 2.85, 5.3, 7.6], colW = [2.05, 2.15, 2.0, 1.9];
+["Sources", "Warehouse (DuckDB + Parquet)", "Intelligence", "Experiences"].forEach((h, i) => txt(s, h, { x: colX[i], y: 1.12, w: colW[i], h: 0.3, fontSize: 11, bold: true, color: HEX.muted }));
+const box = (x, y, w, h, t, fill, line, fs) => { card(s, x, y, w, h, fill, line); txt(s, t, { x: x + 0.08, y, w: w - 0.16, h, fontSize: fs || 11, align: "center", valign: "middle", bold: true }); };
+box(colX[0], 1.5, colW[0], 0.62, "IBM HR file\n(SHA-256 gate)", HEX.mint, HEX.teal);
+box(colX[0], 2.3, colW[0], 0.62, "Synthetic generator\n(seed 2068)", HEX.sand, HEX.orange);
+box(colX[0], 3.1, colW[0], 0.62, "UCI + BLS downloads\n(minimised)", HEX.lilac, HEX.purple);
+box(colX[1], 1.5, colW[1], 0.45, "Bronze: raw extracts", HEX.tint);
+box(colX[1], 2.05, colW[1], 0.45, "Silver: typed, DQ gate", HEX.tint);
+box(colX[1], 2.6, colW[1], 0.45, "Gold: star schema", HEX.mint, HEX.teal);
+box(colX[1], 3.15, colW[1], 0.27, "demo schema", HEX.sand, HEX.orange, 10);
+box(colX[1], 3.47, colW[1], 0.27, "benchmark schema", HEX.lilac, HEX.purple, 10);
+box(colX[2], 1.5, colW[2], 0.62, "SQL analytics\n(28 queries)", HEX.tint);
+box(colX[2], 2.3, colW[2], 0.62, "Attrition model\n+ risk bands", HEX.tint);
+box(colX[2], 3.1, colW[2], 0.62, "Grounded\ninsights engine", HEX.tint);
+box(colX[3], 1.5, colW[3], 0.62, "Power BI\nCHRO dashboard", HEX.tint);
+box(colX[3], 2.3, colW[3], 0.62, "Streamlit\nweb app", HEX.tint);
+box(colX[3], 3.1, colW[3], 0.62, "AI workforce\nassistant", HEX.tint);
+[1.81, 2.61, 3.41].forEach(y => arrow(s, colX[0] + colW[0] + 0.03, y, colX[1] - 0.04, y));
+[1.81, 2.61, 3.41].forEach(y => arrow(s, colX[1] + colW[1] + 0.03, 2.6, colX[2] - 0.04, y));
+[1.81, 2.61, 3.41].forEach(y => arrow(s, colX[2] + colW[2] + 0.03, y, colX[3] - 0.04, y));
+txt(s, "Python 3.13, DuckDB, Parquet, scikit-learn, Power BI (PBIP), Streamlit. One command rebuilds everything: python run_all.py. " + FABRIC_LINE,
+    { x: 0.5, y: 3.9, w: 9.0, h: 0.7, fontSize: 11, color: HEX.muted });
+takeaway(s, "One warehouse, many consumers: the dashboard, app and model cannot disagree.", HEX.blue);
 
-// 7 Data flow
-s = content("Data and engineering", "Data flow: sources to outputs",
-  "Trace one field, e.g. OverTime: Bronze HRMS extract, Silver trim and validate, Gold work-pattern dimension, then DAX, the app and the model. Point out the orange branch: the synthetic generator reads only the real training count and joins back by employee and department keys.");
-img(s, "03_Data_Modelling/diagrams/02_data_flow.png", 1.6, 1.0, 6.8, 4.15);
+s = content(ACTS[1], "Data flow: every number is traceable from source to screen",
+  "Trace one field end to end, for example OverTime: it arrives in the HRMS extract in Bronze, is trimmed and validated in Silver, becomes part of the work-pattern dimension in Gold, and is then used by DAX measures, the app and the model. The two side branches show why the other datasets cannot contaminate the core: they land in their own schemas. The detailed diagram is in 03_Data_Modelling/diagrams/02_data_flow.svg.");
+const flow = [["Raw", "1 IBM file\nhash verified"], ["Bronze", "6 source extracts\n1,470 rows each"], ["Silver", "typed, decoded\n27 checks pass"],
+              ["Gold", "6 dimensions\n2 facts"], ["Use", "SQL, model, BI,\napp, assistant"]];
+flow.forEach((f, i) => { const x = 0.5 + i * 1.86;
+  card(s, x, 1.3, 1.6, 1.3, i == 3 ? HEX.mint : HEX.tint, i == 3 ? HEX.teal : null);
+  txt(s, f[0], { x, y: 1.38, w: 1.6, h: 0.38, fontSize: 16, bold: true, color: HEX.navy, align: "center", fontFace: "Cambria" });
+  txt(s, f[1], { x: x + 0.05, y: 1.8, w: 1.5, h: 0.7, fontSize: 11, align: "center" });
+  if (i < 4) arrow(s, x + 1.62, 1.95, x + 1.84, 1.95, HEX.navy); });
+card(s, 0.5, 2.85, 4.4, 0.75, HEX.sand);
+txt(s, [{ text: "Synthetic branch: ", options: { bold: true, color: HEX.orange } }, { text: "real training counts seed generated outcomes, which land in the demo schema only." }],
+    { x: 0.65, y: 2.9, w: 4.1, h: 0.65, fontSize: 11, valign: "middle" });
+card(s, 5.1, 2.85, 4.4, 0.75, HEX.lilac);
+txt(s, [{ text: "Benchmark branch: ", options: { bold: true, color: HEX.purple } }, { text: "UCI minimised and JOLTS extracted, hash-checked, into the benchmark schema." }],
+    { x: 5.25, y: 2.9, w: 4.1, h: 0.65, fontSize: 11, valign: "middle" });
+txt(s, [{ text: "Example: ", options: { bold: true } }, { text: "OverTime  >  Bronze HRMS extract  >  Silver validated  >  Gold work-pattern dimension  >  DAX measure, app filter, model feature" }],
+    { x: 0.5, y: 3.8, w: 9.0, h: 0.6, fontSize: 12, color: HEX.muted });
+takeaway(s, "Provenance is preserved at every step, so every figure on screen can be traced back to its source.", HEX.blue);
 
-// 8 DQ
-s = content("Data and engineering", "Data quality: 28 checks, zero failures",
-  "Suggested speaker: Jessica. Mention the negative tests: we injected defects and confirmed the checks catch them. A check that has only ever passed proves little.");
-card(s, 0.5, 1.2, 3.0, 3.7, HEX.navy);
-txt(s, "27 / 27", { x: 0.7, y: 1.5, w: 2.6, h: 0.9, fontSize: 44, bold: true, color: "FFFFFF", fontFace: "Cambria" });
-txt(s, "checks passed, plus 1 informational profile. Injected defects were detected in negative tests.", { x: 0.7, y: 2.5, w: 2.6, h: 1.6, fontSize: 14, color: "CFE3F0" });
-bullets(s, ["Reconciliation: row counts across all layers; leavers and payroll totals Silver = Gold",
+s = content(ACTS[1], "Data quality: 28 checks, zero failures",
+  "A check that has only ever passed proves little, so negative tests inject defects and confirm each check fails. Mention what was handled: three constant columns dropped, three undocumented pay-rate fields excluded, coded values decoded. The synthetic module adds 7 checks and the benchmarks 14 more.");
+card(s, 0.5, 1.2, 3.0, 3.35, HEX.navy);
+txt(s, "27 / 27", { x: 0.7, y: 1.45, w: 2.6, h: 0.85, fontSize: 44, bold: true, color: "FFFFFF", fontFace: "Cambria" });
+txt(s, "checks passed, 0 failed, plus 1 informational profile", { x: 0.7, y: 2.35, w: 2.6, h: 0.7, fontSize: 13, color: HEX.pale });
+txt(s, "+7 synthetic-module checks\n+14 external-benchmark checks", { x: 0.7, y: 3.25, w: 2.6, h: 0.8, fontSize: 12, color: HEX.pale });
+bullets(s, ["Reconciliation: row counts across layers; leavers and payroll totals equal in Silver and Gold",
             "Uniqueness, nulls, allowed values and ranges on every field",
             "Tenure logic: role, manager and promotion years never exceed company tenure",
             "Referential integrity of every fact key",
-            "Issues handled: 3 constant columns dropped; 3 undocumented rate fields excluded; coded values decoded"], { x: 3.8, y: 1.2, w: 5.7, h: 3.7 });
+            "Negative tests: injected defects are caught",
+            "Handled: 3 constant columns dropped; 3 undocumented rate fields excluded"], { x: 3.8, y: 1.2, w: 5.7, h: 3.35, fontSize: 13 });
+takeaway(s, "Insight is only as trustworthy as the data under it.", HEX.blue);
 
-// 9 Model
-s = content("Data and engineering", "Dimensional model: star schema plus demo tables",
-  "Suggested speaker: Jessica. Grain: one row per employee in the snapshot. No date dimension, because inventing dates would fabricate history. The risk fact shares conformed dimensions so slicers filter both. The synthetic demo tables sit in their own schema: one row per programme and one row per enrolment, linked to the employee and department dimensions only.");
-img(s, "03_Data_Modelling/diagrams/03_star_schema.png", 0.4, 1.0, 6.3, 3.85);
-txt(s, "gold (observed)", { x: 6.9, y: 1.1, w: 2.6, h: 0.3, fontSize: 13, bold: true, color: HEX.teal });
-bullets(s, ["6 dimensions incl. junk work-pattern", "2 facts, grain 1 row per employee", "No date dimension: no dates in source"], { x: 6.9, y: 1.4, w: 2.6, h: 1.5, fontSize: 12 });
-txt(s, "demo (SYNTHETIC)", { x: 6.9, y: 2.95, w: 2.6, h: 0.3, fontSize: 13, bold: true, color: HEX.orange });
-bullets(s, ["dim_training_programme: 1 row per programme (8)", "fact_training_enrolment: 1 row per enrolment (" + D.td.enrolments.toLocaleString("en-US") + ")",
-            "Links to dim_employee, dim_department, programme"], { x: 6.9, y: 3.25, w: 2.6, h: 1.7, fontSize: 12 });
+s = content(ACTS[1], "A star schema at the grain HR thinks in",
+  "Grain: one row per employee in the snapshot. There is no date dimension because the source has no dates; inventing them would fabricate history. The retention-risk fact shares the conformed dimensions, so one slicer filters both workforce and risk. The synthetic demo tables live in their own schema and link only to employee and department.");
+const dims = [["dim_employee", 0.5, 1.2], ["dim_department", 0.5, 2.3], ["dim_job_role", 0.5, 3.4], ["dim_job_level", 4.65, 1.2], ["dim_tenure_band", 4.65, 2.3], ["dim_work_pattern", 4.65, 3.4]];
+const facts = [["fact_workforce_snapshot", 2.55, 1.55], ["fact_retention_risk", 2.55, 2.95]];
+dims.forEach(d => facts.forEach(f => seg(s, d[1] < 2 ? d[1] + 1.8 : d[1], d[2] + 0.3, d[1] < 2 ? f[1] : f[1] + 1.95, f[2] + 0.35, { color: "B8C4D2", width: 1 })));
+dims.forEach(d => { card(s, d[1], d[2], 1.8, 0.6, HEX.tint, HEX.blue); txt(s, d[0], { x: d[1], y: d[2], w: 1.8, h: 0.6, fontSize: 11, bold: true, align: "center", valign: "middle", color: HEX.navy }); });
+facts.forEach(f => { card(s, f[1], f[2], 1.95, 0.7, HEX.mint, HEX.teal); txt(s, f[0] + "\n1 row per employee", { x: f[1], y: f[2], w: 1.95, h: 0.7, fontSize: 10, bold: true, align: "center", valign: "middle", color: HEX.ink }); });
+txt(s, "Detailed schema with every column: 03_Data_Modelling/diagrams/03_star_schema.svg", { x: 0.5, y: 4.1, w: 6.0, h: 0.3, fontSize: 10, color: HEX.muted });
+txt(s, "gold (IBM, fictional)", { x: 6.75, y: 1.2, w: 2.75, h: 0.3, fontSize: 13, bold: true, color: HEX.teal });
+bullets(s, ["6 dimensions incl. junk work-pattern", "2 facts: workforce snapshot and retention risk", "No date dimension: no dates in the source"], { x: 6.75, y: 1.5, w: 2.75, h: 1.4, fontSize: 11 });
+txt(s, "demo (SYNTHETIC)", { x: 6.75, y: 2.95, w: 2.75, h: 0.3, fontSize: 13, bold: true, color: HEX.orange });
+bullets(s, ["8 programmes, " + D.td.enrolments.toLocaleString("en-US") + " enrolments", "Links to employee and department only"], { x: 6.75, y: 3.25, w: 2.75, h: 0.8, fontSize: 11 });
+txt(s, "benchmark (real): separate, no IBM keys", { x: 6.75, y: 4.05, w: 2.75, h: 0.5, fontSize: 11, bold: true, color: HEX.purple });
+takeaway(s, "Conformed dimensions let one filter drive both workforce facts and risk scores.", HEX.blue);
 
-// 10 EDA
-sec("Analysis and modelling");
-s = content("Analysis and modelling", "Attrition peaks early in tenure and at entry level",
-  "Suggested speaker: Shambhavi. 0-1 year tenure shows " + F.tenure_01_rate + "% attrition vs " + F.tenure_20_rate + "% at 20+ years. Caveat: leavers' tenure is recorded at exit, which partly explains the pattern. Associations only.");
+// ---------------- Act 3: What we learned ----------------
+pres.addSection({ title: ACTS[2] });
+s = content(ACTS[2], "Attrition peaks in the first year and at entry level",
+  "0 to 1 year of tenure shows " + F.tenure_01_rate + "% attrition against " + F.tenure_20_rate + "% at 20 or more years; job level 1 shows " + F.level1_rate + "%. Caveat: leavers' tenure is recorded at exit, which partly explains the tenure pattern. These are associations in a fictional snapshot, not causes.");
 s.addChart(pres.charts.BAR, [{ name: "Attrition %", labels: D.tenure.map(r => r[0]), values: D.tenure.map(r => r[1]) }],
-  Object.assign(chartBase("Attrition rate by years at company (%)", HEX.teal), { x: 0.5, y: 1.1, w: 4.4, h: 3.9, barDir: "col" }));
+  Object.assign(chartBase("Attrition rate by years at company (%)", HEX.teal), { x: 0.5, y: 1.15, w: 4.4, h: 3.45, barDir: "col" }));
 s.addChart(pres.charts.BAR, [{ name: "Attrition %", labels: D.level.map(r => "Level " + r[0]), values: D.level.map(r => r[1]) }],
-  Object.assign(chartBase("Attrition rate by job level (%)", HEX.blue), { x: 5.1, y: 1.1, w: 4.4, h: 3.9, barDir: "col" }));
+  Object.assign(chartBase("Attrition rate by job level (%)", HEX.blue), { x: 5.1, y: 1.15, w: 4.4, h: 3.45, barDir: "col" }));
+takeaway(s, "Attrition is " + F.tenure_01_rate + "% among employees with up to one year at the company: early experience matters most.", HEX.orange);
 
-// 11 Findings
-s = content("Analysis and modelling", "Workload and role concentrate attrition",
-  "Suggested speaker: Shambhavi. Overtime is the strongest single association. The highest-rate segment is entry-level staff in their first two years on overtime: " + F.seg_leavers + " of " + F.seg_n + " left. These are associations, not causes.");
-stat(s, 0.5, 1.15, 2.2, F.ot_yes_rate + "%", "attrition with overtime vs " + F.ot_no_rate + "% without", HEX.orange);
-stat(s, 0.5, 2.55, 2.2, F.seg_rate + "%", "entry-level, 0-2 yrs, overtime (n=" + F.seg_n + ")", HEX.orange);
-stat(s, 0.5, 3.95, 2.2, F.sat_leavers, "satisfaction index of leavers (stayers " + F.sat_stayers + ")", HEX.navy);
+s = content(ACTS[2], "Workload and role concentrate attrition",
+  "Overtime is the strongest single association: " + F.ot_yes_rate + "% with overtime against " + F.ot_no_rate + "% without. The highest-rate segment is entry-level staff in their first two years on overtime: " + F.seg_leavers + " of " + F.seg_n + " left. Sales Representatives and Laboratory Technicians stand out by role. Associations, not causes.");
+stat(s, 0.5, 1.12, 2.3, F.ot_yes_rate + "%", "attrition with overtime vs " + F.ot_no_rate + "% without", HEX.orange);
+stat(s, 0.5, 2.3, 2.3, F.seg_rate + "%", "entry level, 0-2 years, overtime (" + F.seg_leavers + " of " + F.seg_n + ")", HEX.orange);
+stat(s, 0.5, 3.48, 2.3, F.sat_leavers, "satisfaction index of leavers (stayers " + F.sat_stayers + ")", HEX.navy);
 const roles = D.role.slice().reverse();
 s.addChart(pres.charts.BAR, [{ name: "Attrition %", labels: roles.map(r => r[0]), values: roles.map(r => r[1]) }],
-  Object.assign(chartBase("Attrition rate by job role (%)", HEX.blue), { x: 3.0, y: 1.1, w: 6.5, h: 4.05, barDir: "bar" }));
+  Object.assign(chartBase("Attrition rate by job role (%)", HEX.blue), { x: 3.05, y: 1.1, w: 6.45, h: 3.5, barDir: "bar" }));
+takeaway(s, "Sustained overtime early in a career is the clearest pattern to act on.", HEX.orange);
 
-// Training effectiveness
-s = content("Analysis and modelling", "Training effectiveness: honest gap, shown capability",
-  "Suggested speaker: Shambhavi. The IBM data records participation only, so observed training effectiveness is not measurable and we say so. To show the KPI capability we built a reproducible SYNTHETIC module: enrolment counts equal the real participation; outcomes are generated without attrition data and never used by the model.");
-card(s, 0.5, 1.15, 3.2, 1.7, HEX.navy);
-txt(s, "Observed data", { x: 0.7, y: 1.28, w: 2.9, h: 0.35, fontSize: 13, color: "CFE3F0" });
-txt(s, "Not measurable", { x: 0.7, y: 1.62, w: 2.9, h: 0.5, fontSize: 22, bold: true, color: "FFFFFF", fontFace: "Cambria" });
-txt(s, "Participation only: " + F.avg_trainings + " sessions per employee", { x: 0.7, y: 2.2, w: 2.9, h: 0.55, fontSize: 12, color: "CFE3F0" });
-card(s, 0.5, 3.0, 3.2, 1.95, "FBE9D7");
-txt(s, "SYNTHETIC DEMO", { x: 0.7, y: 3.1, w: 2.9, h: 0.3, fontSize: 12, bold: true, color: HEX.orange });
+s = content(ACTS[2], "Training effectiveness: an honest gap",
+  "The IBM data records how often people trained, not what they learned, so observed training effectiveness is not measurable and we say so. To show the KPI pipeline we built a reproducible SYNTHETIC module: enrolment counts equal the real participation; outcomes are generated without attrition data and are never used by the model or presented as evidence.");
+card(s, 0.5, 1.15, 3.2, 1.55, HEX.navy);
+txt(s, "Observed IBM data", { x: 0.7, y: 1.25, w: 2.9, h: 0.3, fontSize: 12, color: HEX.pale });
+txt(s, "Not measurable", { x: 0.7, y: 1.55, w: 2.9, h: 0.5, fontSize: 22, bold: true, color: "FFFFFF", fontFace: "Cambria" });
+txt(s, "Participation only: " + F.avg_trainings + " sessions per employee", { x: 0.7, y: 2.1, w: 2.9, h: 0.5, fontSize: 12, color: HEX.pale });
+card(s, 0.5, 2.85, 3.2, 1.75, HEX.sand);
+txt(s, "SYNTHETIC DEMO (not evidence)", { x: 0.7, y: 2.95, w: 2.9, h: 0.3, fontSize: 11, bold: true, color: HEX.orange });
 txt(s, [{ text: D.td.completion_rate_pct.toFixed(1) + "% completion", options: { breakLine: true } }, { text: D.td.pass_rate_pct_of_completers.toFixed(1) + "% pass rate", options: { breakLine: true } },
-        { text: D.td.avg_learning_gain.toFixed(1) + " pts avg learning gain" }], { x: 0.7, y: 3.45, w: 2.9, h: 1.4, fontSize: 15, bold: true, color: HEX.ink });
+        { text: D.td.avg_learning_gain.toFixed(1) + " pts average learning gain" }], { x: 0.7, y: 3.3, w: 2.9, h: 1.2, fontSize: 14, bold: true });
 const tdp = D.tdp.slice().reverse();
 s.addChart(pres.charts.BAR, [{ name: "Gain", labels: tdp.map(r => r[0]), values: tdp.map(r => r[1]) }],
-  Object.assign(chartBase("[SYNTHETIC] Avg learning gain by programme (points)", HEX.orange), { x: 3.95, y: 1.1, w: 5.55, h: 3.9, barDir: "bar" }));
+  Object.assign(chartBase("[SYNTHETIC] Average learning gain by programme (points)", HEX.orange), { x: 3.95, y: 1.1, w: 5.55, h: 3.5, barDir: "bar" }));
+takeaway(s, "Capture training outcomes and this KPI becomes real: the pipeline is ready.", HEX.orange);
 
-// 12 ML method
-s = content("Analysis and modelling", "ML method: no leakage, no overclaiming",
-  "Suggested speaker: Jessica for the pipeline, Shambhavi for why protected attributes are excluded. Threshold chosen on development data only; the test set was used once.");
-const steps = [["1", "Split first", "80/20 stratified; test used once"], ["2", "Pipelines", "Scaling, encoding, pay ratio fit on train folds only"],
-               ["3", "Compare", "Dummy, logistic, random forest, LightGBM by 5-fold CV PR-AUC"], ["4", "Threshold", "F2 / F1 chosen on out-of-fold dev predictions"],
-               ["5", "Audit", "Calibration, permutation importance, subgroup fairness"]];
-steps.forEach((st, i) => { const x = 0.5 + i * 1.82;
-  s.addShape(pres.shapes.OVAL, { x: x + 0.55, y: 1.2, w: 0.6, h: 0.6, fill: { color: HEX.teal }, line: { color: HEX.teal } });
-  txt(s, st[0], { x: x + 0.55, y: 1.2, w: 0.6, h: 0.6, fontSize: 18, bold: true, color: "FFFFFF", align: "center", valign: "middle" });
-  txt(s, st[1], { x: x, y: 1.95, w: 1.7, h: 0.4, fontSize: 15, bold: true, align: "center", fontFace: "Cambria" });
-  txt(s, st[2], { x: x, y: 2.4, w: 1.7, h: 1.2, fontSize: 12, align: "center", color: HEX.muted }); });
-card(s, 0.5, 3.75, 9.0, 1.2);
-txt(s, "Excluded from model inputs: gender, age and marital status (used only to audit fairness). Including them would lift CV PR-AUC only from " + F.prauc_without_protected + " to " + F.prauc_with_protected + ".",
-    { x: 0.7, y: 3.9, w: 8.6, h: 0.9, fontSize: 14 });
+s = content(ACTS[2], "Context: turnover moves with the market",
+  "These are real public data, shown for context only. BLS JOLTS: U.S. total-nonfarm quits, summed over the 12 monthly rates (an approximation of the annual rate; BLS publishes official annual figures). UCI: one Brazilian courier company, 2007 to 2010. Neither is comparable with IBM's " + F.attrition_rate + "%, which is a snapshot share in a fictional firm, and neither is joined to employees or used by the model. Sources: U.S. Bureau of Labor Statistics; UCI Machine Learning Repository (CC BY 4.0).");
+s.addChart(pres.charts.BAR, [{ name: "Quits", labels: BM.years.map(String), values: BM.quits }],
+  Object.assign(chartBase("U.S. quits, sum of monthly rates (%) [BLS JOLTS]", HEX.purple), { x: 0.5, y: 1.1, w: 5.6, h: 3.5, barDir: "col" }));
+card(s, 6.35, 1.15, 3.15, 1.65, HEX.lilac);
+txt(s, BM.long_hours.toFixed(1) + "%", { x: 6.5, y: 1.22, w: 2.9, h: 0.6, fontSize: 30, bold: true, color: HEX.purple, fontFace: "Cambria" });
+txt(s, "of absence hours came from absences over 24 hours, only " + BM.long_records.toFixed(1) + "% of records [UCI]", { x: 6.5, y: 1.85, w: 2.9, h: 0.9, fontSize: 11, color: HEX.muted });
+card(s, 6.35, 2.95, 3.15, 1.65, HEX.tint);
+txt(s, "Context, not comparison", { x: 6.5, y: 3.02, w: 2.9, h: 0.3, fontSize: 12, bold: true, color: HEX.navy });
+txt(s, "IBM's " + F.attrition_rate + "% is a snapshot share in a fictional company, not an annual rate. Benchmarks are never joined to employees or used by the model.",
+    { x: 6.5, y: 3.35, w: 2.9, h: 1.2, fontSize: 11 });
+takeaway(s, "U.S. quits peaked in " + qPeakYear + " (" + Q[qPeakYear] + ") and eased to " + Q[qLast] + " in " + qLast + ": retention plans must expect external pressure.", HEX.purple);
 
-// 13 Evaluation
-s = content("Analysis and modelling", "Logistic regression beats the baselines",
-  "Suggested speaker: Jessica. Held-out test ROC-AUC " + F.test_auc + " with a bootstrap interval of " + F.auc_ci_lo + " to " + F.auc_ci_hi + "; PR-AUC " + F.test_prauc + " vs " + F.baseline_prauc + " for a dummy. Accuracy is not the selection metric: predicting everyone stays scores 84%.");
-s.addChart(pres.charts.BAR, [{ name: "CV PR-AUC", labels: D.cv.map(r => r[0]), values: D.cv.map(r => r[1]) }],
-  Object.assign(chartBase("5-fold CV PR-AUC (development set)", HEX.blue), { x: 0.5, y: 1.1, w: 5.0, h: 3.9, barDir: "bar", dataLabelFormatCode: "0.000" }));
-stat(s, 5.8, 1.15, 1.75, F.test_auc, "test ROC-AUC", HEX.navy);
-stat(s, 7.7, 1.15, 1.8, F.test_prauc, "test PR-AUC (baseline " + F.baseline_prauc + ")", HEX.navy);
-stat(s, 5.8, 2.55, 1.75, F.test_recall + "%", "recall at 0.20 threshold", HEX.teal);
-stat(s, 7.7, 2.55, 1.8, F.test_precision + "%", "precision at 0.20", HEX.teal);
-txt(s, F.test_tp + " of " + F.test_pos + " held-out leavers identified (n=" + F.test_n + " test employees).", { x: 5.8, y: 3.95, w: 3.7, h: 0.9, fontSize: 13, color: HEX.muted });
+// ---------------- Act 4: From insight to action ----------------
+pres.addSection({ title: ACTS[3] });
+s = content(ACTS[3], "A transparent model that beats its baselines",
+  "Method first: split before any preprocessing, all transforms inside pipelines fitted on training folds, four models compared by 5-fold cross-validated PR-AUC, the threshold chosen on out-of-fold development predictions, and the held-out test set used once. Logistic regression won on PR-AUC and calibration and is interpretable. Accuracy is not the metric: predicting that nobody leaves scores 84%. Gender, age and marital status are excluded from inputs and used only for the fairness audit.");
+const steps = [["Split first", "80/20 stratified; test used once"], ["Pipelines", "fitted on training folds only"], ["Compare 4 models", "by 5-fold CV PR-AUC"],
+               ["Threshold", "chosen on out-of-fold data"], ["Audit", "calibration, importance, fairness"]];
+steps.forEach((st, i) => { const y = 1.15 + i * 0.68;
+  s.addShape(pres.shapes.OVAL, { x: 0.5, y: y + 0.06, w: 0.42, h: 0.42, fill: { color: HEX.purple }, line: { color: HEX.purple } });
+  txt(s, String(i + 1), { x: 0.5, y: y + 0.06, w: 0.42, h: 0.42, fontSize: 13, bold: true, color: "FFFFFF", align: "center", valign: "middle" });
+  txt(s, st[0], { x: 1.05, y, w: 3.2, h: 0.28, fontSize: 13, bold: true });
+  txt(s, st[1], { x: 1.05, y: y + 0.28, w: 3.2, h: 0.28, fontSize: 11, color: HEX.muted }); });
+stat(s, 4.55, 1.15, 2.4, F.test_auc, "held-out ROC-AUC (95% CI " + F.auc_ci_lo + " to " + F.auc_ci_hi + ")", HEX.navy);
+stat(s, 7.1, 1.15, 2.4, F.test_prauc, "held-out PR-AUC vs " + F.baseline_prauc + " baseline", HEX.navy);
+stat(s, 4.55, 2.5, 2.4, F.test_recall + "%", "of leavers found (" + F.test_tp + " of " + F.test_pos + ") at threshold " + F.thr_f2, HEX.teal);
+stat(s, 7.1, 2.5, 2.4, F.test_precision + "%", "precision at threshold " + F.thr_f2, HEX.teal);
+txt(s, "CV PR-AUC: logistic " + D.cv.find(r => /Logistic/.test(r[0]))[1].toFixed(3) + ", LightGBM " + D.cv.find(r => /LightGBM|boost/i.test(r[0]))[1].toFixed(3) + ", random forest " + D.cv.find(r => /forest/i.test(r[0]))[1].toFixed(3) + ", dummy " + D.cv.find(r => /Dummy/.test(r[0]))[1].toFixed(3) + ". Protected attributes excluded (cost: " + F.prauc_with_protected + " to " + F.prauc_without_protected + ").",
+    { x: 4.55, y: 3.85, w: 4.95, h: 0.75, fontSize: 11, color: HEX.muted });
+takeaway(s, "A simple, explainable model was enough, and every claim about it is tested on unseen data.", HEX.purple);
 
-// 14 Risk + explainability
-s = content("Analysis and modelling", "Risk scoring and explainability",
-  "Suggested speaker: Shambhavi. Bands back-test well: High band observed attrition " + F.high_obs + "% vs " + F.low_obs + "% in Low. Scores are out-of-fold and retrospective. Known gap: recall for 50+ is " + F.recall_50plus + "%.");
+s = content(ACTS[3], "Risk bands focus support, with known limits",
+  "Every employee has an out-of-fold risk score, so no one is scored by a model that saw them. The High band holds " + F.high_pct_workforce + "% of the workforce but " + F.high_share_leavers + "% of leavers, with " + F.high_obs + "% observed attrition against " + F.low_obs + "% in Low. Overtime is the top driver by permutation importance. Known gap, stated openly: recall for employees aged 50 and over is " + F.recall_50plus + "% against " + F.recall_18_29 + "% for 18 to 29. Scores are retrospective, for aggregate planning only.");
 s.addChart(pres.charts.BAR, [{ name: "Observed attrition %", labels: D.bands.map(r => r[0] + " (n=" + r[1] + ")"), values: D.bands.map(r => r[2]) }],
-  Object.assign(chartBase("Observed attrition by risk band (%)", HEX.orange), { x: 0.5, y: 1.1, w: 4.3, h: 3.9, barDir: "col" }));
+  Object.assign(chartBase("Observed attrition by risk band (%)", HEX.orange), { x: 0.5, y: 1.1, w: 4.3, h: 3.0, barDir: "col" }));
 const imp = D.imp.slice().reverse();
 s.addChart(pres.charts.BAR, [{ name: "Importance", labels: imp.map(r => r[0].replace(/_/g, " ")), values: imp.map(r => r[1]) }],
-  Object.assign(chartBase("Permutation importance (drop in PR-AUC, test)", HEX.blue), { x: 5.0, y: 1.1, w: 4.5, h: 3.9, barDir: "bar", dataLabelFormatCode: "0.00" }));
+  Object.assign(chartBase("Permutation importance (drop in PR-AUC, test)", HEX.blue), { x: 5.0, y: 1.1, w: 4.5, h: 3.0, barDir: "bar", dataLabelFormatCode: "0.00" }));
+card(s, 0.5, 4.15, 9.0, 0.48, HEX.sand);
+txt(s, "Fairness gap disclosed: recall " + F.recall_50plus + "% for ages 50+ vs " + F.recall_18_29 + "% for 18-29. Scores never decide who receives support.", { x: 0.65, y: 4.15, w: 8.7, h: 0.48, fontSize: 12, valign: "middle", bold: true, color: HEX.ink });
+takeaway(s, "The High band holds " + F.high_share_leavers + "% of leavers in " + F.high_pct_workforce + "% of the workforce.", HEX.purple);
 
-// 15 Power BI
-sec("Dashboard and AI");
-s = content("Dashboard and AI", "CHRO dashboard in Power BI",
-  (PBI_OK ? "Live demo from Power BI Desktop. Show slicers filtering both facts, the KPI definitions panel and the risk page model card. KPI cards were reconciled to SQL (see 07_PowerBI/verification.json)." : "Walk the six pages. State the status plainly: the report definition is schema-valid, and the Desktop refresh and KPI reconciliation against SQL are still to be completed and recorded. Do not claim reconciled figures until 07_PowerBI/verification.json says verified."));
+s = content(ACTS[3], "The CHRO dashboard: the platform's view for HR leaders",
+  PBI_OK ? "Live demo from Power BI Desktop. The report reads the same Gold tables as SQL, and its headline KPIs were reconciled against SQL by tools/verify_powerbi_export.py (see 07_PowerBI/verification.json). Show a slicer filtering both workforce and risk, and the governance text on the risk page."
+         : "State the status plainly: the Power BI project (6 pages, 27 measures) is built and schema-valid, but its Desktop refresh and KPI reconciliation are not yet verified, so do not quote dashboard figures as reconciled. Use the SQL figures on the other slides.");
 if (PBI_PAGES.length) {
-  [0, 4].forEach((k, i) => { if (PBI_PAGES[k]) img(s, path.join(PBI_DIR, PBI_PAGES[k]), 0.5 + i * 4.6, 1.1, 4.4, 2.6); });
-  txt(s, "Genuine exports from Power BI Desktop: 6 pages, 27 DAX measures" + (PBI_OK ? "; KPIs reconciled to SQL (headcount 1,470; leavers 237; attrition " + F.attrition_rate + "%)." : "; KPI reconciliation pending."),
-      { x: 0.5, y: 3.95, w: 9.0, h: 0.8, fontSize: 13 });
+  [0, 4].forEach((k, i) => { if (PBI_PAGES[k]) img(s, path.join(PBI_DIR, PBI_PAGES[k]), 0.5 + i * 4.6, 1.15, 4.4, 2.75); });
+  txt(s, PBI_OK ? "Exported from Power BI Desktop. KPIs reconciled with SQL: headcount 1,470; leavers 237; attrition " + F.attrition_rate + "%."
+                : "Exports received; KPI reconciliation not yet verified.", { x: 0.5, y: 4.0, w: 9.0, h: 0.5, fontSize: 12, color: HEX.muted });
 } else {
-const pages = [["Executive Workforce Overview", "Headcount, leavers, attrition, satisfaction, high-risk share"], ["Attrition Intelligence", "Role, overtime, travel, level, age band"],
-               ["Compensation & Career Growth", "Pay by level and role; internal pay position; promotion"], ["Employee Experience & Development", "Satisfaction, work-life balance, training participation"],
-               ["Predictive Retention Intelligence", "Risk bands, back-test, segment risk, model card"], ["Training Effectiveness (Synthetic Demo)", "Labelled synthetic completion, pass rate, learning gain"]];
-pages.forEach((p, i) => { const y = 1.1 + i * 0.66; card(s, 0.5, y, 5.2, 0.58, i == 5 ? "FBE9D7" : HEX.tint);
-  txt(s, (i + 1) + "  " + p[0], { x: 0.65, y: y + 0.04, w: 4.9, h: 0.28, fontSize: 13, bold: true, color: i == 5 ? HEX.orange : HEX.ink });
-  txt(s, p[1], { x: 0.65, y: y + 0.31, w: 4.9, h: 0.25, fontSize: 11, color: HEX.muted }); });
-bullets(s, ["Native Power BI project (PBIP): TMDL model, 10 tables, 15 relationships, 27 DAX measures, 6 pages",
-            "Slicers: department, level band, overtime, tenure band",
-            "Reconciliation targets from SQL: headcount 1,470, leavers 237, attrition " + F.attrition_rate + "%",
-            "Status: report definition schema-valid; Desktop open, refresh and reconciliation pending"], { x: 6.0, y: 1.15, w: 3.5, h: 3.8, fontSize: 13 });
+  const pages = ["Executive Workforce Overview", "Attrition Intelligence", "Compensation & Career Growth", "Employee Experience & Development", "Predictive Retention Intelligence", "Training Effectiveness (Synthetic)"];
+  pages.forEach((p, i) => { const x = 0.5 + (i % 2) * 2.75, y = 1.15 + Math.floor(i / 2) * 1.08; card(s, x, y, 2.6, 0.95, i == 5 ? HEX.sand : HEX.tint);
+    txt(s, String(i + 1), { x: x + 0.12, y: y + 0.1, w: 0.4, h: 0.4, fontSize: 18, bold: true, color: i == 5 ? HEX.orange : HEX.teal, fontFace: "Cambria" });
+    txt(s, p, { x: x + 0.5, y: y + 0.1, w: 2.0, h: 0.75, fontSize: 12, bold: true }); });
+  card(s, 6.15, 1.15, 3.35, 3.11, "FFFFFF", HEX.orange);
+  chip(s, 6.3, 1.27, 2.0, "Verification pending", false);
+  bullets(s, ["Power BI project (PBIP): 10 tables, 15 relationships, 27 DAX measures", "Slicers: department, level band, overtime, tenure band",
+              "Reconciliation targets from SQL: 1,470 employees, 237 leavers, " + F.attrition_rate + "%"], { x: 6.25, y: 1.62, w: 3.15, h: 2.6, fontSize: 11 });
 }
+takeaway(s, PBI_OK ? "Same warehouse, same numbers: the dashboard agrees with SQL." : "Built on the same warehouse; Desktop reconciliation is the last open check.", HEX.purple);
 
-// 16 AI + governance
-s = content("Dashboard and AI", "Grounded AI insights and governance",
-  "Suggested speaker: Shambhavi. Insights are AI-drafted from aggregate facts only; every number is bound to a verified metric and machine-checked. Show a refused question: 'Will a 10% raise reduce attrition?'");
-card(s, 0.5, 1.15, 4.35, 3.8);
-txt(s, "Grounded insights", { x: 0.7, y: 1.3, w: 4, h: 0.4, fontSize: 18, bold: true, color: HEX.teal, fontFace: "Cambria" });
-bullets(s, ["13 insights typed Observed / Prediction / Recommendation", "Every number bound to a verified fact; validator blocks untraceable numbers and causal wording",
-            "Refuses causal, individual and market-pay questions", "No employee-level data sent to any AI service"], { x: 0.7, y: 1.8, w: 4.0, h: 3.0, fontSize: 13 });
-card(s, 5.15, 1.15, 4.35, 3.8);
-txt(s, "Governance", { x: 5.35, y: 1.3, w: 4, h: 0.4, fontSize: 18, bold: true, color: HEX.navy, fontFace: "Cambria" });
-bullets(s, ["Licensed public data, hash-verified provenance, lineage and STTM", "Model card, fairness audit, human oversight",
-            "Prohibited: termination, promotion denial, pay or discipline decisions from scores", "AI assistance disclosed"], { x: 5.35, y: 1.8, w: 4.0, h: 3.0, fontSize: 13 });
+s = content(ACTS[3], "Self-service: web app and guarded assistant",
+  "The app reads the same warehouse and saved model; nothing is hard-coded. The assistant answers only through whitelisted, read-only tools with numeric validation. It is rule-based by default, not generative AI; an optional LLM planner exists but is off and was tested only with mocks. Quote the honest results: " + D.as.passed + "/" + D.as.questions + " on the development bank after fixes, and " + D.as.holdout_recorded_before_fixes.v1 + " and " + D.as.holdout_recorded_before_fixes.v2 + " on unseen hold-outs before fixes. " + ST.siddhi_enhancements.text);
+img(s, "13_Portfolio/screenshots/app/hero/01_executive_overview.png", 0.5, 1.15, 4.4, 2.6);
+img(s, "13_Portfolio/screenshots/app/hero/07_ai_assistant.png", 5.1, 1.15, 4.4, 2.6);
+txt(s, "Web app: 8 modules on the Gold warehouse and saved model; filters, drill-downs, downloads, hypothetical-profile explorer.", { x: 0.5, y: 3.85, w: 4.4, h: 0.75, fontSize: 11 });
+txt(s, "Assistant: rule-based planner, whitelisted read-only tools, numeric validation. Unseen hold-outs " + D.as.holdout_recorded_before_fixes.v1 + " and " + D.as.holdout_recorded_before_fixes.v2 + " before fixes.", { x: 5.1, y: 3.85, w: 4.4, h: 0.75, fontSize: 11 });
+takeaway(s, "HR teams can explore the same trusted numbers without writing SQL.", HEX.purple);
 
-// App + assistant
-s = content("Dashboard and AI", "TalentIQ web app and AI workforce assistant",
-  "Suggested speaker: Jessica for the app, Shambhavi for the assistant. The app reads the same warehouse and model; nothing is hard-coded. The assistant answers only via whitelisted read-only tools; it is rule-based by default (not generative AI), with an optional Claude tool-use planner not run live. Quote the honest hold-out results.");
-img(s, "13_Portfolio/screenshots/app/hero/01_executive_overview.png", 0.5, 1.1, 4.4, 2.75);
-img(s, "13_Portfolio/screenshots/app/hero/07_ai_assistant.png", 5.1, 1.1, 4.4, 2.75);
-txt(s, "8 modules on the Gold warehouse and saved model: filters, drill-down tables, CSV downloads, hypothetical-profile explorer.", { x: 0.5, y: 4.0, w: 4.4, h: 1.0, fontSize: 12 });
-txt(s, "Assistant: guarded tools, numeric validation. Dev bank " + D.as.passed + "/" + D.as.questions + "; unseen hold-outs " + D.as.holdout_recorded_before_fixes.v1 + " and " + D.as.holdout_recorded_before_fixes.v2 + " before fixes.",
-    { x: 5.1, y: 4.0, w: 4.4, h: 1.0, fontSize: 12 });
+s = content(ACTS[3], "Responsible by design: grounded AI and clear governance",
+  "AI-drafted insights use aggregate facts only; every number is bound to a verified metric and a validator blocks untraceable numbers and causal wording. Show a refused question such as 'Will a 10% raise reduce attrition?'. Governance: licensed data with provenance, model card, fairness audit, human review, and explicit prohibited uses. AI assistance in building TalentIQ is disclosed.");
+card(s, 0.5, 1.15, 4.35, 3.45, HEX.mint);
+txt(s, "Grounded AI insights", { x: 0.7, y: 1.28, w: 4.0, h: 0.4, fontSize: 17, bold: true, color: HEX.teal, fontFace: "Cambria" });
+bullets(s, ["13 insights typed Observed, Prediction or Recommendation", "Every number bound to a verified fact; untraceable numbers and causal wording blocked",
+            "Refuses causal, individual and market-pay questions", "No employee-level data sent to any AI service"], { x: 0.7, y: 1.75, w: 4.0, h: 2.8, fontSize: 12 });
+card(s, 5.15, 1.15, 4.35, 3.45, HEX.tint);
+txt(s, "Governance", { x: 5.35, y: 1.28, w: 4.0, h: 0.4, fontSize: 17, bold: true, color: HEX.navy, fontFace: "Cambria" });
+bullets(s, ["Licensed data, hash-verified provenance, lineage, source-to-target map", "Model card, fairness audit, human review",
+            "Prohibited: termination, promotion, pay, discipline or surveillance decisions from scores", "AI assistance disclosed"], { x: 5.35, y: 1.75, w: 4.0, h: 2.8, fontSize: 12 });
+takeaway(s, "Risk scores start supportive conversations; they never make decisions about people.", HEX.purple);
 
-// 17 Recommendations
-sec("Recommendations");
-s = content("Recommendations", "Recommendations, status and roadmap",
-  "Suggested speaker: Shambhavi for actions, Jessica for roadmap. Each action is a hypothesis to test with a comparison group, not a promised saving. On the right, separate what is completed and tested from what is still to finish before submission and what is future work.");
-const recs = [["Workload review", "Start with entry-level staff in years 0-2 on overtime"], ["First-year experience", "30/60/90-day check-ins, buddying, career talks"],
-              ["Role focus", "Sales Representatives and Laboratory Technicians: pathways, level-1 pay review"], ["Governed scores", "Aggregate bands for stay interviews; human review"]];
-recs.forEach((r, i) => { const x = 0.5 + (i % 2) * 2.65, y = 1.15 + Math.floor(i / 2) * 1.9; card(s, x, y, 2.5, 1.75);
-  txt(s, r[0], { x: x + 0.15, y: y + 0.12, w: 2.2, h: 0.45, fontSize: 15, bold: true, color: HEX.teal, fontFace: "Cambria" });
-  txt(s, r[1], { x: x + 0.15, y: y + 0.6, w: 2.2, h: 1.1, fontSize: 12 }); });
-const road = [["Completed and tested", "Warehouse, 28 DQ checks, model, risk bands, app, assistant, synthetic demo, benchmarks; CI green", HEX.navy, "FFFFFF", "CFE3F0"],
-              ["To finish before submission", (PBI_OK ? "" : "Power BI Desktop verification; ") + "team reviews, rehearsal, registration check", "FBE9D7", HEX.orange, HEX.ink],
-              ["Portfolio v1.1 (after submission)", "Fabric run, app and AI enhancements on team branches, demo video", HEX.tint, HEX.navy, HEX.ink],
-              ["Future v2.0", "Dated data, survival analysis, monitoring, intervention evaluation, live LLM evaluation", HEX.tint, HEX.navy, HEX.ink]];
-road.forEach((r, i) => { const y = 1.1 + i * 0.98; card(s, 5.95, y, 3.55, 0.88, r[2]);
-  txt(s, r[0], { x: 6.1, y: y + 0.06, w: 3.3, h: 0.28, fontSize: 13, bold: true, color: r[3] });
-  txt(s, r[1], { x: 6.1, y: y + 0.35, w: 3.3, h: 0.5, fontSize: 11, color: r[4] }); });
+s = content(ACTS[3], "Recommendations, status and roadmap",
+  "Each action is a hypothesis to pilot with a comparison group, not a promised saving. On the right, read the status exactly as shown: verified items have executed evidence; pending items are not claimed. Fabric is a bonus: " + FABRIC_LINE);
+const recs = [["Workload review", "Entry-level staff in years 0-2 on sustained overtime first"], ["First-year experience", "30/60/90-day check-ins, buddying, early career talks"],
+              ["Role focus", "Sales Representatives, Laboratory Technicians: pathways, level-1 pay review"], ["Governed scores", "Aggregate bands for stay conversations, with human review"]];
+recs.forEach((r, i) => { const x = 0.5 + (i % 2) * 2.7, y = 1.15 + Math.floor(i / 2) * 1.75; card(s, x, y, 2.55, 1.6, HEX.mint);
+  txt(s, r[0], { x: x + 0.15, y: y + 0.12, w: 2.25, h: 0.4, fontSize: 14, bold: true, color: HEX.teal, fontFace: "Cambria" });
+  txt(s, r[1], { x: x + 0.15, y: y + 0.55, w: 2.25, h: 1.0, fontSize: 11 }); });
+const pending = [!PBI_OK && "Power BI Desktop verification", !FABRIC_OK && "Fabric cloud run (bonus)", !SIDDHI_MERGED && "Team app/AI/MLOps enhancements"].filter(Boolean);
+const road = [["Verified in v" + VERSION, "Warehouse, 28 checks, SQL, model, risk bands, insights, app, assistant, benchmarks, CI" + (PBI_OK ? ", Power BI" : "") + (FABRIC_OK ? ", Fabric" : ""), HEX.navy, "FFFFFF", HEX.pale],
+              ["Not yet verified", pending.length ? pending.join("; ") : "None", HEX.sand, HEX.orange, HEX.ink],
+              ["Future v2.0", "Dated data, survival analysis, monitoring, intervention evaluation", HEX.tint, HEX.navy, HEX.ink]];
+road.forEach((r, i) => { const y = 1.15 + i * 1.18; card(s, 5.95, y, 3.55, 1.05, r[2]);
+  txt(s, r[0], { x: 6.1, y: y + 0.08, w: 3.3, h: 0.3, fontSize: 13, bold: true, color: r[3] });
+  txt(s, r[1], { x: 6.1, y: y + 0.4, w: 3.3, h: 0.6, fontSize: 11, color: r[4] }); });
+takeaway(s, "Pilot, measure, then scale: the platform makes each step measurable.", HEX.purple);
 
-// 18 Conclusion
-s = pres.addSlide({ masterName: "DARK", sectionTitle: "Recommendations" });
+s = pres.addSlide({ masterName: "DARK", sectionTitle: ACTS[3] });
 s.addText("Understand, then support", { placeholder: "title" });
-s.addText([{ text: "Attrition concentrates in early-tenure, entry-level roles under overtime pressure.", options: { breakLine: true } },
-           { text: "A transparent, fairness-audited model finds " + F.high_share_leavers + "% of leavers in the High band, for aggregate and supportive use only.", options: { breakLine: true } },
-           { text: "Limits: fictional single-snapshot data; associations, not causes.", options: { breakLine: true } },
-           { text: "Thank you. Questions?", options: { bold: true, color: "FFFFFF" } }], { placeholder: "body" });
-s.addNotes("Suggested speakers: both. Close with the philosophy and the honest limits. Invite questions; viva preparation is in 11_Presentation/Speaker_Script_and_Viva.md.");
+s.addText([{ text: "We found: ", options: { bold: true, color: "FFFFFF" } }, { text: "attrition concentrates in early-tenure, entry-level roles under sustained overtime.", options: { breakLine: true } },
+           { text: "We built: ", options: { bold: true, color: "FFFFFF" } }, { text: "one governed platform where data, model, dashboard, app and assistant share a single source of truth.", options: { breakLine: true } },
+           { text: "We recommend: ", options: { bold: true, color: "FFFFFF" } }, { text: "supportive pilots for the highest-risk segments, measured against a comparison group.", options: { breakLine: true } },
+           { text: "We are honest about limits: ", options: { bold: true, color: "FFFFFF" } }, { text: "fictional single-snapshot data; associations, not causes; a disclosed fairness gap.", options: { breakLine: true } },
+           { text: " ", options: { breakLine: true, fontSize: 8 } },
+           { text: "Thank you. Questions?", options: { bold: true, color: "FFFFFF", fontSize: 20 } }], { placeholder: "body", fontSize: 15, paraSpaceAfter: 6 });
+s.addNotes("Each member delivers one line. Close on the philosophy: the purpose of predicting attrition is to support people earlier. Then invite questions; answers are prepared in 11_Presentation/Viva_Question_Bank.md.");
 
 (async () => {
   await pres.writeFile({ fileName: OUT });
   await applyTheme(OUT, THEME);
-  console.log("wrote", OUT);
+  console.log("wrote", OUT, "slides:", SLIDE_NO, "| PBI_OK", PBI_OK, "| FABRIC", ST.fabric.status, "| SIDDHI", ST.siddhi_enhancements.status);
 })();
