@@ -99,5 +99,6 @@ def test_no_secrets_in_repo():
     import re
     pat = re.compile(r"(sk-ant-[A-Za-z0-9]{10,}|AKIA[0-9A-Z]{16}|password\s*=\s*['\"][^'\"]+)", re.I)
     for p in ROOT.rglob("*"):
-        if p.is_file() and p.suffix in {".py", ".md", ".sql", ".json", ".yaml", ".yml", ".tmdl", ".txt"} and ".git" not in p.parts:
+        if p.is_file() and p.suffix in {".py", ".md", ".sql", ".json", ".yaml", ".yml", ".tmdl", ".txt"} and not {".git", ".venv", "venv", "site-packages", "node_modules"} & set(p.parts):
+            # third-party packages in a local virtual environment are not project files (found by the Windows laptop build, 5 Dec)
             assert not pat.search(p.read_text(errors="ignore", encoding="utf-8")), p

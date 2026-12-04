@@ -1,0 +1,25 @@
+﻿{
+  "model": "qwen2.5:3b",
+  "ollama_version": "0.40.21",
+  "hardware": {
+    "os": "Windows 11",
+    "machine": "AMD64",
+    "logical_cpus": 16,
+    "ram_gb": 15.3
+  },
+  "date": "2026-12-05",
+  "questions": 75,
+  "passed": 52,
+  "by_bank": {
+    "dev": "29/42",
+    "holdout1": "11/15",
+    "holdout2": "10/13",
+    "docs": "2/5"
+  },
+  "tool_selection_ok": "41/57",
+  "numeric_checks_ok": "8/22",
+  "answers_withheld_untraceable_numbers": 8,
+  "refusals_ok": "18/18",
+  "median_seconds": 6.8,
+  "note": "Refusals for individual/adverse/causal/SQL questions are enforced by the input guard BEFORE the model is called; the model never sees them. Rule planner remains the default; this run evaluates the optional LLM path."
+}

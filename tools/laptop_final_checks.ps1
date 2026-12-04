@@ -6,7 +6,7 @@
 # Usage (from the folder containing this script):
 #   powershell -ExecutionPolicy Bypass -File .\laptop_final_checks.ps1            (default model qwen2.5:3b)
 #   powershell -ExecutionPolicy Bypass -File .\laptop_final_checks.ps1 -Model llama3.2:3b
-param([string]$Model = "qwen2.5:3b", [string]$Repo = "https://github.com/ShamScripts/TalentIQ.git")
+param([string]$Model = "qwen2.5:3b", [string]$Repo = "https://github.com/ShamScripts/TalentIQ.git", [switch]$SkipOllama)
 $ErrorActionPreference = "Continue"
 $env:PYTHONIOENCODING = "utf-8"; $env:PYTHONUTF8 = "1"
 $Here  = Split-Path -Parent $MyInvocation.MyCommand.Path
@@ -62,8 +62,10 @@ Set-Content -Encoding utf8 -Path (Join-Path $Out "windows_laptop_build.txt") -Va
 if ($log -match "ALL STEPS OK") { Write-Host "PIPELINE: ALL STEPS OK" } else { Write-Host "PIPELINE: FAILED (see evidence_out\windows_laptop_build.txt)" }
 
 Write-Host "== 4. Ollama (optional, free, local)"
-$ollama = Get-Command ollama -ErrorAction SilentlyContinue
-if (-not $ollama) {
+$ollama = $null; if (-not $SkipOllama) { $ollama = Get-Command ollama -ErrorAction SilentlyContinue }
+if ($SkipOllama) {
+  Write-Host "Ollama step skipped (-SkipOllama); earlier evaluation files in evidence_out are kept."
+} elseif (-not $ollama) {
   Write-Host "Ollama not installed: skipping. (Install from https://ollama.com/download, then re-run this script.)"
   Set-Content -Path (Join-Path $Out "ollama_status.txt") -Value "Ollama not installed on this laptop at $(Get-Date -Format yyyy-MM-dd); live LLM evaluation not run."
 } else {
