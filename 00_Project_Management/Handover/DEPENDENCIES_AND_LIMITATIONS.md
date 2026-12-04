@@ -55,3 +55,4 @@ Status as of 3 Dec 2026 (core frozen). Owners: **J** = Jessica Thomas, **S** = S
 | U10 | Old pre-sanitization commits may stay reachable on GitHub by SHA until GitHub's cleanup (no secrets in them) | SJ | No; GitHub Support can purge |
 | U11 | Tags cannot be pushed from Claude's workspace; push them from a laptop | SJ | Process note |
 | U12 | Streamlit app not deployed; Docker image not built | S | No |
+| U13 | Query labels q18-q20 are used twice (training demo and UCI benchmark). Output files have distinct full names, so nothing is overwritten; renumber the benchmark queries to q21-q28 after submission | SJ | No |
