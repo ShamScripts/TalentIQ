@@ -122,8 +122,33 @@ def gold_csv(name: str) -> pd.DataFrame:
     return pd.read_csv(GOLD / f"{name}.csv")
 
 
+BENCHMARK_CAVEAT = ("Real external data shown for context only: never joined to employee records or used by the model. "
+                    "IBM's attrition rate is a snapshot share in a fictional company and is not comparable with these figures.")
+
+
 def benchmark_status() -> dict | None:
-    p = ROOT / "data/benchmark_status.json"
+    """Benchmark panel data, built from the loader's status file and the committed source manifests.
+    Returns None when the benchmark files have not been loaded (the panel then stays hidden)."""
+    p = ROOT / "04_SQL_Analytics/output/benchmark_status.json"
     if not p.exists():
         return None
-    return json.loads(p.read_text(encoding="utf-8"))
+    st = json.loads(p.read_text(encoding="utf-8"))
+    out = []
+    for key, folder in (("uci", "uci_absenteeism"), ("jolts", "bls_jolts")):
+        man = ROOT / "01_Raw_Datasets" / folder / "_manifest.json"
+        if st.get("available", {}).get(key) and man.exists():
+            m = json.loads(man.read_text(encoding="utf-8"))
+            out.append({"name": m.get("name"), "publisher": m.get("publisher"), "licence": m.get("licence"), "source": m.get("page")})
+    if not out:
+        return {"status": "awaiting_download", "benchmarks": []}
+    facts = {}
+    try:
+        q = pd.read_csv(ROOT / "04_SQL_Analytics/output/q23_jolts_annual.csv")
+        q = q[q.series_id == "JTS000000000000000QUR"]
+        facts["us_quits_latest_year"] = int(q.year.max())
+        facts["us_quits_latest"] = float(q[q.year == q.year.max()].annual_rate_pct.iloc[0])
+        u = pd.read_csv(ROOT / "04_SQL_Analytics/output/q21_uci_absence_duration_profile.csv").set_index("duration_band").loc["over 24 h"]
+        facts["uci_long_absence_pct_hours"] = float(u.pct_hours)
+    except (OSError, KeyError, IndexError, ValueError):
+        pass
+    return {"status": "available", "benchmarks": out, "facts": facts, "comparability_caveat": BENCHMARK_CAVEAT}

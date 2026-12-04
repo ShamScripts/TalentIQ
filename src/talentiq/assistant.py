@@ -133,9 +133,9 @@ def tool_search_docs(query: str) -> ToolResult:
     from .rag import answer as rag_answer
     res = rag_answer(query, k=3)
     if res["status"] == "no_evidence":
-        return ToolResult("search_docs", {"query": query}, [], res["answer"])
-    rows = [{"citation": c["source"], "score": c["score"]} for c in res["citations"]]
-    return ToolResult("search_docs", {"query": query}, rows, res["answer"])
+        return ToolResult("search_docs", {"query": query}, None, pd.DataFrame(columns=["citation", "score"]), res["answer"])
+    rows = pd.DataFrame([{"citation": c["source"], "score": c["score"]} for c in res["citations"]])
+    return ToolResult("search_docs", {"query": query}, None, rows, res["answer"])
 
 
 TOOLS = {"metric_by": tool_metric_by, "model_performance": tool_model_performance, "drivers": tool_drivers,
@@ -200,6 +200,14 @@ VALUES = {"gender": {"women": "Female", "woman": "Female", "female": "Female", "
                        "research director": "Research Director", "manufacturing director": "Manufacturing Director", "healthcare representative": "Healthcare Representative"}}
 
 
+# Questions about method, governance, data provenance or setup are answered from the project documentation
+# (search_docs, with citations) instead of being forced into a workforce metric. Added 4 Dec 2026.
+DOC_QUESTION = (r"\b(how (was|were|is|are) (\w+\s+){0,4}(built|chosen|picked|defined|calculated|computed|checked|validated|tested|split|selected|trained|measured|handled|removed|excluded|evaluated|assessed|created|generated|collected|cleaned|prepared|labelled|labeled)"
+                r"|how (do|can) (i|we|you)|how to|why (was|were|is there|are there|did you)|what happens (to|if|when)"
+                r"|prohibit|allowed to|policy|governance|licen[cs]e|documentation|methodolog|lineage|provenance|pipeline|architecture"
+                r"|install|set ?up|refresh|power bi|fabric|benchmark|jolts|\buci\b|where does the data|data source|which data)")
+
+
 class RulePlanner:
     name = "rule-based planner (deterministic; not generative AI)"
 
@@ -214,6 +222,8 @@ class RulePlanner:
             return [("drivers", {})]
         if any(w in q for w in ("accura", "auc", "model perform", "how good is the model", "precision", "recall", "how well", "reliab", "trust", "predictions")):
             return [("model_performance", {})]
+        if re.search(DOC_QUESTION, q):
+            return [("search_docs", {"query": question})]
         if any(w in q for w in ("recommend", "what should", "action", "what can we do", "retain", "retention strategy", "prevent", "priorit", "next steps", "advice")):
             return [("recommendations", {})]
         metric = next((m for w, m in METRIC_WORDS if w in q), "attrition_rate")
@@ -250,7 +260,8 @@ CAVEAT = {"metric_by": "Association in one undated snapshot of fictional IBM dat
           "drivers": "Drivers are associations the model relies on, not causes.",
           "fairness": "Protected attributes are excluded from the model and used only for this audit.",
           "training_demo": "SYNTHETIC demonstration data. Not evidence about real training outcomes.",
-          "recommendations": "Recommendations are hypotheses to pilot with a comparison group."}
+          "recommendations": "Recommendations are hypotheses to pilot with a comparison group.",
+          "search_docs": "Extracted from project documentation with citations; check the cited source for full context."}
 
 
 def _fmt(v) -> str:
@@ -302,7 +313,7 @@ def compose(res: ToolResult) -> str:
     if res.tool == "recommendations":
         return "\n".join(f"- {r.title}: {r.text}" for _, r in d.iterrows())
     if res.tool == "search_docs":
-        cites = "; ".join(f"[{i + 1}] {r['citation']}" for i, r in enumerate(res.rows))
+        cites = "; ".join(f"[{i + 1}] {c}" for i, c in enumerate(d["citation"]))
         return f"{res.note}\n\nSources: {cites}" if cites else res.note
     return d.to_string(index=False)
 
@@ -362,16 +373,28 @@ class LLMPlanner:
               "State associations, never causes. Never discuss individual employees or recommend adverse employment actions. "
               "Label synthetic training data as synthetic. Keep answers under 150 words and cite which tool you used.")
 
-    def __init__(self, client=None, model: str | None = None, max_steps: int = 4):
+    def __init__(self, client=None, model: str | None = None, max_steps: int = 4, governor=None):
+        # Every model call passes through the same governance as talentiq.llm.LLMClient: call budget
+        # (TALENTIQ_LLM_MAX_CALLS) and the employee-identifier guard. Unifies the two LLM code paths (architecture review).
+        from .llm import LLMClient, LLMConfig
+        self.governor = governor or LLMClient(LLMConfig(enabled=True, provider="anthropic"))
         if client is None:
             import anthropic  # optional dependency
             client = anthropic.Anthropic()
         self.client, self.model, self.max_steps = client, model or os.environ.get("TALENTIQ_LLM_MODEL", "claude-haiku-4-5"), max_steps
 
+    def _governed_create(self, messages: list):
+        self.governor._guard(self.SYSTEM, json.loads(json.dumps(messages, default=str)))
+        self.governor.calls += 1
+        return self.client.messages.create(model=self.model, max_tokens=800, system=self.SYSTEM, tools=TOOL_SCHEMAS, messages=messages)
+
     def answer(self, question: str) -> Answer:
         messages, results = [{"role": "user", "content": question}], []
         for _ in range(self.max_steps):
-            resp = self.client.messages.create(model=self.model, max_tokens=800, system=self.SYSTEM, tools=TOOL_SCHEMAS, messages=messages)
+            try:
+                resp = self._governed_create(messages)
+            except Exception as exc:  # noqa: BLE001  budget exceeded, identifier guard, provider error
+                return Answer(question, "error", f"LLM call blocked: {exc}", self.name)
             uses = [b for b in resp.content if getattr(b, "type", "") == "tool_use"]
             if not uses:
                 text = "".join(getattr(b, "text", "") for b in resp.content).strip()

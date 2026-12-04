@@ -14,6 +14,7 @@ import plotly.express as px  # noqa: E402
 import plotly.graph_objects as go  # noqa: E402
 import streamlit as st  # noqa: E402
 
+from talentiq import __version__  # noqa: E402
 from talentiq import data as D  # noqa: E402
 from talentiq.assistant import MIN_GROUP, default_assistant  # noqa: E402
 from talentiq.features import CAT, NUM  # noqa: E402
@@ -82,7 +83,7 @@ def setup():
 
     # ---------------- sidebar filters ----------------
     with st.sidebar:
-        st.markdown(f"<h2 style='color:{NAVY};margin-bottom:0'>◆ TalentIQ</h2><div style='color:{MUTED};font-size:.8rem'>Workforce intelligence prototype v1.1</div>", unsafe_allow_html=True)
+        st.markdown(f"<h2 style='color:{NAVY};margin-bottom:0'>◆ TalentIQ</h2><div style='color:{MUTED};font-size:.8rem'>Workforce intelligence prototype v{__version__}</div>", unsafe_allow_html=True)
         st.markdown("---")
         st.caption("FILTERS (apply to analytics pages)")
         F = {d: st.multiselect(d.replace("_", " ").title(), D.distinct(d), key=f"f_{d}") for d in D.FILTER_DIMS}
@@ -133,10 +134,15 @@ def render_benchmark_panel():
     status = D.benchmark_status()
     if not status or status.get("status") == "awaiting_download":
         return
-    with st.expander("External benchmarks (context only — not joined to employees)", expanded=False):
+    with st.expander("External benchmarks (real data, context only; not joined to employees)", expanded=False):
         st.caption(status.get("comparability_caveat", "Context only; never joined to employee records or used in the model."))
+        f = status.get("facts", {})
+        if "us_quits_latest" in f:
+            st.markdown(f"- U.S. total-nonfarm quits, sum of monthly rates, {f['us_quits_latest_year']}: **{f['us_quits_latest']}** (BLS JOLTS)")
+        if "uci_long_absence_pct_hours" in f:
+            st.markdown(f"- Share of absence hours from absences over 24 hours: **{f['uci_long_absence_pct_hours']}%** (UCI, one Brazilian company, 2007-2010)")
         for b in status.get("benchmarks", []):
-            st.markdown(f"- **{b.get('name', 'Benchmark')}** ({b.get('licence', 'licence n/a')}): {b.get('source', '')}")
+            st.markdown(f"- Source: **{b.get('name', 'Benchmark')}**, {b.get('publisher', '')}; licence: {b.get('licence', 'n/a')}; {b.get('source', '')}")
 
 
 def page_workforce():
