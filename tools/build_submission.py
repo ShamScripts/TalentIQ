@@ -55,7 +55,7 @@ def main():
                 to_pdf(src, dest)
         for d in EXTRA_DIRS.get(folder, []):
             if (ROOT / d).exists():
-                shutil.copytree(ROOT / d, dest / Path(d).name, ignore=shutil.ignore_patterns(".pbi", "cache.abf", "localSettings.json"))
+                shutil.copytree(ROOT / d, dest / Path(d).name, ignore=shutil.ignore_patterns(".pbi", "cache.abf", "localSettings.json", "TalentIQ_verified.*"))
         t = TRACK.loc[f"D{i:02d}"]
         rows.append({"Deliverable": folder.replace("_", " "), "Folder": folder, "Status": t.Status, "Verification": t["Verification method"],
                      "Result": t["Test result"], "Limitation": t["Remaining limitation"]})

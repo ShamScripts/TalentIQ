@@ -138,7 +138,7 @@ txt(s, "Exits are seen only after they happen, across fragmented HR, payroll, re
 takeaway(s, "TalentIQ answers \"who\" at segment level and \"what\" as testable, supportive actions.", HEX.teal);
 
 s = content(ACTS[0], "TalentIQ at a glance: one platform, four layers",
-  "This is the map for the rest of the talk. Data flows left to right through one governed warehouse; every experience (dashboard, app, assistant) reads the same numbers, so they cannot disagree. Status chips show what is verified today. Governance runs underneath everything.");
+  "This is the map for the rest of the talk. Data flows left to right through one governed warehouse; every experience (dashboard, app, assistant) reads the same Gold tables, so their figures reconcile. We verify that rather than assume it: Power BI values were checked against SQL (11/11), and a dashboard that is not refreshed after a rebuild could lag. Status chips show what is verified today. Governance runs underneath everything.");
 const layers = [["Foundation", ["3 datasets, kept separate", "Hash-verified ingestion", "Medallion warehouse", "28 data-quality checks"], HEX.blue, [["Verified", true]]],
                 ["Intelligence", ["SQL workforce analytics", "Attrition model + risk bands", "Grounded AI insights"], HEX.teal, [["Verified", true]]],
                 ["Experiences", ["Power BI CHRO dashboard", "Streamlit web app", SIDDHI_MERGED ? "Guarded assistant with cited answers" : "Guarded AI assistant"], HEX.orange, [[PBI_OK ? "Power BI verified" : "Power BI pending", PBI_OK], ["App verified", true]]],
@@ -152,7 +152,7 @@ layers.forEach((l, i) => { const x = 0.5 + i * 2.3;
 card(s, 0.5, 4.08, 8.95, 0.5, HEX.navy);
 txt(s, "Governance and reproducibility: licensed data, fairness audit, prohibited uses, one-command rebuild, CI on Linux and Windows",
     { x: 0.7, y: 4.08, w: 8.6, h: 0.5, fontSize: 12, bold: true, color: "FFFFFF", valign: "middle" });
-takeaway(s, "Every view of the workforce comes from one governed source of truth.", HEX.teal);
+takeaway(s, "Every view of the workforce is built from one governed warehouse.", HEX.teal);
 
 // ---------------- Act 2: The foundation ----------------
 pres.addSection({ title: ACTS[1] });
@@ -192,7 +192,7 @@ box(colX[3], 3.1, colW[3], 0.62, SIDDHI_MERGED ? "AI assistant +\ncited doc sear
 [1.81, 2.61, 3.41].forEach(y => arrow(s, colX[2] + colW[2] + 0.03, y, colX[3] - 0.04, y));
 txt(s, "Python 3.13, DuckDB, Parquet, scikit-learn, Power BI (PBIP), Streamlit. One command rebuilds everything: python run_all.py. " + FABRIC_LINE,
     { x: 0.5, y: 3.9, w: 9.0, h: 0.7, fontSize: 11, color: HEX.muted });
-takeaway(s, "One warehouse, many consumers: the dashboard, app and model cannot disagree.", HEX.blue);
+takeaway(s, "One warehouse, many consumers: figures reconcile across dashboard, app and model.", HEX.blue);
 
 s = content(ACTS[1], "Data flow: every number is traceable from source to screen",
   "Trace one field end to end, for example OverTime: it arrives in the HRMS extract in Bronze, is trimmed and validated in Silver, becomes part of the work-pattern dimension in Gold, and is then used by DAX measures, the app and the model. The two side branches show why the other datasets cannot contaminate the core: they land in their own schemas. The detailed diagram is in 03_Data_Modelling/diagrams/02_data_flow.svg.");
@@ -378,7 +378,7 @@ takeaway(s, "Pilot, measure, then scale: the platform makes each step measurable
 s = pres.addSlide({ masterName: "DARK", sectionTitle: ACTS[3] });
 s.addText("Understand, then support", { placeholder: "title" });
 s.addText([{ text: "We found: ", options: { bold: true, color: "FFFFFF" } }, { text: "attrition concentrates in early-tenure, entry-level roles under sustained overtime.", options: { breakLine: true } },
-           { text: "We built: ", options: { bold: true, color: "FFFFFF" } }, { text: "one governed platform where data, model, dashboard, app and assistant share a single source of truth.", options: { breakLine: true } },
+           { text: "We built: ", options: { bold: true, color: "FFFFFF" } }, { text: "one governed platform where data, model, dashboard, app and assistant are built from one governed warehouse, with figures reconciled across them.", options: { breakLine: true } },
            { text: "We recommend: ", options: { bold: true, color: "FFFFFF" } }, { text: "supportive pilots for the highest-risk segments, measured against a comparison group.", options: { breakLine: true } },
            { text: "We are honest about limits: ", options: { bold: true, color: "FFFFFF" } }, { text: "fictional single-snapshot data; associations, not causes; a disclosed fairness gap.", options: { breakLine: true } },
            { text: " ", options: { breakLine: true, fontSize: 8 } },

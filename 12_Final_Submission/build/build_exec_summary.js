@@ -12,7 +12,7 @@ const NAMES = TEAM.members.map(m => m.name);
 const NAMES_TXT = NAMES.slice(0, -1).join(", ") + " and " + NAMES[NAMES.length - 1];
 const PERSP = TEAM.members.map(m => m.name.split(" ")[0] + ": " + (m.background_confirmed ? m.background.replace("Human Capital Management", "HCM") : "perspective to be confirmed")).join("; ");
 const VERSION = (fs.readFileSync("src/talentiq/__init__.py", "utf8").match(/__version__ = "([^"]+)"/) || [, "?"])[1];
-const TESTS = (() => { try { return fs.readFileSync("00_Project_Management/STATUS.md", "utf8").match(/(\d+) passed/)[1]; } catch (e) { return "all"; } })();
+const TESTS = (() => { try { return require("child_process").execSync((process.env.PYTHON || (process.platform === "win32" ? "python" : "python3")) + " -m pytest --collect-only -q", { stdio: ["ignore", "pipe", "ignore"] }).toString().match(/(\d+) tests? collected/)[1]; } catch (e) { return "all"; } })();
 const ST = JSON.parse(fs.readFileSync("00_Project_Management/integration_status.json"));
 const BM = JSON.parse(require("child_process").execSync((process.env.PYTHON || (process.platform === "win32" ? "python" : "python3")) + ` -c "
 import json, pandas as pd

@@ -1,7 +1,9 @@
 # Power BI: open, verify and (fallback) rebuild
 
 > **Status (4 Dec 2026): verified in Power BI Desktop by Jessica Thomas** (PR #1, commit `070f9fb`; `verification.json`, exports in `exports/`).
-> The project files in `TalentIQ/` were re-saved by Power BI Desktop and are now the source of truth: `TalentIQ/TalentIQ.pbip` is canonical; `TalentIQ/TalentIQ_verified.pbip` is the same model re-saved under another name.
+> The project files in `TalentIQ/` were re-saved by Power BI Desktop and are now the source of truth: `TalentIQ/TalentIQ.pbip` is canonical; `TalentIQ/TalentIQ_verified.pbip` is the same model re-saved under another name (checked 5 Dec: identical visuals, pages, theme and semantic model; only report metadata such as schema version and active page differ). Both stay in the repository as Jessica saved them; the submission package ships only the canonical `TalentIQ.pbip`.
+>
+> **Data path (portability):** the model reads Gold files through one parameter, `DataFolder`, defaulting to `C:\TalentIQ\data\gold\`. Either clone the repository to `C:\TalentIQ` and run `python run_all.py`, or open the project and set *Transform data > Edit parameters > DataFolder* to your clone's `data\gold\` folder (with the trailing backslash), then Refresh. No other path is hard-coded.
 > **Do not re-run `build_pbip.py`** unless you intend to discard the Desktop-saved files: it rewrites `TalentIQ/` in the generator's older format and removes `TalentIQ_verified`.
 > A third copy (`TalentIQ.pbix.*`) in Jessica's commit had corrupted files (zero bytes) and was removed from `main` during integration; it remains in the history of commit `070f9fb`.
 

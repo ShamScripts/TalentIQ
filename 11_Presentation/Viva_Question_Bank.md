@@ -29,7 +29,7 @@ Status words to use precisely: **verified** (executed with evidence), **partiall
 18. **Why no date dimension?** The source has no dates; adding one would fabricate history.
 19. **What is the grain of the fact tables?** One row per employee in the snapshot (`fact_workforce_snapshot`, `fact_retention_risk`).
 20. **What is a junk dimension here?** `dim_work_pattern`: the 6 combinations of overtime and business travel.
-21. **Is the build reproducible?** Yes: CI rebuilds from the raw file on Ubuntu and Windows on every push and runs 66 tests. Data files are checked out byte-for-byte so hashes hold on Windows.
+21. **Is the build reproducible?** Yes: CI rebuilds from the raw file on Ubuntu and Windows on every push and runs 71 tests. Data files are checked out byte-for-byte so hashes hold on Windows.
 22. **Known engineering weaknesses?** Surrogate keys by `ROW_NUMBER` (unstable under incremental loads), full reloads only, dependencies pinned but not locked. [`DEPENDENCIES_AND_LIMITATIONS.md`]
 
 ## D. Analysis and findings (Lead: Siddhi)
