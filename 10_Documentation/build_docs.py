@@ -490,11 +490,13 @@ question → **guardrails** → **planner** → **whitelisted read-only tools** 
 - **Validation:** any number in an answer that is not present in tool outputs causes the answer to be withheld.
 
 ## Evaluation (rule-based planner)
-| Set | Questions | Result |
-|---|---|---|
-| Development bank (used to fix the planner) | {AS['questions']} ({AS['answer_questions']} answerable, {AS['refusal_questions']} refusals) | {AS['passed']}/{AS['questions']} after fixes (first run: 32/42) |
-| Hold-out v1 (unseen paraphrases) | {AS['holdout_v1_questions']} | **{AS['holdout_recorded_before_fixes']['v1']}** before fixes |
-| Hold-out v2 (written after v1 fixes, run once) | {AS['holdout_v2_questions']} | **{AS['holdout_recorded_before_fixes']['v2']}** before fixes |
+| Set | Questions | Original evaluation (first run, unseen by the planner) | Post-fix regression (same questions, re-run after fixes; no longer unseen) |
+|---|---|---|---|
+| Development bank (used to fix the planner) | {AS['questions']} ({AS['answer_questions']} answerable, {AS['refusal_questions']} refusals) | 32/42 (development, not unseen) | {AS['passed']}/{AS['questions']} |
+| Hold-out v1 (unseen paraphrases) | {AS['holdout_v1_questions']} | **{AS['holdout_recorded_before_fixes']['v1']}** | {AS['holdout_v1_passed']}/{AS['holdout_v1_questions']} |
+| Hold-out v2 (written after v1 fixes, run once) | {AS['holdout_v2_questions']} | **{AS['holdout_recorded_before_fixes']['v2']}** | {AS['holdout_v2_passed']}/{AS['holdout_v2_questions']} |
+
+Quote the **original** hold-out results (8/15, 9/13) as the generalisation measure. The post-fix results show the fixes work and nothing regressed; they are not evidence of generalisation, because the fixes were made after seeing those questions.
 
 Value checks compare answers with independent SQL outputs (for example department attrition rates). Grounding rate after fixes: {AS['grounding_rate']:.0%}.
 **Honest reading:** a keyword planner generalises imperfectly (53-69% on unseen phrasing); failures are mostly mis-routing to a plain

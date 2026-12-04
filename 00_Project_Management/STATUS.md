@@ -2,7 +2,7 @@
 
 | Item | Result |
 |---|---|
-| Clean-clone reproducibility (Linux) | Fresh clone of `main`, fresh virtual environment: ALL STEPS OK in 51 s; 71 passed; 29/29 SQL outputs, model metrics, risk scores, insights and retrieval results identical to the committed files (only run timings differ). App starts from the repository alone: 8/8 pages, no errors |
+| Clean-clone reproducibility (Linux) | Fresh clone of `main`, fresh virtual environment: ALL STEPS OK in 51 s; 71 passed; all 29 SQL CSV outputs (28 query outputs plus the data-quality results), model metrics, risk scores, insights and retrieval results identical to the committed files (only run timings differ). App starts from the repository alone: 8/8 pages, no errors |
 | Consistency audit | Test count now read live from pytest (summary said 66); screenshots recaptured from v1.2.0 (sidebar showed v1.1); "cannot disagree" claims replaced with "figures reconcile" plus the 11/11 Power BI check; headline numbers in README, deck, summary, viva bank and demo guide traced to pipeline outputs (no mismatches found) |
 | Power BI | `TalentIQ.pbip` canonical; `TalentIQ_verified.pbip` is content-identical (same visuals, pages, theme, model) and is kept in the repository but left out of the package. Only data path is the `DataFolder` parameter (default `C:\TalentIQ\data\gold\`); guide explains how to change it |
 | Brief compliance | 13/13 checklist items mapped and verified; Brief 9 tasks, KPIs, clues and bonus items in `12_Final_Submission/Brief_Compliance_and_Bonus_Matrix.md` |

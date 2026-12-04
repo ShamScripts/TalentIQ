@@ -12,7 +12,7 @@ from .config import GOLD, ML, ROOT, SQL_OUT, WAREHOUSE
 
 FILTER_DIMS = ["department", "level_band", "overtime", "tenure_band"]
 AGG = """COUNT(*) AS headcount, SUM(f.attrition_flag)::INTEGER AS leavers,
-ROUND(AVG(f.attrition_flag) * 100, 2) AS attrition_rate,
+ROUND(AVG(f.attrition_flag) * 100, 1) AS attrition_rate,
 ROUND(AVG(f.satisfaction_index), 3) AS satisfaction_index,
 ROUND(AVG(CASE WHEN f.job_satisfaction >= 3 THEN 1.0 ELSE 0 END) * 100, 1) AS job_satisfied_pct,
 ROUND(AVG(f.work_life_balance), 2) AS work_life_balance,

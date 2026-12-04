@@ -27,7 +27,16 @@ SQL = ROOT / "04_SQL_Analytics/output"
 
 
 def pct(x: float, d: int = 1) -> str:
-    return f"{x:.{d}f}"
+    """Round half away from zero (as Power BI and Excel do), not Python's half-to-even on binary floats."""
+    from decimal import Decimal, ROUND_HALF_UP
+    return str(Decimal(repr(float(x))).quantize(Decimal(1).scaleb(-d), rounding=ROUND_HALF_UP))
+
+
+def rate(n, pct2, d: int = 1) -> str:
+    """One-decimal rate from the exact count, not from the 2-decimal SQL value (avoids double rounding: 12/63 = 19.048 -> 19.0, not 19.05 -> 19.1)."""
+    from decimal import Decimal, ROUND_HALF_UP
+    n = int(n); leavers = round(n * float(pct2) / 100)
+    return str((Decimal(leavers) * 100 / Decimal(n)).quantize(Decimal(1).scaleb(-d), rounding=ROUND_HALF_UP))
 
 
 def build_facts() -> dict[str, str]:
@@ -36,7 +45,7 @@ def build_facts() -> dict[str, str]:
     m = json.loads((ROOT / "06_Machine_Learning/ml_metrics.json").read_text(encoding="utf-8"))
     e = json.loads((ROOT / "05_EDA/eda_summary.json").read_text(encoding="utf-8"))
     f: dict[str, str] = {
-        "headcount": f"{int(k.headcount):,}", "leavers": f"{int(k.leavers)}", "attrition_rate": pct(k.attrition_rate_pct),
+        "headcount": f"{int(k.headcount):,}", "leavers": f"{int(k.leavers)}", "attrition_rate": rate(k.headcount, k.attrition_rate_pct),
         "satisfaction_index": f"{k.avg_satisfaction_index:.2f}", "pct_job_satisfied": pct(k.pct_job_satisfied),
         "avg_trainings": f"{k.avg_trainings_last_year:.1f}",
         "median_tenure_leavers": f"{e['median_tenure_leavers']:.0f}", "median_tenure_stayers": f"{e['median_tenure_stayers']:.0f}",
@@ -46,23 +55,23 @@ def build_facts() -> dict[str, str]:
     }
     for r in q("q02_attrition_by_department").itertuples():
         key = {"Sales": "sales", "Human Resources": "hr", "Research & Development": "rnd"}[r.department_name]
-        f[f"dept_{key}_rate"], f[f"dept_{key}_n"] = pct(r.attrition_rate_pct), f"{r.headcount}"
+        f[f"dept_{key}_rate"], f[f"dept_{key}_n"] = rate(r.headcount, r.attrition_rate_pct), f"{r.headcount}"
     roles = q("q03_attrition_by_job_role").set_index("job_role_name")
     for name, key in [("Sales Representative", "salesrep"), ("Laboratory Technician", "labtech"), ("Research Director", "resdir"), ("Manager", "manager")]:
-        f[f"role_{key}_rate"], f[f"role_{key}_n"] = pct(roles.loc[name, "attrition_rate_pct"]), f"{roles.loc[name, 'headcount']}"
+        f[f"role_{key}_rate"], f[f"role_{key}_n"] = rate(roles.loc[name, "headcount"], roles.loc[name, "attrition_rate_pct"]), f"{roles.loc[name, 'headcount']}"
     ten = q("q04_attrition_by_tenure_band").set_index("tenure_band")
-    f["tenure_01_rate"], f["tenure_01_n"], f["tenure_20_rate"] = pct(ten.loc["0-1 yrs", "attrition_rate_pct"]), f"{ten.loc['0-1 yrs', 'headcount']}", pct(ten.loc["20+ yrs", "attrition_rate_pct"])
+    f["tenure_01_rate"], f["tenure_01_n"], f["tenure_20_rate"] = rate(ten.loc["0-1 yrs", "headcount"], ten.loc["0-1 yrs", "attrition_rate_pct"]), f"{ten.loc['0-1 yrs', 'headcount']}", rate(ten.loc["20+ yrs", "headcount"], ten.loc["20+ yrs", "attrition_rate_pct"])
     ot = {r["overtime"]: r for r in e["overtime"]}
     f["ot_yes_rate"], f["ot_no_rate"], f["ot_yes_n"] = pct(ot["Yes"]["rate"]), pct(ot["No"]["rate"]), f"{ot['Yes']['headcount']}"
     f["ot_ratio"] = f"{ot['Yes']['rate'] / ot['No']['rate']:.1f}"
     lvl = q("q06_attrition_by_job_level_pay").set_index("job_level")
-    f["level1_rate"], f["level1_n"] = pct(lvl.loc[1, "attrition_rate_pct"]), f"{lvl.loc[1, 'headcount']}"
+    f["level1_rate"], f["level1_n"] = rate(lvl.loc[1, "headcount"], lvl.loc[1, "attrition_rate_pct"]), f"{lvl.loc[1, 'headcount']}"
     pay = q("q07_internal_pay_position").set_index("internal_pay_position")
-    f["pay_below_rate"], f["pay_mid_rate"] = pct(pay.iloc[0].attrition_rate_pct), pct(pay.iloc[1].attrition_rate_pct)
+    f["pay_below_rate"], f["pay_mid_rate"] = rate(pay.iloc[0].headcount, pay.iloc[0].attrition_rate_pct), rate(pay.iloc[1].headcount, pay.iloc[1].attrition_rate_pct)
     wlb = q("q10_work_life_balance").set_index("work_life_balance")
-    f["wlb1_rate"], f["wlb1_n"] = pct(wlb.loc[1, "attrition_rate_pct"]), f"{wlb.loc[1, 'headcount']}"
+    f["wlb1_rate"], f["wlb1_n"] = rate(wlb.loc[1, "headcount"], wlb.loc[1, "attrition_rate_pct"]), f"{wlb.loc[1, 'headcount']}"
     seg = q("q13_early_tenure_overtime_segment").iloc[0]
-    f["seg_rate"], f["seg_n"], f["seg_leavers"] = pct(seg.attrition_rate_pct), f"{seg.headcount}", f"{seg.leavers}"
+    f["seg_rate"], f["seg_n"], f["seg_leavers"] = rate(seg.headcount, seg.attrition_rate_pct), f"{seg.headcount}", f"{seg.leavers}"
     t = m["test"]["selected_threshold_F2"]
     f.update({"model": m["selected_model"].lower(), "test_auc": f"{t['roc_auc']:.3f}", "test_prauc": f"{t['pr_auc']:.3f}",
               "baseline_prauc": f"{m['test']['dummy_baseline']['pr_auc']:.3f}", "test_n": f"{t['n']}", "test_pos": f"{t['positives']}",

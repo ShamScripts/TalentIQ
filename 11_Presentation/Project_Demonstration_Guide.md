@@ -20,7 +20,7 @@ The presenter allocation is **provisional**: each member presents only work they
 | | 2 | Perspectives and philosophy | All three | Each member gives their own perspective in one sentence |
 | | 3 | Who will leave, and what can prevent it? | Shambhavi | Understand, predict, act |
 | | 4 | TalentIQ at a glance | Shambhavi | Four layers built on one governed warehouse; status chips |
-| 2 The foundation | 5 | Three datasets, three purposes | Jessica | IBM core (fictional), synthetic training demo, real external context: never mixed |
+| 2 The foundation | 5 | Three data categories, three purposes | Jessica | IBM core (fictional), synthetic training demo, real external context: never mixed |
 | | 6 | Architecture | Jessica | One warehouse feeds every experience; Fabric status as on the slide |
 | | 7 | Data flow | Jessica | Trace OverTime from source to screen |
 | | 8 | Data quality | Jessica | 28 checks, 0 failures, negative tests |

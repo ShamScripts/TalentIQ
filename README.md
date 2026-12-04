@@ -12,7 +12,7 @@ An end-to-end people analytics prototype: a hash-verified data pipeline, a star-
 
 Where does attrition concentrate, which factors are associated with it, and what can HR do about it without turning a risk score into a judgement about a person? The data is IBM's fictional HR Analytics dataset (1,470 employees, one undated snapshot), so the findings are **associations in a synthetic organisation**, not causes and not real-world rates.
 
-## Three datasets, three purposes
+## Three data categories, three purposes
 
 | Dataset | Nature | Used for |
 |---|---|---|
@@ -92,7 +92,7 @@ The core implementation is **frozen** (`00_Project_Management/Handover/FINAL_HAN
 * **Team enhancements:** merged 4 Dec (PR #2): document retrieval, drift-monitor configuration, external-benchmark panel, pip-audit in CI. A live local LLM (Ollama) was not tested: its download sites are blocked in the build environment.
 * **Windows build:** evidenced on GitHub Actions (Windows Server 2025, `00_Project_Management/evidence/windows_ci/`); a run on a team member's Windows laptop is pending.
 
-**Known limitations:** one fictional snapshot (no annual turnover, no time trends, no exit reasons, no market pay benchmark); findings are associations, not causes; recall is lower for employees aged 50+; the assistant is rule-based (development bank 42/42 after fixes; first unseen hold-outs 8/15 and 9/13 before fixes); document retrieval recall@3 is 0.85 on 20 unseen questions (0.95 on the development set, which is optimistic). Full list: `00_Project_Management/Handover/DEPENDENCIES_AND_LIMITATIONS.md`.
+**Known limitations:** one fictional snapshot (no annual turnover, no time trends, no exit reasons, no market pay benchmark); findings are associations, not causes; recall is lower for employees aged 50+; the assistant is rule-based; on its original unseen evaluation it scored 8/15 and 9/13 (first run, before fixes); 42/42, 15/15 and 13/13 are post-fix regression results on questions it has since been tuned on; document retrieval recall@3 is 0.85 on 20 unseen questions (0.95 on the development set, which is optimistic). Full list: `00_Project_Management/Handover/DEPENDENCIES_AND_LIMITATIONS.md`.
 
 ## Responsible use
 

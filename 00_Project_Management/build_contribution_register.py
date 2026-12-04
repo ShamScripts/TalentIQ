@@ -50,7 +50,7 @@ reg = pd.DataFrame(rows)
 # Proposed presentation allocation (20 slides). Provisional: to be adjusted to what each member actually built and validated.
 S, J, M = NAMES
 ALLOC = [(1, "Title", S), (2, "Perspectives and philosophy", "All three"), (3, "Who will leave, and what can prevent it?", S), (4, "TalentIQ at a glance", S),
-         (5, "Three datasets, three purposes", J), (6, "Architecture", J), (7, "Data flow", J), (8, "Data quality", J), (9, "Star schema", J),
+         (5, "Three data categories, three purposes", J), (6, "Architecture", J), (7, "Data flow", J), (8, "Data quality", J), (9, "Star schema", J),
          (10, "First year and entry level", M), (11, "Workload and role", M), (12, "Training effectiveness", S), (13, "External context (benchmarks)", M),
          (14, "Model and evaluation", M), (15, "Risk bands and fairness", M), (16, "CHRO dashboard (Power BI)", J), (17, "Web app and assistant", M),
          (18, "Responsible by design (insights, governance)", S), (19, "Recommendations, status and roadmap", S), (20, "Understand, then support", "All three")]
@@ -58,7 +58,7 @@ alloc = pd.DataFrame(ALLOC, columns=["Slide", "Title", "Proposed presenter"])
 alloc["Status"] = "Provisional: confirm against actual contributions"
 note = pd.DataFrame([
     ("Rule", "Record only work a member actually performed or validated, with date and evidence (file, commit, review note)."),
-    ("Siddhi Mishra", "Professional background and contributions pending; no work is attributed until provided by the team."),
+    ("Siddhi Mishra", "Perspective: Applied AI and Intelligent Application Development (focus of her TalentIQ contributions, not a professional designation). Contributions: W24 (commit e5c5b25, PR #2)."),
     ("AI assistance", "Implementation to date was performed by Claude under the programme's AI-agent permission; members' role is review and validation unless they record otherwise."),
     ("Team registration", TEAM["registration_status"]),
     ("Presentation balance", "Proposed: " + ", ".join(f"{n} {int((alloc['Proposed presenter'] == n).sum())} slides" for n in NAMES) + "; slides 2 and 20 shared."),

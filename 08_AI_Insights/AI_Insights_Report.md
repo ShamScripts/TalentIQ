@@ -16,11 +16,11 @@ Employees working overtime show 30.5% attrition against 10.4% for those who do n
 
 ### I04 [Observed] Experience scores separate leavers from stayers
 
-The satisfaction index averages 2.51 for leavers versus 2.76 for stayers (1-4 scale). Employees rating work-life balance at the lowest level show 31.2% attrition (n = 80).
+The satisfaction index averages 2.51 for leavers versus 2.76 for stayers (1-4 scale). Employees rating work-life balance at the lowest level show 31.3% attrition (n = 80).
 
 ### I05 [Observed] Pay level matters more than internal pay position
 
-Median monthly income is 3,202 for leavers and 5,204 for stayers, but pay is tied to level: job level 1 alone shows 26.3% attrition (n = 543). Within the same role and level, those paid below 0.85 of the median show 19.1% versus 15.4% around the median. Market competitiveness cannot be assessed: there is no external benchmark.
+Median monthly income is 3,202 for leavers and 5,204 for stayers, but pay is tied to level: job level 1 alone shows 26.3% attrition (n = 543). Within the same role and level, those paid below 0.85 of the median show 19.0% versus 15.4% around the median. Market competitiveness cannot be assessed: there is no external benchmark.
 
 ### I06 [Observed] Training effectiveness cannot be measured
 

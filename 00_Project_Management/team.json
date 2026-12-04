@@ -3,9 +3,23 @@
   "team_size": 3,
   "registration_status": "UNCONFIRMED: the official brief (programme document, kept locally and not redistributed) contains no team-size or registration rules; confirm the change from 2 to 3 members with the Techoholic programme coordinators before submission.",
   "members": [
-    {"name": "Shambhavi Jha", "background": "Human Resources and AI-enabled Human Capital Management", "background_confirmed": true},
-    {"name": "Jessica Thomas", "background": "Data Analytics", "background_confirmed": true},
-    {"name": "Siddhi Mishra", "background": null, "background_confirmed": false}
+    {
+      "name": "Shambhavi Jha",
+      "background": "Human Resources and AI-enabled Human Capital Management",
+      "background_confirmed": true
+    },
+    {
+      "name": "Jessica Thomas",
+      "background": "Data Analytics",
+      "background_confirmed": true
+    },
+    {
+      "name": "Siddhi Mishra",
+      "background": "Applied AI and Intelligent Application Development",
+      "background_confirmed": true,
+      "basis": "contributions",
+      "basis_note": "Describes the focus of Siddhi's technical contributions to TalentIQ (document retrieval, AI assistant, MLOps); not a professional designation. Wording approved by Shambhavi Jha, 5 Dec 2026."
+    }
   ],
-  "pending": "Siddhi Mishra: professional background and contributions to be provided by the team"
+  "pending": "None for perspectives. Siddhi's perspective is inferred from her contributions (see basis_note), not a professional designation."
 }

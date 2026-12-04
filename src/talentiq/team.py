@@ -18,14 +18,21 @@ def names_text() -> str:
     return ", ".join(n[:-1]) + " and " + n[-1]
 
 
+def _label(m: dict) -> str:
+    if not m["background_confirmed"]:
+        return PENDING
+    return m["background"] + (" (focus of project contributions)" if m.get("basis") == "contributions" else "")
+
+
 def with_backgrounds() -> str:
-    return "; ".join(f"{m['name']} ({m['background'] if m['background_confirmed'] else PENDING})" for m in load()["members"])
+    return "; ".join(f"{m['name']} ({_label(m)})" for m in load()["members"])
 
 
 def motivation() -> str:
     confirmed = [m for m in load()["members"] if m["background_confirmed"]]
     pending = [m["name"] for m in load()["members"] if not m["background_confirmed"]]
-    parts = "; ".join(f"{m['name']} works in {m['background']}" for m in confirmed)
+    parts = "; ".join(f"{m['name']} brings {m['background']}, the focus of her technical contributions to TalentIQ" if m.get("basis") == "contributions"
+                      else f"{m['name']} works in {m['background']}" for m in confirmed)
     text = (f"Employee attrition prediction is a commonly explored topic. We chose it deliberately because it brings together the professional "
             f"interests and technical perspectives of our team: {parts}")
     if pending:

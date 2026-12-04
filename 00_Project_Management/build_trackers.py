@@ -46,7 +46,7 @@ M = [
 ]
 M.append(("TM1", "Administration", "Team composition and registration (now three members)", "team.json; Contribution_Register.xlsx; all artifacts list three members",
           "00_Project_Management/team.json", "Official brief searched for team-size/registration rules", "No rule found in the 11-page brief",
-          "Action required: confirm with programme", "Siddhi Mishra background and contributions pending"))
+          "Action required: confirm with programme", "Siddhi Mishra perspective recorded from her contributions (5 Dec)"))
 RUBRIC = [("R01", "Business Understanding & Problem Definition", 10, "D01, D13", V), ("R02", "Data Acquisition & Engineering", 15, "D02, D03, D07, D08", V),
           ("R03", "Data Quality & Data Preparation", 10, "D04, D05", V), ("R04", "Data Modeling & SQL Analytics", 10, "D06, D07", V),
           ("R05", "Exploratory Data Analysis", 10, "D08", V), ("R06", "Machine Learning Implementation", 15, "D08, D09", V),
@@ -67,7 +67,7 @@ for bid, name, st, ev in BON:
     M.append((bid, "Bonus", name, st, ev, "", "", st if st in (V,) else st.split(":")[0], ""))
 PORT = [
  ("P01", "TalentIQ web app (8 modules)", "app/TalentIQ.py; app/talentiq_ui.py", "AppTest: 8 pages + filter + chat tests", V, "Runs locally; not deployed"),
- ("P02", "AI workforce assistant", "src/talentiq/assistant.py", "Question bank 42/42 (dev); hold-outs 8/15 and 9/13 before fixes, 15/15 and 13/13 after; search_docs routing added 4 Dec with no regressions", V, "Rule planner; LLM planner governed but not run live"),
+ ("P02", "AI workforce assistant", "src/talentiq/assistant.py", "Original unseen evaluation: hold-outs 8/15 and 9/13 (first run); post-fix regression: 42/42, 15/15, 13/13 (no longer unseen); search_docs routing added 4 Dec with no regressions", V, "Rule planner; LLM planner governed but not run live"),
  ("P03", "Real app screenshots", "13_Portfolio/screenshots/app/", "Recaptured 4 Dec from the integrated app (headless Chrome), incl. benchmark panel and cited answer", V, ""),
  ("P04", "Power BI screenshots", "07_PowerBI/exports/", "6 page exports from Power BI Desktop (Jessica, 4 Dec)", "Verified" if PBI.get("status") == "verified" else "Blocked", "Used in deck slide 16"),
  ("P05", "CI workflow", ".github/workflows/ci.yml", "Green on ubuntu-latest and windows-latest for every push; pip-audit step (no known vulnerabilities)", V, ""),

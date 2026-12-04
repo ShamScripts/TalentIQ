@@ -12,7 +12,7 @@ Checked against the official capstone brief (Project Brief 9, *Workforce Analyti
 | D04 | Data Quality Report | `10_Documentation/02_Data_Quality_Report.md` | 28 checks executed on every build (27 pass, 1 info, 0 fail); negative tests |
 | D05 | Source-to-Target Mapping | `03_Data_Modelling/Source_to_Target_Mapping.xlsx` | 35/35 source fields; coverage test |
 | D06 | Star/Snowflake Schema | `03_Data_Modelling/diagrams/03_star_schema.*`; `04_SQL_Analytics/01_ddl.sql` | Star: 6 dimensions, 2 facts; DDL executed; referential-integrity check |
-| D07 | SQL Scripts | `04_SQL_Analytics/*.sql` | Executed by `run_all.py`; 29 output files reproduce byte-for-byte from a clean clone |
+| D07 | SQL Scripts | `04_SQL_Analytics/*.sql` | Executed by `run_all.py`; all 28 query outputs and the data-quality results (29 CSV files) reproduce byte-for-byte from a clean clone |
 | D08 | Python Notebooks | 4 executed notebooks (engineering, EDA, ML, fairness) | Executed headlessly in `run_all.py` |
 | D09 | ML Evaluation Report | `10_Documentation/04_ML_Evaluation_Report.md` | Generated from `ml_metrics.json` (test ROC-AUC 0.804, PR-AUC 0.592) |
 | D10 | Power BI Dashboard | `07_PowerBI/TalentIQ/TalentIQ.pbip` (6 pages, 27 measures) | Opened, refreshed and exported in Power BI Desktop by Jessica; 11/11 values match SQL |
@@ -38,7 +38,7 @@ Checked against the official capstone brief (Project Brief 9, *Workforce Analyti
 | Clue: tenure and promotions | Attrition 34.9% in years 0-1 at the company; years since promotion by level and role | |
 | Clue: salary competitiveness | Internal pay position (below-internal-median share by role) | No market pay benchmark in the data; stated as a limit |
 | Clue: learning participation | Training sessions by segment; synthetic programme outcomes | |
-| Clue: department-level attrition | Sales 20.6%, Human Resources 19.1%, R&D 13.8% | |
+| Clue: department-level attrition | Sales 20.6%, Human Resources 19.0% (12 of 63), R&D 13.8% | |
 | Success question: which employees are likely to leave and what actions can prevent it? | Answered at **segment** level with a validated model, and with evidence-linked supportive actions to pilot against a comparison group | Individual names are deliberately not surfaced (governance) |
 
 ## 3. Bonus items named in the brief
@@ -49,7 +49,7 @@ Checked against the official capstone brief (Project Brief 9, *Workforce Analyti
 | Databricks | Not pursued | | Out of scope |
 | Real-time Streaming | Not pursued | | Snapshot data; no event source |
 | RAG | **Verified**: hybrid BM25 + TF-IDF retrieval with cited answers (Siddhi) | `rag/`; recall@3 17/20 on unseen questions (19/20 development) | Extractive answers; no live LLM synthesis |
-| Agentic AI | **Partial**: assistant plans and calls whitelisted read-only tools with numeric validation and guardrails (42/42; hold-outs 15/15, 13/13) | `src/talentiq/assistant.py`, `08_AI_Insights/assistant_eval_*` | Default planner is rule-based; the LLM tool-use planner is governed and mock-tested; live local test pending (`tools/ollama_eval.py`) |
+| Agentic AI | **Partial**: assistant plans and calls whitelisted read-only tools with numeric validation and guardrails. Original unseen evaluation 8/15 and 9/13 (first run); post-fix regression 42/42, 15/15, 13/13 | `src/talentiq/assistant.py`, `08_AI_Insights/assistant_eval_*` | Default planner is rule-based; the LLM tool-use planner is governed and mock-tested; live local test pending (`tools/ollama_eval.py`) |
 | MLOps | **Verified**: model registry with artefact hash, PSI drift monitor with configurable thresholds, scheduled monitor workflow | `06_Machine_Learning/artifacts/model_registry.json`, `mlops/`, `.github/workflows/model-monitor.yml` | No real new data batches yet; Docker image not built |
 | CI/CD | **Verified**: GitHub Actions on Ubuntu and Windows for every push (full rebuild, 71 tests, pip-audit, secret scan) | `.github/workflows/ci.yml` | No automatic deployment |
 | Data Lineage | **Verified**: table-level lineage, field-level source-to-target mapping, SHA-256 manifests | `09_Governance/lineage.md`, STTM, `_manifest.json` files | |
