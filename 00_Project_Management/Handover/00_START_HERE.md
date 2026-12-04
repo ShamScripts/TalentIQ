@@ -1,6 +1,6 @@
 # TalentIQ team handover package (3 Dec 2026)
 
-The core implementation is **approved and frozen** (`FINAL_HANDOVER.md`). Remaining work is the team's assigned Power BI and Fabric work (Jessica) and app, RAG, agentic AI and MLOps work (Siddhi), plus final integration and submission (Shambhavi). Deadline: **5 Dec 2026**.
+The core implementation is **approved and frozen** (`FINAL_HANDOVER.md`). Remaining work is the team's assigned Power BI work (Jessica), Fabric (Shambhavi, reassigned 4 Dec) and app, RAG, agentic AI and MLOps work (Siddhi), plus final integration and submission (Shambhavi). Deadline: **5 Dec 2026**.
 
 | # | Need | Document |
 |---|---|---|
@@ -23,6 +23,6 @@ The core implementation is **approved and frozen** (`FINAL_HANDOVER.md`). Remain
 ## Who starts with what
 | Member | First task | Then |
 |---|---|---|
-| Jessica | Clone to `C:\TalentIQ`; **J1** Power BI Desktop verification (mandatory) | Send the `.pbix` to Shambhavi privately; J2-J5, J7, J8 (bonus) |
+| Jessica | Clone to `C:\TalentIQ`; **J1** Power BI Desktop verification (mandatory) | Send the `.pbix` to Shambhavi privately; J7 (bonus). Fabric (J2-J5, J8) reassigned to Shambhavi |
 | Siddhi | **S0** Windows build evidence | S4, S1, S3, S7, S6; S2 and S5 only after approval |
-| Shambhavi | Section A of the checklist (invitations, branch protection, Fabric access, registration) | Review PRs; regenerate deck and summary after J1; submit |
+| Shambhavi | Section A of the checklist (invitations, branch protection, Fabric access, registration) | Review PRs; regenerate deck and summary after J1; submit; Fabric bonus (`fabric/FABRIC_RUNBOOK.md`) |

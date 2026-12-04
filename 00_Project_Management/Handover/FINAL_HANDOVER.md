@@ -19,7 +19,7 @@ The **core implementation is frozen**. No new scope is added until the team comp
 
 **Allowed changes to frozen paths:** bug fixes only, through a pull request that keeps CI green and changes no reported number without saying so in the PR description. The one planned change is Shambhavi regenerating the deck, executive summary and submission package after Jessica's J1.
 
-**Open for team work:** Power BI and Fabric (Jessica); app, RAG, agentic AI, MLOps, CI/CD and deployment (Siddhi). Details and acceptance criteria are in the individual guides.
+**Open for team work:** Power BI (Jessica); Fabric (Shambhavi, reassigned 4 Dec); app, RAG, agentic AI, MLOps, CI/CD and deployment (Siddhi). Details and acceptance criteria are in the individual guides.
 
 ## 2. Verified state at freeze
 
@@ -38,7 +38,7 @@ The **core implementation is frozen**. No new scope is added until the team comp
 
 | Owner | Mandatory for submission | Optional (portfolio) | Guide |
 |---|---|---|---|
-| Jessica Thomas | **J1** Power BI Desktop verification (only mandatory deliverable still open) | J2-J5 Fabric; J7 Power BI external-context page; J8 benchmarks in Fabric | `Handover_Jessica_PowerBI_Fabric.md` |
+| Jessica Thomas | **J1** Power BI Desktop verification (only mandatory deliverable still open) | J7 Power BI external-context page (J2-J5 and J8 Fabric reassigned to Shambhavi on 4 Dec) | `Handover_Jessica_PowerBI_Fabric.md` |
 | Siddhi Mishra | **S0** independent Windows build evidence | S1 RAG, S2 agentic AI (approval-gated), S3 app, S4 MLOps/CI, S5 restricted deployment, S6 architecture follow-ups, S7 benchmark panel | `Handover_Siddhi_App_AI_MLOps.md` |
 | Shambhavi Jha | Merge J1, regenerate deck/summary/package, registration confirmation, final submission | Code licence decision with the team | `Handover_Shambhavi_Core_Integration.md` |
 

@@ -1,5 +1,7 @@
 # Handover: Jessica Thomas | Power BI and Microsoft Fabric
 
+> **Fabric reassigned (4 Dec 2026):** Jessica could not access her university account, so Shambhavi owns J2-J5 and J8 using her BITS account and the existing workspace (`fabric/FABRIC_RUNBOOK.md`). Jessica keeps J1 and J7.
+
 > **Status at handover (3 Dec 2026):** the core implementation is frozen (see `FINAL_HANDOVER.md`). Do not change frozen paths (pipeline, SQL 01-09, model, benchmarks, governance, documentation generators) except for a bug fix through a reviewed pull request. Your branch starts from the frozen `main`; CI is green on Ubuntu and Windows.
 
 Branch: `feature/jessica-powerbi-fabric` (from `main` at or after tag `v1.1.0`). Priority order: **J1 is mandatory and blocks submission**; J2-J5 are bonus.

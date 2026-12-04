@@ -74,7 +74,7 @@ PORT = [
  ("P06", "Model registry / versioning", "06_Machine_Learning/artifacts/model_registry.json", "Generated in run_all", V, ""),
  ("P07", "Unit/integration/negative tests", "tests/", "pytest", V, ""),
  ("P08", "README, case studies, LinkedIn, CV bullets, interview prep, demo storyboard", "13_Portfolio/", "Claims checked against evidence", "In progress", "Publication requires approval"),
- ("P09", "Microsoft Fabric version", "fabric/", "Trial + workspace + Lakehouse created; local Spark parity 7/7", "Partial", "Run notebooks in Fabric (Jessica)"),
+ ("P09", "Microsoft Fabric version", "fabric/", "Trial + workspace + Lakehouse created; local Spark parity 7/7", "Partial", "Run notebooks in Fabric (Shambhavi, reassigned 4 Dec; fabric/FABRIC_RUNBOOK.md)"),
  ("P11", "RAG starter", "src/talentiq/rag.py", "recall@3 0.8 (10 questions, current corpus)", "Partial", "Embeddings, synthesis (Siddhi)"),
  ("P12", "LLM framework", "src/talentiq/llm.py", "Mock tests only; no live call", "Partial", "Approval for paid API; or local Ollama"),
  ("P13", "MLOps monitor", "mlops/monitor.py", "Integrity OK; injected drift detected (test)", "Partial", "Scheduling/alerting"),

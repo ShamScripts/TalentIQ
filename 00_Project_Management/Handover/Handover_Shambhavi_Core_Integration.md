@@ -1,5 +1,7 @@
 # Handover: Shambhavi Jha | Core analytics, HR intelligence, governance, integration and submission
 
+> **Fabric reassigned (4 Dec 2026):** Jessica could not access her university account, so Shambhavi owns J2-J5 and J8 using her BITS account and the existing workspace (`fabric/FABRIC_RUNBOOK.md`). Jessica keeps J1 and J7. Bonus only: after the mandatory deliverables are submission-ready.
+
 > **Status at handover (3 Dec 2026):** the core implementation is frozen (see `FINAL_HANDOVER.md`). Do not change frozen paths (pipeline, SQL 01-09, model, benchmarks, governance, documentation generators) except for a bug fix through a reviewed pull request. Your branch starts from the frozen `main`; CI is green on Ubuntu and Windows.
 
 Branch: `feature/shambhavi-core-integration`; merges into `main` happen here after review.
