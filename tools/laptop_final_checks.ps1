@@ -17,6 +17,8 @@ New-Item -ItemType Directory -Force -Path $Out | Out-Null
 function Sanitize([string]$t) {
   foreach ($s in @($env:USERPROFILE, $Here, $Clone)) { if ($s) { $t = $t.Replace($s, "<LOCAL_PATH>") } }
   foreach ($s in @($env:USERNAME, $env:COMPUTERNAME)) { if ($s -and $s.Length -ge 3) { $t = $t -ireplace [regex]::Escape($s), "<REDACTED>" } }
+  # keep evidence logs from tripping the repository secrets test when they quote third-party example strings
+  $t = [regex]::Replace($t, '(?i)password\s*=\s*[''"][^''"]+', '[example string redacted]')
   return $t
 }
 
