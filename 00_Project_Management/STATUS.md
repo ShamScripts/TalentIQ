@@ -13,6 +13,12 @@
 
 ---
 
+## Checkpoint 8: Siddhi's enhancements integrated (PR #2) | 4 Dec 2026
+
+- **Merged:** Siddhi's commit e5c5b25 (hybrid BM25 + TF-IDF retrieval, search_docs tool, drift-monitor configuration, benchmark panel), preserved with her authorship. Integration fixes recorded separately as Shambhavi's AI-assisted work (register W24, W25).
+- **Verified:** retrieval recall@3 19/20 on the development set (reproduced) and 17/20 (0.85) on 20 unseen questions; assistant bank 42/42 and hold-outs unchanged; full pipeline ALL STEPS OK, 71 tests; CI green on Ubuntu and Windows with pip-audit (no known vulnerabilities).
+- **Not verified:** live LLM (Ollama download blocked in the build environment; paid API not approved); Windows laptop build (CI evidence only, G09 partial); Streamlit deployment (not done, needs approval); Fabric cloud run (bonus).
+
 ## Checkpoint 7: final presentation and summary prepared | 4 Dec 2026
 
 | Item | Result |

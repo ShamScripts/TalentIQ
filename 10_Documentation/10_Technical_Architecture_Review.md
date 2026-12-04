@@ -46,6 +46,7 @@ Evidence: measured in the repository (sizes, timings, tests) unless marked as ju
 
 ## 5. RAG and AI integration architecture
 - **Do not add a vector database** (Chroma, FAISS server, pgvector). The corpus is 17 documents and 129 chunks; a TF-IDF matrix in a joblib file retrieves in milliseconds. If dense embeddings are added, store them in the same joblib/NumPy file.
+- **Resolved 4 Dec 2026 (PR #2):** `LLMPlanner` now passes every call through `llm.LLMClient` governance (budget, identifier guard); pip-audit runs in CI. Original finding kept below for the record.
 - **Weakness: two LLM code paths.** `assistant.LLMPlanner` calls the Anthropic SDK directly, while `talentiq.llm.LLMClient` holds the budget, dry-run and identifier guards. Route the planner through `LLMClient` so every live call is governed (Siddhi S2).
 - **Strength:** numeric validation and refusal guardrails sit outside the model, so they apply to any provider.
 - Prompt-injection surface is low: the RAG corpus is the team's own documents and tool outputs are aggregates. Keep it that way (no user-uploaded documents in the index without review).

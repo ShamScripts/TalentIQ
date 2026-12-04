@@ -43,7 +43,7 @@ Where does attrition concentrate, which factors are associated with it, and what
 | Analytics and ML | SQL (20 named analytics and validation queries, plus 8 for external benchmarks), pandas, scikit-learn, LightGBM, executed Jupyter notebooks |
 | BI | Power BI project (PBIP: TMDL model with 27 measures, PBIR report with 6 pages) |
 | App | Streamlit (8 modules) with Plotly |
-| AI assistant | Rule-based planner over whitelisted, read-only tools with guardrails and numeric validation. An optional LLM planner exists but is **off by default** and has only been tested with mocks |
+| AI assistant | Rule-based planner over whitelisted, read-only tools with guardrails and numeric validation; method and policy questions are answered from project documents with citations (hybrid BM25 + TF-IDF retrieval). An optional LLM planner exists, governed by a call budget and identifier guard, but is **off by default** and has only been tested with mocks |
 | Cloud (starter) | Microsoft Fabric PySpark notebooks; local Spark run matches DuckDB exactly (7/7 tables). Not yet run in Fabric |
 | External benchmarks | Separate `benchmark` schema: UCI Absenteeism (minimised) and BLS JOLTS (7 series); 14 checks; no IBM keys; never a model input |
 | Quality | pytest, GitHub Actions on Ubuntu and Windows, drift monitor, model registry |
@@ -84,14 +84,15 @@ Windows notes: `10_Documentation/Windows_Setup_and_Run_Guide.md`. Power BI: open
 
 The core implementation is **frozen** (`00_Project_Management/Handover/FINAL_HANDOVER.md`). Implementation status is kept in one file, `00_Project_Management/integration_status.json`, which the deck and executive summary read, and in `00_Project_Management/TalentIQ_Compliance_Tracker.xlsx`.
 
-**Verified** (executed, with evidence): ingestion and warehouse, 28 data-quality checks, SQL analytics, notebooks, attrition model and risk bands, fairness audit, synthetic training demo, external benchmarks, grounded insights, Streamlit app and rule-based assistant, CI on Ubuntu and Windows.
+**Verified** (executed, with evidence): ingestion and warehouse, 28 data-quality checks, SQL analytics, notebooks, attrition model and risk bands, fairness audit, synthetic training demo, external benchmarks, grounded insights, Streamlit app and rule-based assistant, document retrieval with citations, drift monitoring, pip-audit, CI on Ubuntu and Windows.
 
 **Not yet verified:**
 * **Power BI:** the project is schema-validated; its Power BI Desktop refresh and KPI reconciliation (`07_PowerBI/verification.json`) are pending.
 * **Microsoft Fabric (bonus):** Spark notebooks reproduce the Gold tables exactly when run locally (7/7 tables); the run in a Fabric workspace is not yet verified (trial Spark capacity limits; a Spark-free Warehouse fallback is documented in `fabric/FABRIC_RUNBOOK.md`).
-* **Team enhancements (bonus):** app, retrieval and MLOps work on team branches is not part of this release until reviewed.
+* **Team enhancements:** merged 4 Dec (PR #2): document retrieval, drift-monitor configuration, external-benchmark panel, pip-audit in CI. A live local LLM (Ollama) was not tested: its download sites are blocked in the build environment.
+* **Windows build:** evidenced on GitHub Actions (Windows Server 2025, `00_Project_Management/evidence/windows_ci/`); a run on a team member's Windows laptop is pending.
 
-**Known limitations:** one fictional snapshot (no annual turnover, no time trends, no exit reasons, no market pay benchmark); findings are associations, not causes; recall is lower for employees aged 50+; the assistant is rule-based (development bank 42/42 after fixes; first unseen hold-outs 8/15 and 9/13 before fixes); retrieval recall@3 is 0.7. Full list: `00_Project_Management/Handover/DEPENDENCIES_AND_LIMITATIONS.md`.
+**Known limitations:** one fictional snapshot (no annual turnover, no time trends, no exit reasons, no market pay benchmark); findings are associations, not causes; recall is lower for employees aged 50+; the assistant is rule-based (development bank 42/42 after fixes; first unseen hold-outs 8/15 and 9/13 before fixes); document retrieval recall@3 is 0.85 on 20 unseen questions (0.95 on the development set, which is optimistic). Full list: `00_Project_Management/Handover/DEPENDENCIES_AND_LIMITATIONS.md`.
 
 ## Responsible use
 

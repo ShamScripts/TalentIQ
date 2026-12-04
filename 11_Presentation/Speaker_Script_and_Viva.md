@@ -1,6 +1,6 @@
 # TalentIQ | Speaker script and quick viva revision
 
-**Slide-by-slide speaking points are in each slide's speaker notes** (`TalentIQ_Final_Presentation.pptx`). The slide allocation, storyline and live demo sequence are in `Project_Demonstration_Guide.md`; the full question bank (54 questions with sources) is `Viva_Question_Bank.md`. This file keeps a short list for last-minute revision.
+**Slide-by-slide speaking points are in each slide's speaker notes** (`TalentIQ_Final_Presentation.pptx`). The slide allocation, storyline and live demo sequence are in `Project_Demonstration_Guide.md`; the full question bank (55 questions with sources) is `Viva_Question_Bank.md`. This file keeps a short list for last-minute revision.
 
 ## Viva questions and honest answers
 

@@ -21,6 +21,7 @@ const PBI_PAGES = fs.existsSync(PBI_DIR) ? fs.readdirSync(PBI_DIR).filter(f => /
 const PBI_OK = PBI_PAGES.length > 0 && fs.existsSync("07_PowerBI/verification.json") && JSON.parse(fs.readFileSync("07_PowerBI/verification.json")).status === "verified";
 const FABRIC_OK = ST.fabric.status === "verified";
 const SIDDHI_MERGED = ST.siddhi_enhancements.status === "merged";
+const RU = JSON.parse(fs.readFileSync("rag/retrieval_eval_unseen.json")); const RAG_UNSEEN = RU.hits + "/" + RU.questions;
 const PY = process.env.PYTHON || (process.platform === "win32" ? "python" : "python3");
 // Benchmark facts straight from the SQL outputs (pandas handles the quoted series titles).
 const BM = JSON.parse(execSync(PY + ` -c "
@@ -140,7 +141,7 @@ s = content(ACTS[0], "TalentIQ at a glance: one platform, four layers",
   "This is the map for the rest of the talk. Data flows left to right through one governed warehouse; every experience (dashboard, app, assistant) reads the same numbers, so they cannot disagree. Status chips show what is verified today. Governance runs underneath everything.");
 const layers = [["Foundation", ["3 datasets, kept separate", "Hash-verified ingestion", "Medallion warehouse", "28 data-quality checks"], HEX.blue, [["Verified", true]]],
                 ["Intelligence", ["SQL workforce analytics", "Attrition model + risk bands", "Grounded AI insights"], HEX.teal, [["Verified", true]]],
-                ["Experiences", ["Power BI CHRO dashboard", "Streamlit web app", "Guarded AI assistant"], HEX.orange, [[PBI_OK ? "Power BI verified" : "Power BI pending", PBI_OK], ["App verified", true]]],
+                ["Experiences", ["Power BI CHRO dashboard", "Streamlit web app", SIDDHI_MERGED ? "Guarded assistant with cited answers" : "Guarded AI assistant"], HEX.orange, [[PBI_OK ? "Power BI verified" : "Power BI pending", PBI_OK], ["App verified", true]]],
                 ["Action", ["Evidence-linked recommendations", "Pilots with comparison groups", "Roadmap"], HEX.purple, [["Proposed", null]]]];
 layers.forEach((l, i) => { const x = 0.5 + i * 2.3;
   card(s, x, 1.2, 2.05, 2.75, "FFFFFF", l[2]);
@@ -185,7 +186,7 @@ box(colX[2], 2.3, colW[2], 0.62, "Attrition model\n+ risk bands", HEX.tint);
 box(colX[2], 3.1, colW[2], 0.62, "Grounded\ninsights engine", HEX.tint);
 box(colX[3], 1.5, colW[3], 0.62, "Power BI\nCHRO dashboard", HEX.tint);
 box(colX[3], 2.3, colW[3], 0.62, "Streamlit\nweb app", HEX.tint);
-box(colX[3], 3.1, colW[3], 0.62, "AI workforce\nassistant", HEX.tint);
+box(colX[3], 3.1, colW[3], 0.62, SIDDHI_MERGED ? "AI assistant +\ncited doc search" : "AI workforce\nassistant", HEX.tint);
 [1.81, 2.61, 3.41].forEach(y => arrow(s, colX[0] + colW[0] + 0.03, y, colX[1] - 0.04, y));
 [1.81, 2.61, 3.41].forEach(y => arrow(s, colX[1] + colW[1] + 0.03, 2.6, colX[2] - 0.04, y));
 [1.81, 2.61, 3.41].forEach(y => arrow(s, colX[2] + colW[2] + 0.03, y, colX[3] - 0.04, y));
@@ -341,9 +342,9 @@ takeaway(s, PBI_OK ? "Same warehouse, same numbers: the dashboard agrees with SQ
 s = content(ACTS[3], "Self-service: web app and guarded assistant",
   "The app reads the same warehouse and saved model; nothing is hard-coded. The assistant answers only through whitelisted, read-only tools with numeric validation. It is rule-based by default, not generative AI; an optional LLM planner exists but is off and was tested only with mocks. Quote the honest results: " + D.as.passed + "/" + D.as.questions + " on the development bank after fixes, and " + D.as.holdout_recorded_before_fixes.v1 + " and " + D.as.holdout_recorded_before_fixes.v2 + " on unseen hold-outs before fixes. " + ST.siddhi_enhancements.text);
 img(s, "13_Portfolio/screenshots/app/hero/01_executive_overview.png", 0.5, 1.15, 4.4, 2.6);
-img(s, "13_Portfolio/screenshots/app/hero/07_ai_assistant.png", 5.1, 1.15, 4.4, 2.6);
+img(s, SIDDHI_MERGED ? "13_Portfolio/screenshots/app/10_assistant_docs_answer.png" : "13_Portfolio/screenshots/app/hero/07_ai_assistant.png", 5.1, 1.15, 4.4, 2.6);
 txt(s, "Web app: 8 modules on the Gold warehouse and saved model; filters, drill-downs, downloads, hypothetical-profile explorer.", { x: 0.5, y: 3.85, w: 4.4, h: 0.75, fontSize: 11 });
-txt(s, "Assistant: rule-based planner, whitelisted read-only tools, numeric validation. Unseen hold-outs " + D.as.holdout_recorded_before_fixes.v1 + " and " + D.as.holdout_recorded_before_fixes.v2 + " before fixes.", { x: 5.1, y: 3.85, w: 4.4, h: 0.75, fontSize: 11 });
+txt(s, SIDDHI_MERGED ? "Assistant: rule-based planner, whitelisted read-only tools, numeric validation; answers method and policy questions from project documents with citations (retrieval: " + RAG_UNSEEN + " on unseen questions)." : "Assistant: rule-based planner, whitelisted read-only tools, numeric validation. Unseen hold-outs " + D.as.holdout_recorded_before_fixes.v1 + " and " + D.as.holdout_recorded_before_fixes.v2 + " before fixes.", { x: 5.1, y: 3.85, w: 4.4, h: 0.75, fontSize: 11 });
 takeaway(s, "HR teams can explore the same trusted numbers without writing SQL.", HEX.purple);
 
 s = content(ACTS[3], "Responsible by design: grounded AI and clear governance",
@@ -366,7 +367,7 @@ recs.forEach((r, i) => { const x = 0.5 + (i % 2) * 2.7, y = 1.15 + Math.floor(i 
   txt(s, r[0], { x: x + 0.15, y: y + 0.12, w: 2.25, h: 0.4, fontSize: 14, bold: true, color: HEX.teal, fontFace: "Cambria" });
   txt(s, r[1], { x: x + 0.15, y: y + 0.55, w: 2.25, h: 1.0, fontSize: 11 }); });
 const pending = [!PBI_OK && "Power BI Desktop verification", !FABRIC_OK && "Fabric cloud run (bonus)", !SIDDHI_MERGED && "Team app/AI/MLOps enhancements"].filter(Boolean);
-const road = [["Verified in v" + VERSION, "Warehouse, 28 checks, SQL, model, risk bands, insights, app, assistant, benchmarks, CI" + (PBI_OK ? ", Power BI" : "") + (FABRIC_OK ? ", Fabric" : ""), HEX.navy, "FFFFFF", HEX.pale],
+const road = [["Verified in v" + VERSION, "Warehouse, 28 checks, SQL, model, risk bands, insights, app, assistant, benchmarks, CI" + (SIDDHI_MERGED ? ", doc retrieval, drift monitor" : "") + (PBI_OK ? ", Power BI" : "") + (FABRIC_OK ? ", Fabric" : ""), HEX.navy, "FFFFFF", HEX.pale],
               ["Not yet verified", pending.length ? pending.join("; ") : "None", HEX.sand, HEX.orange, HEX.ink],
               ["Future v2.0", "Dated data, survival analysis, monitoring, intervention evaluation", HEX.tint, HEX.navy, HEX.ink]];
 road.forEach((r, i) => { const y = 1.15 + i * 1.18; card(s, 5.95, y, 3.55, 1.05, r[2]);

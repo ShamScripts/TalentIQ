@@ -45,10 +45,10 @@ The presenter allocation is **provisional**: each member presents only work they
 | 2 | 0:40-2:00 | Jessica | Power BI page 1; slicer Department = Sales | Every card filters through the star schema | Exported PDF page. If Power BI is not verified, say so and go to step 3 |
 | 3 | 2:00-2:40 | Jessica | Attrition Intelligence: overtime and role | Strongest association, not a cause | Slide 11 |
 | 4 | 2:40-3:30 | Siddhi | Streamlit risk module (or Power BI Predictive Retention page) | Bands for aggregate planning; read the warning text | Slide 15 |
-| 5 | 3:30-4:20 | Siddhi | Streamlit assistant: one answered question, one refused question | Answers only through guarded tools; rule-based | Slide 17 |
+| 5 | 3:30-4:20 | Siddhi | Streamlit assistant: one metric question, one cited documentation answer, one refused question; then the benchmark panel on the overview page | Answers only through guarded tools; rule-based | Slide 17 |
 | 6 | 4:20-5:00 | Shambhavi | `08_AI_Insights/AI_Insights_Report.md`: one grounded insight; prohibited uses | Every AI-drafted number is machine-checked | Slide 18 |
 
-Suggested assistant questions: "What is the attrition rate in Sales?" (answered) and "Will a 10% raise reduce attrition?" (refused: causal).
+Suggested assistant questions (all tested 4 Dec): "What is the attrition rate in Sales?" (20.63%, n = 446), "What uses of risk scores are prohibited?" (cited answer from the governance documents) and "Will a 10% raise reduce attrition?" (refused: causal).
 
 Optional, only if verified by the day (30 s, Shambhavi): the Fabric workspace lineage view or the Warehouse row-count query. Present it exactly as `fabric/FABRIC_RUN_LOG.md` records it.
 

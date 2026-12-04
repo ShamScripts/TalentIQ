@@ -30,7 +30,7 @@ digraph architecture {
   subgraph cluster_out { label="Consumption"; style="rounded"; color="#1B2A41"; fontcolor="#1B2A41";
     pbi [label="Power BI PBIP\n6 pages, 27 measures"];
     app [label="Streamlit app\n8 modules"];
-    ai  [label="AI assistant\nguarded read-only tools"];
+    ai  [label="AI assistant\nguarded read-only tools\n+ cited document search (RAG)\noptional LLM: governed, off"];
     docs [label="Reports, deck,\nexecutive summary"]; }
 
   { rank=same; src; syn; ext; }
