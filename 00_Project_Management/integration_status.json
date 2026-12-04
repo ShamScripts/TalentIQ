@@ -12,7 +12,7 @@
   },
   "siddhi_enhancements": {
     "status": "merged",
-    "text": "Merged 4 Dec (PR #2): hybrid document retrieval with cited answers (recall@3 0.85 on 20 unseen questions; 0.95 on the development set), configurable drift monitoring, external-benchmark panel, pip-audit in CI, governed LLM path. Live LLM use remains off and untested with a real model.",
+    "text": "Merged 4 Dec (PR #2): extractive hybrid document retrieval with cited answers (no LLM generation) (recall@3 0.85 on 20 unseen questions; 0.95 on the development set), configurable drift monitoring, external-benchmark panel, pip-audit in CI, governed LLM path. Live LLM use remains off and untested with a real model.",
     "allowed": [
       "not_received",
       "under_review",

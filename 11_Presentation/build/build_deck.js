@@ -307,7 +307,7 @@ stat(s, 4.55, 2.5, 2.4, F.test_recall + "%", "of leavers found (" + F.test_tp + 
 stat(s, 7.1, 2.5, 2.4, F.test_precision + "%", "precision at threshold " + F.thr_f2, HEX.teal);
 txt(s, "CV PR-AUC: logistic " + D.cv.find(r => /Logistic/.test(r[0]))[1].toFixed(3) + ", LightGBM " + D.cv.find(r => /LightGBM|boost/i.test(r[0]))[1].toFixed(3) + ", random forest " + D.cv.find(r => /forest/i.test(r[0]))[1].toFixed(3) + ", dummy " + D.cv.find(r => /Dummy/.test(r[0]))[1].toFixed(3) + ". Protected attributes excluded (cost: " + F.prauc_with_protected + " to " + F.prauc_without_protected + ").",
     { x: 4.55, y: 3.85, w: 4.95, h: 0.75, fontSize: 11, color: HEX.muted });
-takeaway(s, "A simple, explainable model was enough, and every claim about it is tested on unseen data.", HEX.purple);
+takeaway(s, "Held-out test used once; model chosen by cross-validation; risk scores are retrospective out-of-fold.", HEX.purple);
 
 s = content(ACTS[3], "Risk bands focus support, with known limits",
   "Every employee has an out-of-fold risk score, so no one is scored by a model that saw them. The High band holds " + F.high_pct_workforce + "% of the workforce but " + F.high_share_leavers + "% of leavers, with " + F.high_obs + "% observed attrition against " + F.low_obs + "% in Low. Overtime is the top driver by permutation importance. Known gap, stated openly: recall for employees aged 50 and over is " + F.recall_50plus + "% against " + F.recall_18_29 + "% for 18 to 29. Scores are retrospective, for aggregate planning only.");
@@ -344,7 +344,7 @@ s = content(ACTS[3], "Self-service: web app and guarded assistant",
 img(s, "13_Portfolio/screenshots/app/hero/01_executive_overview.png", 0.5, 1.15, 4.4, 2.6);
 img(s, SIDDHI_MERGED ? "13_Portfolio/screenshots/app/10_assistant_docs_answer.png" : "13_Portfolio/screenshots/app/hero/07_ai_assistant.png", 5.1, 1.15, 4.4, 2.6);
 txt(s, "Web app: 8 modules on the Gold warehouse and saved model; filters, drill-downs, downloads, hypothetical-profile explorer." + (ST.streamlit_deploy && ST.streamlit_deploy.status === "verified" ? " Live: talentiq-capstone.streamlit.app" : ""), { x: 0.5, y: 3.85, w: 4.4, h: 0.75, fontSize: 11 });
-txt(s, SIDDHI_MERGED ? "Assistant: rule-based planner, whitelisted read-only tools, numeric validation; answers method and policy questions from project documents with citations (retrieval: " + RAG_UNSEEN + " on unseen questions)." : "Assistant: rule-based planner, whitelisted read-only tools, numeric validation. Unseen hold-outs " + D.as.holdout_recorded_before_fixes.v1 + " and " + D.as.holdout_recorded_before_fixes.v2 + " before fixes.", { x: 5.1, y: 3.85, w: 4.4, h: 0.75, fontSize: 11 });
+txt(s, SIDDHI_MERGED ? "Assistant: rule-based planner, whitelisted read-only tools, numeric validation; quotes project documents with citations for method and policy questions (extractive retrieval, no LLM generation; " + RAG_UNSEEN + " on unseen questions)." : "Assistant: rule-based planner, whitelisted read-only tools, numeric validation. Unseen hold-outs " + D.as.holdout_recorded_before_fixes.v1 + " and " + D.as.holdout_recorded_before_fixes.v2 + " before fixes.", { x: 5.1, y: 3.85, w: 4.4, h: 0.75, fontSize: 11 });
 takeaway(s, "HR teams can explore the same trusted numbers without writing SQL.", HEX.purple);
 
 s = content(ACTS[3], "Responsible by design: grounded AI and clear governance",
@@ -378,7 +378,7 @@ takeaway(s, "Pilot, measure, then scale: the platform makes each step measurable
 s = pres.addSlide({ masterName: "DARK", sectionTitle: ACTS[3] });
 s.addText("Understand, then support", { placeholder: "title" });
 s.addText([{ text: "We found: ", options: { bold: true, color: "FFFFFF" } }, { text: "attrition concentrates in early-tenure, entry-level roles under sustained overtime.", options: { breakLine: true } },
-           { text: "We built: ", options: { bold: true, color: "FFFFFF" } }, { text: "one governed platform where data, model, dashboard, app and assistant are built from one governed warehouse, with figures reconciled across them.", options: { breakLine: true } },
+           { text: "We built: ", options: { bold: true, color: "FFFFFF" } }, { text: "one platform where data, model, dashboard, app and assistant share a single governed warehouse, with figures reconciled across them.", options: { breakLine: true } },
            { text: "We recommend: ", options: { bold: true, color: "FFFFFF" } }, { text: "supportive pilots for the highest-risk segments, measured against a comparison group.", options: { breakLine: true } },
            { text: "We are honest about limits: ", options: { bold: true, color: "FFFFFF" } }, { text: "fictional single-snapshot data; associations, not causes; a disclosed fairness gap.", options: { breakLine: true } },
            { text: " ", options: { breakLine: true, fontSize: 8 } },

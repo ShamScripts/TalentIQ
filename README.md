@@ -30,7 +30,7 @@ Where does attrition concentrate, which factors are associated with it, and what
 | Decision threshold | Chosen on out-of-fold training data only (F2 = 0.20), never on the test set |
 | Fairness | Protected attributes excluded from features. Recall gap disclosed: 44% for employees aged 50+ versus 84% for 18 to 29 |
 | Training effectiveness | Not measurable from the IBM data (it records training counts, not outcomes). Demonstrated with a clearly labelled **synthetic** module in a separate schema, never used by the model |
-| External context (real data) | U.S. total-nonfarm quits (BLS JOLTS): sum of monthly rates 24.2 in 2025, peak 33.1 in 2022. UCI absenteeism (one Brazilian company): records over 24 hours are 3.8% of absences but 34.2% of hours lost. Context only; not comparable with IBM's snapshot rate |
+| External context (real data) | U.S. total-nonfarm quits (BLS JOLTS): the 12 monthly quits rates summed to 24.2% in 2025 (peak 33.1% in 2022), an approximation of the annual quits rate, not the official BLS annual figure. UCI absenteeism (one Brazilian company): records over 24 hours are 3.8% of absences but 34.2% of hours lost. Context only; not comparable with IBM's snapshot rate |
 
 ## Architecture
 
@@ -43,7 +43,7 @@ Where does attrition concentrate, which factors are associated with it, and what
 | Analytics and ML | SQL (20 named analytics and validation queries, plus 8 for external benchmarks), pandas, scikit-learn, LightGBM, executed Jupyter notebooks |
 | BI | Power BI project (PBIP: TMDL model with 27 measures, PBIR report with 6 pages) |
 | App | Streamlit (8 modules) with Plotly |
-| AI assistant | Rule-based planner over whitelisted, read-only tools with guardrails and numeric validation; method and policy questions are answered from project documents with citations (hybrid BM25 + TF-IDF retrieval). An optional LLM planner exists, governed by a call budget and identifier guard, but is **off by default** and has only been tested with mocks |
+| AI assistant | Rule-based planner over whitelisted, read-only tools with guardrails and numeric validation; method and policy questions are answered by quoting project documents with citations (extractive hybrid BM25 + TF-IDF retrieval; no LLM generates the text). An optional LLM planner exists, governed by a call budget and identifier guard, but is **off by default** and has only been tested with mocks |
 | Cloud (starter) | Microsoft Fabric PySpark notebooks; local Spark run matches DuckDB exactly (7/7 tables). Not yet run in Fabric |
 | External benchmarks | Separate `benchmark` schema: UCI Absenteeism (minimised) and BLS JOLTS (7 series); 14 checks; no IBM keys; never a model input |
 | Quality | pytest, GitHub Actions on Ubuntu and Windows, drift monitor, model registry |
@@ -78,13 +78,13 @@ Windows notes: `10_Documentation/Windows_Setup_and_Run_Guide.md`. Power BI: open
 | `09_Governance`, `10_Documentation` | Governance framework, data-quality report, ML evaluation, architecture review, guides |
 | `11_Presentation`, `12_Final_Submission` | Final deck (PPTX and PDF), demonstration guide, viva question bank, two-page executive summary, submission package builder |
 | `app`, `src/talentiq`, `tests` | Streamlit app, reusable package, test suite |
-| `fabric`, `mlops`, `rag`, `deploy` | Fabric notebooks, monitoring, retrieval starter, deployment notes |
+| `fabric`, `mlops`, `rag`, `deploy` | Fabric notebooks, monitoring, document retrieval (extractive), deployment notes |
 
 ## Status and limitations (v1.2.0)
 
 The core implementation is **frozen** (`00_Project_Management/Handover/FINAL_HANDOVER.md`). Implementation status is kept in one file, `00_Project_Management/integration_status.json`, which the deck and executive summary read, and in `00_Project_Management/TalentIQ_Compliance_Tracker.xlsx`.
 
-**Verified** (executed, with evidence): ingestion and warehouse, 28 data-quality checks, SQL analytics, notebooks, attrition model and risk bands, fairness audit, synthetic training demo, external benchmarks, grounded insights, Power BI (opened, refreshed and exported in Desktop; 11/11 values match SQL), Streamlit app and rule-based assistant, document retrieval with citations, drift monitoring, pip-audit, CI on Ubuntu and Windows, clean-clone reproducibility, public deployment.
+**Verified** (executed, with evidence): ingestion and warehouse, 28 data-quality checks, SQL analytics, notebooks, attrition model and risk bands, fairness audit, synthetic training demo, external benchmarks, grounded insights, Power BI (opened, refreshed and exported in Desktop; 11/11 values match SQL), Streamlit app and rule-based assistant, extractive document retrieval with citations, drift monitoring, pip-audit, CI on Ubuntu and Windows, clean-clone reproducibility, public deployment.
 
 **Live app:** https://talentiq-capstone.streamlit.app (Streamlit Community Cloud, free tier, no secrets; the assistant is rule-based there). Free apps sleep when idle and take a minute to wake.
 

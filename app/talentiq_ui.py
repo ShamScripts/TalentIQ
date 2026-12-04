@@ -138,7 +138,7 @@ def render_benchmark_panel():
         st.caption(status.get("comparability_caveat", "Context only; never joined to employee records or used in the model."))
         f = status.get("facts", {})
         if "us_quits_latest" in f:
-            st.markdown(f"- U.S. total-nonfarm quits, sum of monthly rates, {f['us_quits_latest_year']}: **{f['us_quits_latest']}** (BLS JOLTS)")
+            st.markdown(f"- U.S. total-nonfarm quits, sum of monthly rates, {f['us_quits_latest_year']}: **{f['us_quits_latest']}%** (BLS JOLTS; approximates the annual quits rate)")
         if "uci_long_absence_pct_hours" in f:
             st.markdown(f"- Share of absence hours from absences over 24 hours: **{f['uci_long_absence_pct_hours']}%** (UCI, one Brazilian company, 2007-2010)")
         for b in status.get("benchmarks", []):
