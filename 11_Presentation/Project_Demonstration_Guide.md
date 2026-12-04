@@ -54,11 +54,12 @@ Optional, only if verified by the day (30 s, Shambhavi): the Fabric workspace li
 
 ## 3a. Offline fallbacks (no internet needed)
 
-Everything in the live demonstration runs locally: the app serves on `localhost`, Power BI reads local Gold files, and the assistant is rule-based with no network calls. Internet is needed only for the GitHub Actions page and a deployed app (if any).
+Everything in the live demonstration runs locally: the app serves on `localhost`, Power BI reads local Gold files, and the assistant is rule-based with no network calls. Internet is needed only for the GitHub Actions page and the hosted app (https://talentiq-capstone.streamlit.app).
 
 | Level | When to use | What to show |
 |---|---|---|
 | 1. Live, local | Default | `streamlit run app/TalentIQ.py` and Power BI Desktop, both started **before** the session |
+| 1b. Live app, hosted | Presenting laptop cannot run Python, internet available | https://talentiq-capstone.streamlit.app (open it 5 minutes early to wake it) |
 | 2. Live app, no Power BI | Power BI fails to open or refresh | Power BI exported PDF (`07_PowerBI/exports/TalentIQ_report_verified.pdf`), then the Streamlit app |
 | 3. Static, no live software | Laptop or projector problem | Presentation PDF on a USB drive and in email; app screenshots `13_Portfolio/screenshots/app/` (8 pages, benchmark panel, cited assistant answer); Power BI page PNGs `07_PowerBI/exports/` |
 | 4. Paper | Total failure | Printed 2-page executive summary; speak to slides 4, 11, 15, 17 |

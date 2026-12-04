@@ -1,6 +1,6 @@
 # TalentIQ | Speaker script and quick viva revision
 
-**Slide-by-slide speaking points are in each slide's speaker notes** (`TalentIQ_Final_Presentation.pptx`). The slide allocation, storyline and live demo sequence are in `Project_Demonstration_Guide.md`; the full question bank (55 questions with sources) is `Viva_Question_Bank.md`. This file keeps a short list for last-minute revision.
+**Slide-by-slide speaking points are in each slide's speaker notes** (`TalentIQ_Final_Presentation.pptx`). The slide allocation, storyline and live demo sequence are in `Project_Demonstration_Guide.md`; the full question bank (58 questions with sources) is `Viva_Question_Bank.md`. This file keeps a short list for last-minute revision.
 
 ## Viva questions and honest answers
 
@@ -39,3 +39,7 @@
 24. *What would you do with real data?* Fresh privacy, legal and fairness assessment, employee consultation, dated data, temporal validation and monitoring before any use.
 25. *What did each of you contribute?* Answer only from `Contribution_Register.xlsx`, which records who built and who validated each workstream, with dates and evidence. Be explicit that implementation was AI-assisted, as the programme permits.
 26. *Your team grew from two to three members. How did you divide the work?* Answer from the contribution register; do not claim work that is not recorded there.
+27. *Is the app live?* Yes: https://talentiq-capstone.streamlit.app on Streamlit Community Cloud's free tier, with no secrets, so the assistant there is rule-based and cannot call a paid API. It may need a minute to wake. The local run is the fallback.
+28. *How good is the assistant on unseen questions?* Quote the original unseen evaluation: 8/15 and 9/13 on the first run. The later 42/42, 15/15 and 13/13 are post-fix regression results, not unseen performance.
+29. *Why does HR show 19.0% and not 19.1%?* 12 of 63 = 19.048%. Every surface now rounds once from the exact count (half away from zero, as Power BI does); an earlier double rounding (19.05 to 19.1) was found and fixed in the final audit.
+
