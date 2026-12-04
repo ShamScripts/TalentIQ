@@ -1,0 +1,271 @@
+{
+  "k": 3,
+  "questions": 20,
+  "hits": 17,
+  "recall_at_k": 0.85,
+  "note": "Unseen hold-out; recorded 4 Dec 2026: hybrid 17/20, previous TF-IDF retriever 16/20.",
+  "results": [
+    {
+      "question": "Why can we not report a yearly turnover figure for this company?",
+      "acceptable": [
+        "10_Documentation/01_Problem_Statement.md",
+        "10_Documentation/02_Data_Quality_Report.md",
+        "README.md"
+      ],
+      "retrieved": [
+        "08_AI_Insights/AI_Insights_Report.md",
+        "08_AI_Insights/AI_Insights_Report.md",
+        "10_Documentation/01_Problem_Statement.md"
+      ],
+      "hit": true
+    },
+    {
+      "question": "Which three pay rate columns were left out and why?",
+      "acceptable": [
+        "10_Documentation/02_Data_Quality_Report.md",
+        "10_Documentation/03_Data_Model.md"
+      ],
+      "retrieved": [
+        "08_AI_Insights/AI_Insights_Report.md",
+        "08_AI_Insights/AI_Insights_Report.md",
+        "10_Documentation/01_Problem_Statement.md"
+      ],
+      "hit": false
+    },
+    {
+      "question": "What happens to the pipeline if someone edits the raw CSV file?",
+      "acceptable": [
+        "10_Documentation/02_Data_Quality_Report.md",
+        "09_Governance/Data_Licence_and_Provenance.md",
+        "09_Governance/lineage.md",
+        "10_Documentation/07_Technical_Audit.md"
+      ],
+      "retrieved": [
+        "10_Documentation/Windows_Setup_and_Run_Guide.md",
+        "10_Documentation/10_Technical_Architecture_Review.md",
+        "10_Documentation/Windows_Setup_and_Run_Guide.md"
+      ],
+      "hit": false
+    },
+    {
+      "question": "Is it allowed to use the risk score when deciding who gets fired?",
+      "acceptable": [
+        "09_Governance/Governance_Framework.md",
+        "09_Governance/Model_Card.md"
+      ],
+      "retrieved": [
+        "08_AI_Insights/AI_Insights_Report.md",
+        "09_Governance/Governance_Framework.md",
+        "10_Documentation/02_Data_Quality_Report.md"
+      ],
+      "hit": true
+    },
+    {
+      "question": "How many older employees who left did the classifier miss?",
+      "acceptable": [
+        "10_Documentation/04_ML_Evaluation_Report.md",
+        "09_Governance/Model_Card.md"
+      ],
+      "retrieved": [
+        "10_Documentation/04_ML_Evaluation_Report.md",
+        "07_PowerBI/POWERBI_GUIDE.md",
+        "08_AI_Insights/AI_Insights_Report.md"
+      ],
+      "hit": true
+    },
+    {
+      "question": "Which decision cut-off was used for flagging people and how was it picked?",
+      "acceptable": [
+        "10_Documentation/04_ML_Evaluation_Report.md",
+        "09_Governance/Model_Card.md"
+      ],
+      "retrieved": [
+        "10_Documentation/04_ML_Evaluation_Report.md",
+        "10_Documentation/07_Technical_Audit.md",
+        "README.md"
+      ],
+      "hit": true
+    },
+    {
+      "question": "Did random forest or gradient boosting do better than logistic regression?",
+      "acceptable": [
+        "10_Documentation/04_ML_Evaluation_Report.md"
+      ],
+      "retrieved": [
+        "10_Documentation/04_ML_Evaluation_Report.md",
+        "README.md",
+        "10_Documentation/01_Problem_Statement.md"
+      ],
+      "hit": true
+    },
+    {
+      "question": "Are the learning gain numbers real observations?",
+      "acceptable": [
+        "10_Documentation/06_Training_Effectiveness_Demo.md",
+        "README.md"
+      ],
+      "retrieved": [
+        "10_Documentation/06_Training_Effectiveness_Demo.md",
+        "10_Documentation/01_Problem_Statement.md",
+        "10_Documentation/06_Training_Effectiveness_Demo.md"
+      ],
+      "hit": true
+    },
+    {
+      "question": "What fields were removed from the Brazilian absence records for privacy?",
+      "acceptable": [
+        "10_Documentation/12_External_Benchmarks.md"
+      ],
+      "retrieved": [
+        "10_Documentation/12_External_Benchmarks.md",
+        "10_Documentation/12_External_Benchmarks.md",
+        "10_Documentation/02_Data_Quality_Report.md"
+      ],
+      "hit": true
+    },
+    {
+      "question": "Can the US quit rates be compared directly with the IBM 16.1 percent?",
+      "acceptable": [
+        "10_Documentation/12_External_Benchmarks.md",
+        "README.md"
+      ],
+      "retrieved": [
+        "10_Documentation/11_Dataset_Evaluation_and_Integration_Plan.md",
+        "README.md",
+        "10_Documentation/12_External_Benchmarks.md"
+      ],
+      "hit": true
+    },
+    {
+      "question": "Why is there no calendar or date table in the warehouse?",
+      "acceptable": [
+        "10_Documentation/03_Data_Model.md",
+        "10_Documentation/10_Technical_Architecture_Review.md",
+        "10_Documentation/02_Data_Quality_Report.md"
+      ],
+      "retrieved": [
+        "10_Documentation/10_Technical_Architecture_Review.md",
+        "08_AI_Insights/AI_Insights_Report.md",
+        "10_Documentation/02_Data_Quality_Report.md"
+      ],
+      "hit": true
+    },
+    {
+      "question": "What should HR do first for new joiners who are working overtime?",
+      "acceptable": [
+        "10_Documentation/05_Business_Recommendations_and_Roadmap.md",
+        "08_AI_Insights/AI_Insights_Report.md"
+      ],
+      "retrieved": [
+        "08_AI_Insights/AI_Insights_Report.md",
+        "08_AI_Insights/AI_Insights_Report.md",
+        "10_Documentation/05_Business_Recommendations_and_Roadmap.md"
+      ],
+      "hit": true
+    },
+    {
+      "question": "Does the chatbot use a large language model to answer?",
+      "acceptable": [
+        "10_Documentation/08_AI_Assistant_Report.md",
+        "README.md",
+        "10_Documentation/09_Application_Guide.md"
+      ],
+      "retrieved": [
+        "09_Governance/Governance_Framework.md",
+        "10_Documentation/04_ML_Evaluation_Report.md",
+        "10_Documentation/08_AI_Assistant_Report.md"
+      ],
+      "hit": true
+    },
+    {
+      "question": "How did the assistant score on questions it had never seen?",
+      "acceptable": [
+        "10_Documentation/08_AI_Assistant_Report.md",
+        "README.md"
+      ],
+      "retrieved": [
+        "10_Documentation/08_AI_Assistant_Report.md",
+        "10_Documentation/04_ML_Evaluation_Report.md",
+        "10_Documentation/07_Technical_Audit.md"
+      ],
+      "hit": true
+    },
+    {
+      "question": "Why was a vector database or MLflow not added?",
+      "acceptable": [
+        "10_Documentation/10_Technical_Architecture_Review.md"
+      ],
+      "retrieved": [
+        "10_Documentation/10_Technical_Architecture_Review.md",
+        "10_Documentation/10_Technical_Architecture_Review.md",
+        "10_Documentation/10_Technical_Architecture_Review.md"
+      ],
+      "hit": true
+    },
+    {
+      "question": "Why was the HRDataset from Kaggle rejected?",
+      "acceptable": [
+        "10_Documentation/11_Dataset_Evaluation_and_Integration_Plan.md",
+        "09_Governance/Data_Licence_and_Provenance.md"
+      ],
+      "retrieved": [
+        "09_Governance/Data_Licence_and_Provenance.md",
+        "10_Documentation/11_Dataset_Evaluation_and_Integration_Plan.md",
+        "09_Governance/Data_Licence_and_Provenance.md"
+      ],
+      "hit": true
+    },
+    {
+      "question": "What should I set the DataFolder parameter to?",
+      "acceptable": [
+        "07_PowerBI/POWERBI_GUIDE.md",
+        "README.md",
+        "10_Documentation/Windows_Setup_and_Run_Guide.md"
+      ],
+      "retrieved": [
+        "README.md",
+        "10_Documentation/10_Technical_Architecture_Review.md",
+        "10_Documentation/Windows_Setup_and_Run_Guide.md"
+      ],
+      "hit": true
+    },
+    {
+      "question": "PowerShell says running scripts is disabled when I activate the venv, what do I do?",
+      "acceptable": [
+        "10_Documentation/Windows_Setup_and_Run_Guide.md"
+      ],
+      "retrieved": [
+        "10_Documentation/Windows_Setup_and_Run_Guide.md",
+        "README.md",
+        "10_Documentation/Windows_Setup_and_Run_Guide.md"
+      ],
+      "hit": true
+    },
+    {
+      "question": "How does a field travel from the source file into a dashboard measure?",
+      "acceptable": [
+        "09_Governance/lineage.md",
+        "10_Documentation/03_Data_Model.md"
+      ],
+      "retrieved": [
+        "README.md",
+        "10_Documentation/12_External_Benchmarks.md",
+        "09_Governance/Model_Card.md"
+      ],
+      "hit": false
+    },
+    {
+      "question": "Under which licence can the IBM employee file be shared?",
+      "acceptable": [
+        "09_Governance/Data_Licence_and_Provenance.md",
+        "README.md"
+      ],
+      "retrieved": [
+        "09_Governance/Data_Licence_and_Provenance.md",
+        "README.md",
+        "10_Documentation/11_Dataset_Evaluation_and_Integration_Plan.md"
+      ],
+      "hit": true
+    }
+  ]
+}

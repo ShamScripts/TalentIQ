@@ -1,0 +1,4 @@
+{
+  "psi_monitor_threshold": 0.10,
+  "psi_alert_threshold": 0.25
+}

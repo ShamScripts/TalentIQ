@@ -96,3 +96,68 @@ def test_public_repo_has_no_personal_paths_emails_or_workspace_links():
             if (pat.search(line) or bad_email) and "re.compile" not in line:
                 hits.append(f"{f}:{i}: {line.strip()[:120]}")
     assert not hits, "\n".join(hits[:20])
+
+
+def test_rag_v2_recall_and_search_docs_tool():
+    from talentiq import rag, assistant
+    res = rag.evaluate(k=3)
+    assert res["questions"] >= 20
+    assert res["recall_at_k"] >= 0.9
+    tool_res = assistant.tool_search_docs("What uses of risk scores are prohibited?")
+    assert tool_res.tool == "search_docs"
+    assert len(tool_res.data) >= 1 and "citation" in tool_res.data.columns
+    ans = assistant.default_assistant().ask("What uses of risk scores are prohibited?")
+    assert ans.status == "answered" and "Sources:" in ans.text and "Governance_Framework" in ans.text
+
+
+def test_mlops_monitor_has_summary_and_thresholds():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("monitor", ROOT / "mlops/monitor.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    rep = mod.run()
+    assert rep["integrity_ok"] is True
+    assert rep["alert_summary"]["overall_status"] == "OK"
+    assert rep["thresholds"]["investigate"] == 0.25
+
+
+def test_benchmark_status_helper():
+    from talentiq import data
+    st = data.benchmark_status()
+    assert st is not None, "benchmark status file missing: the panel would never render"
+    assert st["status"] == "available" and len(st["benchmarks"]) == 2
+    assert "never joined" in st["comparability_caveat"] and st["facts"]["us_quits_latest"] > 0
+
+
+def test_rag_unseen_holdout_recall():
+    """Unseen hold-out (rag/unseen_eval.py): recorded 17/20 on 4 Dec 2026. Guard against regressions only."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("unseen_eval", ROOT / "rag/unseen_eval.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    res = mod.evaluate(k=3)
+    assert res["questions"] == 20 and res["recall_at_k"] >= 0.85
+
+
+def test_llm_planner_is_governed_by_budget_and_identifier_guard():
+    """Both LLM code paths share one governance layer; no network: the client is a fake."""
+    from types import SimpleNamespace
+    from talentiq import assistant
+    from talentiq.llm import LLMClient, LLMConfig
+
+    class Fake:
+        def __init__(self):
+            self.messages = self; self.n = 0
+        def create(self, **kw):
+            self.n += 1
+            return SimpleNamespace(content=[SimpleNamespace(type="text", text="no tools")])
+
+    fake = Fake()
+    planner = assistant.LLMPlanner(client=fake, governor=LLMClient(LLMConfig(enabled=True, provider="anthropic", max_calls=1)))
+    planner.answer("Attrition by department?")              # uses the single allowed call
+    blocked = planner.answer("Attrition by department?")
+    assert fake.n == 1 and blocked.status == "error" and "budget" in blocked.text
+    planner2 = assistant.LLMPlanner(client=fake, governor=LLMClient(LLMConfig(enabled=True, provider="anthropic", max_calls=5)))
+    fake.n = 0
+    out = planner2.answer("List attrition for EmployeeNumber 1042")
+    assert out.status == "error" and "identifier" in out.text and fake.n == 0   # blocked before any call

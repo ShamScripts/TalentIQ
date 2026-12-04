@@ -7,6 +7,7 @@ Writes mlops/monitoring_report.json; exit code 1 if integrity fails or any featu
 Status: starter. Handover tasks: scheduled runs, alerting, performance monitoring once outcomes arrive, retraining policy."""
 from __future__ import annotations
 
+from datetime import datetime, timezone
 import hashlib
 import json
 import sys
@@ -37,7 +38,17 @@ def psi_categorical(ref: pd.Series, cur: pd.Series) -> float:
     return float(np.sum((c - r) * np.log(c / r)))
 
 
+def load_config() -> dict:
+    cfg_path = ROOT / "mlops/monitor_config.json"
+    if cfg_path.exists():
+        return json.loads(cfg_path.read_text(encoding="utf-8"))
+    return {"psi_monitor_threshold": 0.10, "psi_alert_threshold": 0.25}
+
+
 def run(batch: pd.DataFrame | None = None) -> dict:
+    cfg = load_config()
+    mon_t = float(cfg.get("psi_monitor_threshold", 0.10))
+    alt_t = float(cfg.get("psi_alert_threshold", 0.25))
     ref = pd.read_parquet(ROOT / "data/silver/employee_model_base.parquet")
     cur = ref if batch is None else batch
     reg = json.loads((ROOT / "06_Machine_Learning/artifacts/model_registry.json").read_text(encoding="utf-8"))
@@ -45,9 +56,27 @@ def run(batch: pd.DataFrame | None = None) -> dict:
     rows = [{"feature": f, "type": "numeric", "psi": round(psi_numeric(ref[f], cur[f]), 4)} for f in NUM] + \
            [{"feature": f, "type": "categorical", "psi": round(psi_categorical(ref[f], cur[f]), 4)} for f in CAT]
     for r in rows:
-        r["status"] = "investigate" if r["psi"] > 0.25 else "monitor" if r["psi"] > 0.10 else "stable"
-    report = {"model_version": reg["model_version"], "integrity_ok": art == reg["artifact_sha256"], "batch_rows": int(len(cur)),
-              "features": rows, "alerts": [r["feature"] for r in rows if r["status"] == "investigate"]}
+        r["status"] = "investigate" if r["psi"] > alt_t else "monitor" if r["psi"] > mon_t else "stable"
+    integrity_ok = art == reg["artifact_sha256"]
+    alerts = [r["feature"] for r in rows if r["status"] == "investigate"]
+    monitors = [r["feature"] for r in rows if r["status"] == "monitor"]
+    overall_status = "ALERT" if (not integrity_ok or alerts) else ("WARN" if monitors else "OK")
+    report = {
+        "timestamp_utc": datetime.now(timezone.utc).isoformat(),
+        "model_version": reg["model_version"],
+        "integrity_ok": integrity_ok,
+        "batch_rows": int(len(cur)),
+        "thresholds": {"monitor": mon_t, "investigate": alt_t},
+        "alert_summary": {
+            "overall_status": overall_status,
+            "total_features": len(rows),
+            "stable": sum(1 for r in rows if r["status"] == "stable"),
+            "monitor": len(monitors),
+            "investigate": len(alerts),
+        },
+        "features": rows,
+        "alerts": alerts,
+    }
     (ROOT / "mlops/monitoring_report.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
     return report
 
