@@ -65,10 +65,14 @@ def main():
     readme = ["# TalentIQ: Techoholic Capstone submission (Project 9)", "", f"Team: {names}.", "",
               "Data: IBM HR Analytics Employee Attrition & Performance (fictional; ODbL 1.0 / DbCL 1.0). A separate, clearly labelled synthetic module demonstrates training effectiveness.",
               "External context (separate, never joined to employees or used by the model): UCI Absenteeism at Work (CC BY 4.0, minimised) and BLS JOLTS (public domain). Full attribution: `DATA_SOURCES.md`.",
-              "Full reproducible source: https://github.com/ShamScripts/TalentIQ (`python run_all.py`; CI on Ubuntu and Windows).", "", "## Deliverables and verification status", "",
+              "Full reproducible source: https://github.com/ShamScripts/TalentIQ (`python run_all.py`; CI on Ubuntu and Windows).", "", "Brief compliance, bonus-feature evidence, deployment review and contribution register: `00_Brief_Compliance_and_Bonus/`.", "", "## Deliverables and verification status", "",
               man.to_markdown(index=False), "", "Statuses are copied from `00_Project_Management/TalentIQ_Compliance_Tracker.xlsx`; nothing is marked verified without executed evidence."]
     (OUT / "README_SUBMISSION.md").write_text("\n".join(readme), encoding="utf-8")
     shutil.copy2(ROOT / "DATA_SOURCES.md", OUT / "DATA_SOURCES.md")
+    bonus = OUT / "00_Brief_Compliance_and_Bonus"; bonus.mkdir()
+    for f in ["12_Final_Submission/Brief_Compliance_and_Bonus_Matrix.md", "deploy/DEPLOYMENT_REVIEW.md", "00_Project_Management/Contribution_Register.xlsx"]:
+        if (ROOT / f).exists():
+            shutil.copy2(ROOT / f, bonus / Path(f).name)
     man.to_csv(OUT / "submission_manifest.csv", index=False)
     z = shutil.make_archive(str(ROOT / "12_Final_Submission/TalentIQ_Submission"), "zip", OUT.parent, OUT.name)
     print(man[["Folder", "Status"]].to_string(index=False)); print("zip:", z)

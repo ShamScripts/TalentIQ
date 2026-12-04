@@ -1,4 +1,23 @@
-# TalentIQ STATUS | Checkpoint 8: Power BI merged, 13/13 mandatory deliverables verified | 4 Dec 2026
+# TalentIQ STATUS | Checkpoint 10: final consistency audit and clean-clone test | 5 Dec 2026
+
+| Item | Result |
+|---|---|
+| Clean-clone reproducibility (Linux) | Fresh clone of `main`, fresh virtual environment: ALL STEPS OK in 51 s; 71 passed; 29/29 SQL outputs, model metrics, risk scores, insights and retrieval results identical to the committed files (only run timings differ). App starts from the repository alone: 8/8 pages, no errors |
+| Consistency audit | Test count now read live from pytest (summary said 66); screenshots recaptured from v1.2.0 (sidebar showed v1.1); "cannot disagree" claims replaced with "figures reconcile" plus the 11/11 Power BI check; headline numbers in README, deck, summary, viva bank and demo guide traced to pipeline outputs (no mismatches found) |
+| Power BI | `TalentIQ.pbip` canonical; `TalentIQ_verified.pbip` is content-identical (same visuals, pages, theme, model) and is kept in the repository but left out of the package. Only data path is the `DataFolder` parameter (default `C:\TalentIQ\data\gold\`); guide explains how to change it |
+| Brief compliance | 13/13 checklist items mapped and verified; Brief 9 tasks, KPIs, clues and bonus items in `12_Final_Submission/Brief_Compliance_and_Bonus_Matrix.md` |
+| Deployment | Review passed (`deploy/DEPLOYMENT_REVIEW.md`); not deployed, awaiting team approval |
+| Still open | Windows laptop build and live Ollama evaluation (script ready: `tools/laptop_final_checks.ps1`); Fabric cloud run (bonus, needs sign-in); Siddhi's own perspective wording; registration confirmation; members' validation entries in the contribution register; rehearsal; v1.2.0 tag |
+
+---
+
+## Checkpoint 9: Siddhi's enhancements integrated (PR #2) | 4 Dec 2026
+
+- **Merged:** Siddhi's commit e5c5b25 (hybrid BM25 + TF-IDF retrieval, search_docs tool, drift-monitor configuration, benchmark panel), preserved with her authorship. Integration fixes recorded separately as Shambhavi's AI-assisted work (register W24, W25).
+- **Verified:** retrieval recall@3 19/20 on the development set (reproduced) and 17/20 (0.85) on 20 unseen questions; assistant bank 42/42 and hold-outs unchanged; full pipeline ALL STEPS OK, 71 tests; CI green on Ubuntu and Windows with pip-audit (no known vulnerabilities).
+- **Not verified:** live LLM (Ollama download blocked in the build environment; paid API not approved); Windows laptop build (CI evidence only, G09 partial); Streamlit deployment (not done, needs approval); Fabric cloud run (bonus).
+
+## Checkpoint 8: Power BI merged, 13/13 mandatory deliverables verified | 4 Dec 2026
 
 | Item | Result |
 |---|---|
@@ -12,12 +31,6 @@
 | Still open | Siddhi S0 and enhancements (nothing pushed); Fabric (bonus, needs sign-in); registration confirmation; members' own register rows; rehearsal; v1.2.0 tag |
 
 ---
-
-## Checkpoint 9: Siddhi's enhancements integrated (PR #2) | 4 Dec 2026
-
-- **Merged:** Siddhi's commit e5c5b25 (hybrid BM25 + TF-IDF retrieval, search_docs tool, drift-monitor configuration, benchmark panel), preserved with her authorship. Integration fixes recorded separately as Shambhavi's AI-assisted work (register W24, W25).
-- **Verified:** retrieval recall@3 19/20 on the development set (reproduced) and 17/20 (0.85) on 20 unseen questions; assistant bank 42/42 and hold-outs unchanged; full pipeline ALL STEPS OK, 71 tests; CI green on Ubuntu and Windows with pip-audit (no known vulnerabilities).
-- **Not verified:** live LLM (Ollama download blocked in the build environment; paid API not approved); Windows laptop build (CI evidence only, G09 partial); Streamlit deployment (not done, needs approval); Fabric cloud run (bonus).
 
 ## Checkpoint 7: final presentation and summary prepared | 4 Dec 2026
 

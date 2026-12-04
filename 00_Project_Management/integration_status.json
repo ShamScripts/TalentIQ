@@ -1,6 +1,6 @@
 {
   "_comment": "Single source of implementation status for the deck, executive summary and README. Update only after independent verification. Power BI status is read from 07_PowerBI/verification.json, not from here.",
-  "updated": "2026-12-04",
+  "updated": "2026-12-05",
   "fabric": {
     "status": "local_verified",
     "text": "Spark notebooks reproduce the Gold tables exactly when run locally (7/7 tables); workspace and Lakehouse exist; the cloud run is a bonus still in progress (trial Spark capacity limits).",
@@ -23,5 +23,17 @@
     "status": "ci_only",
     "text": "Windows build evidenced on GitHub Actions (Windows Server 2025): ALL STEPS OK, 71 tests. A run on a team member's Windows laptop is pending."
   },
-  "registration_confirmed": false
+  "registration_confirmed": false,
+  "live_llm": {
+    "status": "pending_laptop",
+    "text": "Live LLM-planner evaluation with a free local Ollama model is scripted (tools/ollama_eval.py) but not yet run; the LLM paths are tested with mocks only."
+  },
+  "streamlit_deploy": {
+    "status": "reviewed_not_deployed",
+    "text": "Deployment review passed (deploy/DEPLOYMENT_REVIEW.md: clean-clone boot, 391 MB, no secrets, free tier); not deployed pending team approval."
+  },
+  "clean_clone": {
+    "status": "verified",
+    "text": "5 Dec: fresh clone, fresh environment, ALL STEPS OK in 51 s, 71 tests; all 29 SQL outputs, model metrics, risk scores and insights identical to the committed files (only run timings differ)."
+  }
 }

@@ -1,4 +1,4 @@
-# TalentIQ: project demonstration guide (final, 4 Dec 2026)
+# TalentIQ: project demonstration guide (final, 5 Dec 2026)
 
 TalentIQ is presented as **one workforce intelligence platform** in four acts: why it exists, the trusted foundation, what it reveals, and how it turns insight into supportive action. Every view (dashboard, app, assistant) reads the same governed warehouse.
 
@@ -48,9 +48,27 @@ The presenter allocation is **provisional**: each member presents only work they
 | 5 | 3:30-4:20 | Siddhi | Streamlit assistant: one metric question, one cited documentation answer, one refused question; then the benchmark panel on the overview page | Answers only through guarded tools; rule-based | Slide 17 |
 | 6 | 4:20-5:00 | Shambhavi | `08_AI_Insights/AI_Insights_Report.md`: one grounded insight; prohibited uses | Every AI-drafted number is machine-checked | Slide 18 |
 
-Suggested assistant questions (all tested 4 Dec): "What is the attrition rate in Sales?" (20.63%, n = 446), "What uses of risk scores are prohibited?" (cited answer from the governance documents) and "Will a 10% raise reduce attrition?" (refused: causal).
+Suggested assistant questions (tested 5 Dec: Sales from a clean clone, the documentation answer in the screenshot run, the refusal in the evaluation bank): "What is the attrition rate in Sales?" (20.63%, n = 446), "What uses of risk scores are prohibited?" (cited answer from the governance documents) and "Will a 10% raise reduce attrition?" (refused: causal).
 
 Optional, only if verified by the day (30 s, Shambhavi): the Fabric workspace lineage view or the Warehouse row-count query. Present it exactly as `fabric/FABRIC_RUN_LOG.md` records it.
+
+## 3a. Offline fallbacks (no internet needed)
+
+Everything in the live demonstration runs locally: the app serves on `localhost`, Power BI reads local Gold files, and the assistant is rule-based with no network calls. Internet is needed only for the GitHub Actions page and a deployed app (if any).
+
+| Level | When to use | What to show |
+|---|---|---|
+| 1. Live, local | Default | `streamlit run app/TalentIQ.py` and Power BI Desktop, both started **before** the session |
+| 2. Live app, no Power BI | Power BI fails to open or refresh | Power BI exported PDF (`07_PowerBI/exports/TalentIQ_report_verified.pdf`), then the Streamlit app |
+| 3. Static, no live software | Laptop or projector problem | Presentation PDF on a USB drive and in email; app screenshots `13_Portfolio/screenshots/app/` (8 pages, benchmark panel, cited assistant answer); Power BI page PNGs `07_PowerBI/exports/` |
+| 4. Paper | Total failure | Printed 2-page executive summary; speak to slides 4, 11, 15, 17 |
+
+Pre-flight, 30 minutes before (one laptop plus one backup laptop with the same clone):
+- [ ] `python run_all.py` finished with `ALL STEPS OK` on the presenting laptop (or show the saved log).
+- [ ] App open at http://localhost:8501 on the assistant page; the three suggested questions asked once (warms the cache).
+- [ ] Power BI open and refreshed; if the clone is not at `C:\TalentIQ`, set *Transform data > Edit parameters > DataFolder* first.
+- [ ] Presentation PDF, Power BI PDF and screenshots copied to a USB drive.
+- [ ] Notifications off; screen resolution tested on the projector; terminal font enlarged.
 
 ## 4. Questions
 Route each question to its section lead in `Viva_Question_Bank.md` (A and G-governance: Shambhavi; B, C, F: Jessica; D, E, G-app: Siddhi; H: Shambhavi for Fabric, Siddhi for MLOps). If nobody recorded the answer, say "we did not measure that".

@@ -366,10 +366,10 @@ const recs = [["Workload review", "Entry-level staff in years 0-2 on sustained o
 recs.forEach((r, i) => { const x = 0.5 + (i % 2) * 2.7, y = 1.15 + Math.floor(i / 2) * 1.75; card(s, x, y, 2.55, 1.6, HEX.mint);
   txt(s, r[0], { x: x + 0.15, y: y + 0.12, w: 2.25, h: 0.4, fontSize: 14, bold: true, color: HEX.teal, fontFace: "Cambria" });
   txt(s, r[1], { x: x + 0.15, y: y + 0.55, w: 2.25, h: 1.0, fontSize: 11 }); });
-const pending = [!PBI_OK && "Power BI Desktop verification", !FABRIC_OK && "Fabric cloud run (bonus)", !SIDDHI_MERGED && "Team app/AI/MLOps enhancements"].filter(Boolean);
+const pending = [!PBI_OK && "Power BI Desktop verification", !FABRIC_OK && "Fabric cloud run (bonus)", (!ST.live_llm || ST.live_llm.status !== "verified") && "Live LLM planner (mock-tested only)", !SIDDHI_MERGED && "Team app/AI/MLOps enhancements"].filter(Boolean);
 const road = [["Verified in v" + VERSION, "Warehouse, 28 checks, SQL, model, risk bands, insights, app, assistant, benchmarks, CI" + (SIDDHI_MERGED ? ", doc retrieval, drift monitor" : "") + (PBI_OK ? ", Power BI" : "") + (FABRIC_OK ? ", Fabric" : ""), HEX.navy, "FFFFFF", HEX.pale],
               ["Not yet verified", pending.length ? pending.join("; ") : "None", HEX.sand, HEX.orange, HEX.ink],
-              ["Future v2.0", "Dated data, survival analysis, monitoring, intervention evaluation", HEX.tint, HEX.navy, HEX.ink]];
+              ["Future v2.0", "Dated data, survival analysis, monitoring on new data, intervention evaluation", HEX.tint, HEX.navy, HEX.ink]];
 road.forEach((r, i) => { const y = 1.15 + i * 1.18; card(s, 5.95, y, 3.55, 1.05, r[2]);
   txt(s, r[0], { x: 6.1, y: y + 0.08, w: 3.3, h: 0.3, fontSize: 13, bold: true, color: r[3] });
   txt(s, r[1], { x: 6.1, y: y + 0.4, w: 3.3, h: 0.6, fontSize: 11, color: r[4] }); });
