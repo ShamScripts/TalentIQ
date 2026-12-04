@@ -58,9 +58,9 @@
       "expected": "10_Documentation/02_Data_Quality_Report.md",
       "hit": false,
       "top": [
+        "README.md",
         "10_Documentation/07_Technical_Audit.md",
-        "10_Documentation/12_External_Benchmarks.md",
-        "README.md"
+        "10_Documentation/12_External_Benchmarks.md"
       ]
     },
     {

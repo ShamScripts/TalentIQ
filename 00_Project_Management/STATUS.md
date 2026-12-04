@@ -1,4 +1,18 @@
-# TalentIQ STATUS | Checkpoint 6: benchmarks complete, core frozen | 3 Dec 2026, evening Dubai time
+# TalentIQ STATUS | Checkpoint 7: final presentation and summary prepared | 4 Dec 2026
+
+| Item | Result |
+|---|---|
+| Presentation | Rebuilt as one platform story in four acts (20 slides): new platform-overview and three-datasets slides, simplified native architecture, data-flow and star-schema diagrams (detailed versions stay in `03_Data_Modelling/diagrams/`), external-context slide, merged model slide, stronger conclusion. Speaker notes rewritten (no outdated Fabric statements). Validated; all 20 slides visually checked; PPTX and PDF |
+| Executive summary | Exactly 2 pages with about 2 lines of slack: three data sources and their purposes, benchmark findings, verified / not-yet-verified status |
+| Single status source | `00_Project_Management/integration_status.json` drives the deck and summary; Power BI status comes only from `07_PowerBI/verification.json` |
+| Consistency | 16 key figures cross-checked across deck, summary, README, demonstration guide and viva bank: no contradictions; no claim that Power BI or Fabric is verified |
+| Guides | `11_Presentation/Project_Demonstration_Guide.md` (allocation, storyline, 5-minute demo with fallbacks; demo questions tested), viva bank, README final |
+| Build | ALL STEPS OK; 66 passed; submission package builds: 11/13 verified, D10 and D11 wait for Jessica's Power BI work |
+| Team branches | No new commits from Jessica or Siddhi as of this checkpoint |
+
+---
+
+## Checkpoint 6: benchmarks complete, core frozen | 3 Dec 2026, evening Dubai time
 
 ## Done (verified)
 | Item | Result |

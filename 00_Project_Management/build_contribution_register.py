@@ -49,11 +49,11 @@ for wid, name, art in WS:
 reg = pd.DataFrame(rows)
 # Proposed presentation allocation (20 slides). Provisional: to be adjusted to what each member actually built and validated.
 S, J, M = NAMES
-ALLOC = [(1, "Title", S), (2, "Why we chose this project", "All three"), (3, "Business problem", S), (4, "Scope and delivery status", S),
-         (5, "Dataset and provenance", J), (6, "Architecture", J), (7, "Data flow", J), (8, "Data quality", J), (9, "Dimensional model", J),
-         (10, "Tenure and level findings", M), (11, "Workload and role findings", M), (12, "Training effectiveness", S), (13, "ML method", M),
-         (14, "Evaluation", M), (15, "Risk and explainability", M), (16, "Power BI dashboard", J), (17, "AI insights and governance", S),
-         (18, "Web app and AI assistant", M), (19, "Recommendations and roadmap", S), (20, "Conclusion and Q&A", "All three")]
+ALLOC = [(1, "Title", S), (2, "Perspectives and philosophy", "All three"), (3, "Who will leave, and what can prevent it?", S), (4, "TalentIQ at a glance", S),
+         (5, "Three datasets, three purposes", J), (6, "Architecture", J), (7, "Data flow", J), (8, "Data quality", J), (9, "Star schema", J),
+         (10, "First year and entry level", M), (11, "Workload and role", M), (12, "Training effectiveness", S), (13, "External context (benchmarks)", M),
+         (14, "Model and evaluation", M), (15, "Risk bands and fairness", M), (16, "CHRO dashboard (Power BI)", J), (17, "Web app and assistant", M),
+         (18, "Responsible by design (insights, governance)", S), (19, "Recommendations, status and roadmap", S), (20, "Understand, then support", "All three")]
 alloc = pd.DataFrame(ALLOC, columns=["Slide", "Title", "Proposed presenter"])
 alloc["Status"] = "Provisional: confirm against actual contributions"
 note = pd.DataFrame([

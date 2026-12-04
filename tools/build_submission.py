@@ -19,7 +19,7 @@ D = {
     "D08_Python_Notebooks": ["02_Data_Engineering/01_data_engineering.ipynb", "05_EDA/02_eda.ipynb", "06_Machine_Learning/03_ml_attrition_model.ipynb", "06_Machine_Learning/04_fairness_investigation.ipynb"],
     "D09_ML_Evaluation_Report": ["10_Documentation/04_ML_Evaluation_Report.md", "09_Governance/Model_Card.md", "06_Machine_Learning/ml_metrics.json"],
     "D10_Power_BI_Dashboard": ["07_PowerBI/POWERBI_GUIDE.md", "07_PowerBI/TalentIQ_Measures.dax", "07_PowerBI/TalentIQ_Theme.json"],
-    "D11_Final_Presentation": ["11_Presentation/TalentIQ_Final_Presentation.pptx", "11_Presentation/Speaker_Script_and_Viva.md", "11_Presentation/Viva_Question_Bank.md", "11_Presentation/Demo_and_Presenter_Plan.md"],
+    "D11_Final_Presentation": ["11_Presentation/TalentIQ_Final_Presentation.pptx", "11_Presentation/Speaker_Script_and_Viva.md", "11_Presentation/Viva_Question_Bank.md", "11_Presentation/Project_Demonstration_Guide.md", "11_Presentation/TalentIQ_Final_Presentation.pdf"],
     "D12_Executive_Summary": ["12_Final_Submission/TalentIQ_Executive_Summary.pdf", "12_Final_Submission/TalentIQ_Executive_Summary.docx"],
     "D13_Recommendations_and_Roadmap": ["10_Documentation/05_Business_Recommendations_and_Roadmap.md"],
 }
