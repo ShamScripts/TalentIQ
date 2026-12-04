@@ -89,8 +89,8 @@ The core implementation is **frozen** (`00_Project_Management/Handover/FINAL_HAN
 **Live app:** https://talentiq-capstone.streamlit.app (Streamlit Community Cloud, free tier, no secrets; the assistant is rule-based there). Free apps sleep when idle and take a minute to wake.
 
 **Not yet verified:**
-* **Microsoft Fabric (bonus):** Spark notebooks reproduce the Gold tables exactly when run locally (7/7 tables); the run in a Fabric workspace is not yet verified (trial Spark capacity limits; a Spark-free Warehouse fallback is documented in `fabric/FABRIC_RUNBOOK.md`).
-* **Live LLM planner (bonus):** the optional tool-calling LLM planner is tested with mocks only; a free local evaluation with Ollama is scripted (`tools/ollama_eval.py`).
+* **Microsoft Fabric (bonus): verified for the core pipeline.** On 5 Dec the Spark notebooks ran in a Fabric workspace (free trial): Bronze hash-verified, Silver 5/5 checks, Gold KPIs 1,470 / 237 / 16.12% identical to the local warehouse (`fabric/FABRIC_RUN_LOG.md`). Not done in Fabric: SQL-endpoint query, risk, demo and benchmark tables, Power BI on Fabric.
+* **Live LLM planner (bonus): tested, weaker.** Evaluated on a laptop with a free local model (Ollama `qwen2.5:3b`): 52/75 questions, correct tool 41/57, exact expected number 8/22, 8 answers withheld by the numeric guard (`08_AI_Insights/ollama_eval/`). The rule-based planner stays the default.
 * **Windows build:** evidenced on GitHub Actions (Windows Server 2025, `00_Project_Management/evidence/windows_ci/`); a run on a team member's Windows laptop is pending.
 
 **Known limitations:** one fictional snapshot (no annual turnover, no time trends, no exit reasons, no market pay benchmark); findings are associations, not causes; recall is lower for employees aged 50+; the assistant is rule-based; on its original unseen evaluation it scored 8/15 and 9/13 (first run, before fixes); 42/42, 15/15 and 13/13 are post-fix regression results on questions it has since been tuned on; document retrieval recall@3 is 0.85 on 20 unseen questions (0.95 on the development set, which is optimistic). Full list: `00_Project_Management/Handover/DEPENDENCIES_AND_LIMITATIONS.md`.

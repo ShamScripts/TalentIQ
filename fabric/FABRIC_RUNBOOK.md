@@ -23,6 +23,7 @@ Save to `00_Project_Management/evidence/shambhavi/fabric/`:
 Then fill in `fabric/FABRIC_RUN_LOG.md` (date, runtime, the three printed results) and commit both on `feature/shambhavi-core-integration`.
 
 ## If something fails
+- `%run _common` fails with `Not supported language`: delete the markdown cell at the top of the imported `_common` notebook in Fabric, then rerun (seen 5 Dec).
 - `%run _common` not found: import `_common.ipynb` into the same workspace first.
 - Download or file-not-found error: upload the CSV to `Files/raw/emp_attrition.csv` in the attached Lakehouse and rerun.
 - Hash mismatch: re-download the CSV from the repo (raw file, not opened and re-saved in Excel).

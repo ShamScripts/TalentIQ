@@ -54,7 +54,7 @@ RUBRIC = [("R01", "Business Understanding & Problem Definition", 10, "D01, D13",
           ("R09", "Documentation & Governance", 5, "09_Governance; 10_Documentation", V), ("R10", "Final Presentation & Business Recommendations", 10, "D11-D13", P)]
 for rid, name, w, ev, st in RUBRIC:
     M.append((rid, f"Rubric ({w}%)", name, "Evidence: " + ev, ev, "Linked deliverables verified", "", st, ""))
-BON = [("B01", "Microsoft Fabric", "Partial: trial active (BITS account), workspace + Lakehouse created; Spark notebooks pass exact local parity; not yet run in Fabric", "fabric/; Fabric workspace TalentIQ (link shared privately)"),
+BON = [("B01", "Microsoft Fabric", "Verified (core): Spark notebooks nb01-nb03 ran in Fabric on 5 Dec; Gold KPIs identical to local; lineage captured", "fabric/; fabric/FABRIC_RUN_LOG.md"),
        ("B02", "Databricks", "Not pursued", ""),
        ("B03", "Real-time Streaming", "Not pursued", ""),
        ("B04", "RAG", "Partial: retrieval stage verified (extractive hybrid BM25 + TF-IDF answers with citations; recall@3 17/20 on unseen questions); live LLM generation not verified", "src/talentiq/rag.py; rag/"),
@@ -74,7 +74,7 @@ PORT = [
  ("P06", "Model registry / versioning", "06_Machine_Learning/artifacts/model_registry.json", "Generated in run_all", V, ""),
  ("P07", "Unit/integration/negative tests", "tests/", "pytest", V, ""),
  ("P08", "README, case studies, LinkedIn, CV bullets, interview prep, demo storyboard", "13_Portfolio/", "Claims checked against evidence", "In progress", "Publication requires approval"),
- ("P09", "Microsoft Fabric version", "fabric/", "Trial + workspace + Lakehouse created; local Spark parity 7/7", "Partial", "4 Dec: Jessica reports workspace and Lakehouse created, Gold files uploaded, 5 tables loaded, rest blocked by trial Spark capacity (HTTP 430); not yet independently verified. Spark-free Warehouse fallback prepared (fabric/warehouse/). Owner now Shambhavi"),
+ ("P09", "Microsoft Fabric version", "fabric/; fabric/FABRIC_RUN_LOG.md", "5 Dec: nb01-nb03 ran in Fabric (trial, no purchase): Bronze hash verified, Silver 5/5, Gold 1470/237/16.12/2.721 identical to local; lineage captured", "Verified", "Core Bronze-Silver-Gold only; SQL-endpoint query, risk/demo/benchmark tables and Power BI on Fabric not done"),
  ("P11", "Document retrieval (extractive; RAG retrieval stage)", "src/talentiq/rag.py; rag/unseen_eval.py", "Hybrid BM25 + TF-IDF (Siddhi, PR #2): recall@3 19/20 dev, 17/20 (0.85) on unseen questions; cited answers via search_docs", V, "Extractive answers; LLM synthesis not run live"),
  ("P12", "LLM framework", "src/talentiq/llm.py; assistant.LLMPlanner; tools/ollama_eval.py", "Mock tests only; both paths share budget and identifier guard; live Ollama evaluation scripted, not yet run", "Partial", "Ollama blocked in the cloud build environment; laptop run pending; paid API not approved"),
  ("P13", "MLOps monitor", "mlops/monitor.py; mlops/monitor_config.json", "Configurable thresholds and alert summary (Siddhi); integrity OK; injected drift detected (test)", V, "Scheduled workflow exists; no real new batches yet"),

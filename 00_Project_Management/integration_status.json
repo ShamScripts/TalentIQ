@@ -2,8 +2,8 @@
   "_comment": "Single source of implementation status for the deck, executive summary and README. Update only after independent verification. Power BI status is read from 07_PowerBI/verification.json, not from here.",
   "updated": "2026-12-05",
   "fabric": {
-    "status": "local_verified",
-    "text": "Spark notebooks reproduce the Gold tables exactly when run locally (7/7 tables); workspace and Lakehouse exist; the cloud run is a bonus still in progress (trial Spark capacity limits).",
+    "status": "verified",
+    "text": "5 Dec: Spark notebooks nb01-nb03 ran in Microsoft Fabric (free trial, no purchase): Bronze hash-verified, Silver 5/5 checks, Gold KPIs 1470 / 237 / 16.12 / 2.721 identical to local; lineage captured. SQL-endpoint query not verified (metadata sync pending). Risk, demo and benchmark tables not loaded in Fabric.",
     "allowed": [
       "local_verified",
       "partial",
@@ -25,8 +25,8 @@
   },
   "registration_confirmed": false,
   "live_llm": {
-    "status": "pending_laptop",
-    "text": "Live LLM-planner evaluation with a free local Ollama model is scripted (tools/ollama_eval.py) but not yet run; the LLM paths are tested with mocks only."
+    "status": "evaluated",
+    "text": "5 Dec: optional LLM planner evaluated live with a free local model (Ollama qwen2.5:3b, laptop CPU): 52/75 overall; tool choice 41/57; exact expected number 8/22; 8 answers withheld by the numeric guard; refusals 18/18 (input guard, before the model). Weaker than the rule-based planner, which remains the default."
   },
   "streamlit_deploy": {
     "status": "verified",

@@ -45,11 +45,11 @@ Checked against the official capstone brief (Project Brief 9, *Workforce Analyti
 
 | Bonus item | Status | Evidence | Not done / limit |
 |---|---|---|---|
-| Microsoft Fabric | **Partial**: notebooks verified locally (Spark parity 7/7); workspace and Lakehouse created by Jessica | `fabric/FABRIC_RUNBOOK.md`, `fabric/local_parity_results.csv` | Full cloud run not completed (trial capacity limits, HTTP 430) |
+| Microsoft Fabric | **Verified (core pipeline)**: Spark notebooks nb01-nb03 ran in a Fabric workspace on 5 Dec (free trial); Gold KPIs 1,470 / 237 / 16.12% identical to local | `fabric/FABRIC_RUN_LOG.md`; `00_Project_Management/evidence/shambhavi/fabric/` | SQL-endpoint query, risk, demo and benchmark tables and Power BI on Fabric not done |
 | Databricks | Not pursued | | Out of scope |
 | Real-time Streaming | Not pursued | | Snapshot data; no event source |
 | RAG | **Partial**: retrieval stage verified. Extractive hybrid BM25 + TF-IDF retrieval quotes project documents with citations (Siddhi); no LLM generates the answer | `rag/`; recall@3 17/20 on unseen questions (19/20 development) | Live LLM-generated (generative) RAG not verified |
-| Agentic AI | **Partial**: assistant plans and calls whitelisted read-only tools with numeric validation and guardrails. Original unseen evaluation 8/15 and 9/13 (first run); post-fix regression 42/42, 15/15, 13/13 | `src/talentiq/assistant.py`, `08_AI_Insights/assistant_eval_*` | Default planner is rule-based; the LLM tool-use planner is governed and mock-tested; live local test pending (`tools/ollama_eval.py`) |
+| Agentic AI | **Partial**: assistant plans and calls whitelisted read-only tools with numeric validation and guardrails (rule planner: original unseen evaluation 8/15 and 9/13; post-fix regression 42/42, 15/15, 13/13). The LLM tool-calling planner was tested live with a free local model: 52/75, correct tool 41/57 | `src/talentiq/assistant.py`; `08_AI_Insights/assistant_eval_*`; `08_AI_Insights/ollama_eval/` | The live LLM planner is weaker than the rule planner and stays off by default |
 | MLOps | **Verified**: model registry with artefact hash, PSI drift monitor with configurable thresholds, scheduled monitor workflow | `06_Machine_Learning/artifacts/model_registry.json`, `mlops/`, `.github/workflows/model-monitor.yml` | No real new data batches yet; Docker image not built |
 | CI/CD | **Verified**: GitHub Actions on Ubuntu and Windows for every push (full rebuild, 71 tests, pip-audit, secret scan) | `.github/workflows/ci.yml` | No automatic deployment |
 | Data Lineage | **Verified**: table-level lineage, field-level source-to-target mapping, SHA-256 manifests | `09_Governance/lineage.md`, STTM, `_manifest.json` files | |
