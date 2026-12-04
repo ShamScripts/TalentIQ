@@ -1,0 +1,141 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "p3_comp_v08",
+  "position": {
+    "x": 10,
+    "y": 452,
+    "z": 8000,
+    "width": 1040,
+    "height": 260,
+    "tabOrder": 8000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_job_role"
+                    }
+                  },
+                  "Property": "job_role_name"
+                }
+              },
+              "queryRef": "dim_job_role.job_role_name",
+              "nativeQueryRef": "job_role_name"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_workforce_snapshot"
+                    }
+                  },
+                  "Property": "Headcount"
+                }
+              },
+              "queryRef": "fact_workforce_snapshot.Headcount",
+              "nativeQueryRef": "Headcount"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_workforce_snapshot"
+                    }
+                  },
+                  "Property": "Attrition Rate"
+                }
+              },
+              "queryRef": "fact_workforce_snapshot.Attrition Rate",
+              "nativeQueryRef": "Attrition Rate"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_workforce_snapshot"
+                    }
+                  },
+                  "Property": "Median Monthly Income"
+                }
+              },
+              "queryRef": "fact_workforce_snapshot.Median Monthly Income",
+              "nativeQueryRef": "Median Monthly Income"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_workforce_snapshot"
+                    }
+                  },
+                  "Property": "Below Internal Pay Median %"
+                }
+              },
+              "queryRef": "fact_workforce_snapshot.Below Internal Pay Median %",
+              "nativeQueryRef": "Below Internal Pay Median %"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_workforce_snapshot"
+                    }
+                  },
+                  "Property": "Avg Years Since Promotion"
+                }
+              },
+              "queryRef": "fact_workforce_snapshot.Avg Years Since Promotion",
+              "nativeQueryRef": "Avg Years Since Promotion"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Role scorecard: pay and progression'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1B2A41'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

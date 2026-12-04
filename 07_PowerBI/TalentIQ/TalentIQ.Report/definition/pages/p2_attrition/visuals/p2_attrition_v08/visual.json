@@ -1,17 +1,16 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
   "name": "p2_attrition_v08",
   "position": {
     "x": 800,
     "y": 184,
     "z": 8000,
-    "width": 250,
     "height": 300,
+    "width": 250,
     "tabOrder": 8000
   },
   "visual": {
     "visualType": "clusteredColumnChart",
-    "drillFilterOtherVisuals": true,
     "query": {
       "queryState": {
         "Category": {
@@ -28,7 +27,8 @@
                 }
               },
               "queryRef": "dim_work_pattern.business_travel",
-              "nativeQueryRef": "business_travel"
+              "nativeQueryRef": "business_travel",
+              "active": true
             }
           ]
         },
@@ -134,6 +134,39 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "5537470eb9a58ed8a072",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_work_pattern"
+              }
+            },
+            "Property": "business_travel"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "3a5141c1efdffcb9aa30",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_workforce_snapshot"
+              }
+            },
+            "Property": "Attrition Rate"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }

@@ -1,0 +1,201 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "p4_experience_v08",
+  "position": {
+    "x": 540,
+    "y": 184,
+    "z": 8000,
+    "height": 260,
+    "width": 510,
+    "tabOrder": 8000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_job_role"
+                    }
+                  },
+                  "Property": "job_role_name"
+                }
+              },
+              "queryRef": "dim_job_role.job_role_name",
+              "nativeQueryRef": "job_role_name"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_workforce_snapshot"
+                    }
+                  },
+                  "Property": "Avg Satisfaction Index"
+                }
+              },
+              "queryRef": "fact_workforce_snapshot.Avg Satisfaction Index",
+              "nativeQueryRef": "Avg Satisfaction Index"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_workforce_snapshot"
+                    }
+                  },
+                  "Property": "Job Satisfied %"
+                }
+              },
+              "queryRef": "fact_workforce_snapshot.Job Satisfied %",
+              "nativeQueryRef": "Job Satisfied %"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_workforce_snapshot"
+                    }
+                  },
+                  "Property": "Avg Training Sessions"
+                }
+              },
+              "queryRef": "fact_workforce_snapshot.Avg Training Sessions",
+              "nativeQueryRef": "Avg Training Sessions"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_workforce_snapshot"
+                    }
+                  },
+                  "Property": "Attrition Rate"
+                }
+              },
+              "queryRef": "fact_workforce_snapshot.Attrition Rate",
+              "nativeQueryRef": "Attrition Rate"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Experience by role'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1B2A41'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "94e8050183b3b1bcf4c4",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_job_role"
+              }
+            },
+            "Property": "job_role_name"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "e0a8d00dd3b99905c568",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_workforce_snapshot"
+              }
+            },
+            "Property": "Avg Satisfaction Index"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "de3a9d78712c38ac75d0",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_workforce_snapshot"
+              }
+            },
+            "Property": "Job Satisfied %"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "235f175a8b428c043e06",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_workforce_snapshot"
+              }
+            },
+            "Property": "Avg Training Sessions"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "64679d9429beddc764d8",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_workforce_snapshot"
+              }
+            },
+            "Property": "Attrition Rate"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

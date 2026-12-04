@@ -1,17 +1,16 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
   "name": "p5_risk_v10",
   "position": {
     "x": 10,
     "y": 452,
     "z": 10000,
-    "width": 640,
     "height": 260,
+    "width": 640,
     "tabOrder": 10000
   },
   "visual": {
     "visualType": "tableEx",
-    "drillFilterOtherVisuals": true,
     "query": {
       "queryState": {
         "Values": {
@@ -136,6 +135,95 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "921d9daed3673e786375",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_department"
+              }
+            },
+            "Property": "department_name"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "c88b7843d6ab67074cb4",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_job_role"
+              }
+            },
+            "Property": "job_role_name"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "4b104c7da5a8cc308f49",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_retention_risk"
+              }
+            },
+            "Property": "Scored Employees"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "7cdefdc3b91f8f2f577e",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_retention_risk"
+              }
+            },
+            "Property": "High Risk Employees"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "746c5c6cdcbff3be7a37",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_retention_risk"
+              }
+            },
+            "Property": "High Risk %"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "966b0fd1eed9c759e856",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_retention_risk"
+              }
+            },
+            "Property": "Avg Retention Risk"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }

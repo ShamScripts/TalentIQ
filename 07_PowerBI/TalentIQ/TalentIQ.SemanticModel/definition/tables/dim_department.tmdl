@@ -3,8 +3,8 @@ table dim_department
 
 	column department_key
 		dataType: int64
-		formatString: 0
 		isHidden
+		formatString: 0
 		lineageTag: 2417ac3d-172d-5816-96fb-c7cad88f32e9
 		summarizeBy: none
 		sourceColumn: department_key
@@ -28,3 +28,4 @@ table dim_department
 				    Typed = Table.TransformColumnTypes(Promoted, {{"department_key", Int64.Type}, {"department_name", type text}}, "en-US")
 				in
 				    Typed
+

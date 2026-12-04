@@ -1,17 +1,16 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
   "name": "p2_attrition_v10",
   "position": {
     "x": 540,
     "y": 492,
     "z": 10000,
-    "width": 510,
     "height": 220,
+    "width": 510,
     "tabOrder": 10000
   },
   "visual": {
     "visualType": "clusteredColumnChart",
-    "drillFilterOtherVisuals": true,
     "query": {
       "queryState": {
         "Category": {
@@ -28,7 +27,8 @@
                 }
               },
               "queryRef": "dim_employee.age_band",
-              "nativeQueryRef": "age_band"
+              "nativeQueryRef": "age_band",
+              "active": true
             }
           ]
         },
@@ -134,6 +134,39 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "90d666b25473bb55937f",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_employee"
+              }
+            },
+            "Property": "age_band"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "3491d4713adaf605dbff",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_workforce_snapshot"
+              }
+            },
+            "Property": "Attrition Rate"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }
