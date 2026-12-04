@@ -1,5 +1,10 @@
 # Power BI: open, verify and (fallback) rebuild
 
+> **Status (4 Dec 2026): verified in Power BI Desktop by Jessica Thomas** (PR #1, commit `070f9fb`; `verification.json`, exports in `exports/`).
+> The project files in `TalentIQ/` were re-saved by Power BI Desktop and are now the source of truth: `TalentIQ/TalentIQ.pbip` is canonical; `TalentIQ/TalentIQ_verified.pbip` is the same model re-saved under another name.
+> **Do not re-run `build_pbip.py`** unless you intend to discard the Desktop-saved files: it rewrites `TalentIQ/` in the generator's older format and removes `TalentIQ_verified`.
+> A third copy (`TalentIQ.pbix.*`) in Jessica's commit had corrupted files (zero bytes) and was removed from `main` during integration; it remains in the history of commit `070f9fb`.
+
 ## Option A (primary): open the generated project
 1. Requires Power BI Desktop (a recent version that opens PBIP with the PBIR report format; enable *File > Options > Preview features > Power BI Project (.pbip) save option* and *Store reports using enhanced metadata format (PBIR)* if prompted).
 2. Regenerate the project with your local path to the Gold CSVs (note the trailing backslash):

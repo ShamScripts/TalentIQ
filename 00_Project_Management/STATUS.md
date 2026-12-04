@@ -1,4 +1,19 @@
-# TalentIQ STATUS | Checkpoint 7: final presentation and summary prepared | 4 Dec 2026
+# TalentIQ STATUS | Checkpoint 8: Power BI merged, 13/13 mandatory deliverables verified | 4 Dec 2026
+
+| Item | Result |
+|---|---|
+| Jessica's Power BI (PR #1, commit `070f9fb`, author Jessica23) | Reviewed and merged with a merge commit (authorship preserved). Changes confined to `07_PowerBI/`; frozen core untouched; CI green on Ubuntu and Windows; GitGuardian clean |
+| Independent verification | `tools/verify_powerbi_export.py` re-run on her PDF reproduces `verification.json` exactly (11/11 value checks). 12 further dashboard figures checked against the warehouse (overtime share, travel, median income by level, years since promotion, no-training share, age-band attrition, Sales Rep risk): all match. Slicer checks (Sales 20.6%, Overtime 30.5%) are Jessica's Desktop readings and equal SQL |
+| Visual review | 6 consistent pages; governance and synthetic labels present. Cosmetic only: raw field names in slicer headers; right-most columns cut off in three tables (pages 4-6) |
+| Integration fixes | Removed a corrupted third project copy (`TalentIQ.pbix.*`, 7 files of zero bytes) from `main`; it remains in commit `070f9fb`. Power BI guide notes the Desktop-saved project is now the source of truth and `build_pbip.py` must not be re-run |
+| Deck and summary | Regenerated: real Power BI pages on slide 16, "Power BI verified" on slides 4 and 19; summary still exactly 2 pages |
+| Trackers | Mandatory 13/13 verified; readiness gates G01-G08 verified; contribution register W13 records Jessica's work with evidence, validation columns left for members |
+| Build | ALL STEPS OK; 66 passed; submission package builds with no NOT READY line |
+| Still open | Siddhi S0 and enhancements (nothing pushed); Fabric (bonus, needs sign-in); registration confirmation; members' own register rows; rehearsal; v1.2.0 tag |
+
+---
+
+## Checkpoint 7: final presentation and summary prepared | 4 Dec 2026
 
 | Item | Result |
 |---|---|
