@@ -28,8 +28,12 @@ Set-Location $Clone
 $Commit = (git rev-parse --short HEAD)
 
 Write-Host "== 2. Environment"
-$Py = "python"
-& $Py -m venv .venv
+# The pinned requirements need Python 3.12+ (numpy 2.5); prefer 3.13 through the py launcher.
+$venvOk = $false
+foreach ($v in @("-3.13", "-3.12")) {
+  if (Get-Command py -ErrorAction SilentlyContinue) { & py $v -m venv .venv 2>$null; if ($LASTEXITCODE -eq 0) { $venvOk = $true; break } }
+}
+if (-not $venvOk) { Write-Host "Python 3.12 or 3.13 not found. Install it: winget install -e --id Python.Python.3.13"; exit 1 }
 $VPy = Join-Path $Clone ".venv\Scripts\python.exe"
 & $VPy -m pip install --quiet --upgrade pip
 & $VPy -m pip install --quiet -r requirements.txt
