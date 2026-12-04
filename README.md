@@ -84,12 +84,13 @@ Windows notes: `10_Documentation/Windows_Setup_and_Run_Guide.md`. Power BI: open
 
 The core implementation is **frozen** (`00_Project_Management/Handover/FINAL_HANDOVER.md`). Implementation status is kept in one file, `00_Project_Management/integration_status.json`, which the deck and executive summary read, and in `00_Project_Management/TalentIQ_Compliance_Tracker.xlsx`.
 
-**Verified** (executed, with evidence): ingestion and warehouse, 28 data-quality checks, SQL analytics, notebooks, attrition model and risk bands, fairness audit, synthetic training demo, external benchmarks, grounded insights, Streamlit app and rule-based assistant, document retrieval with citations, drift monitoring, pip-audit, CI on Ubuntu and Windows.
+**Verified** (executed, with evidence): ingestion and warehouse, 28 data-quality checks, SQL analytics, notebooks, attrition model and risk bands, fairness audit, synthetic training demo, external benchmarks, grounded insights, Power BI (opened, refreshed and exported in Desktop; 11/11 values match SQL), Streamlit app and rule-based assistant, document retrieval with citations, drift monitoring, pip-audit, CI on Ubuntu and Windows, clean-clone reproducibility, public deployment.
+
+**Live app:** https://talentiq-capstone.streamlit.app (Streamlit Community Cloud, free tier, no secrets; the assistant is rule-based there). Free apps sleep when idle and take a minute to wake.
 
 **Not yet verified:**
-* **Power BI:** the project is schema-validated; its Power BI Desktop refresh and KPI reconciliation (`07_PowerBI/verification.json`) are pending.
 * **Microsoft Fabric (bonus):** Spark notebooks reproduce the Gold tables exactly when run locally (7/7 tables); the run in a Fabric workspace is not yet verified (trial Spark capacity limits; a Spark-free Warehouse fallback is documented in `fabric/FABRIC_RUNBOOK.md`).
-* **Team enhancements:** merged 4 Dec (PR #2): document retrieval, drift-monitor configuration, external-benchmark panel, pip-audit in CI. A live local LLM (Ollama) was not tested: its download sites are blocked in the build environment.
+* **Live LLM planner (bonus):** the optional tool-calling LLM planner is tested with mocks only; a free local evaluation with Ollama is scripted (`tools/ollama_eval.py`).
 * **Windows build:** evidenced on GitHub Actions (Windows Server 2025, `00_Project_Management/evidence/windows_ci/`); a run on a team member's Windows laptop is pending.
 
 **Known limitations:** one fictional snapshot (no annual turnover, no time trends, no exit reasons, no market pay benchmark); findings are associations, not causes; recall is lower for employees aged 50+; the assistant is rule-based; on its original unseen evaluation it scored 8/15 and 9/13 (first run, before fixes); 42/42, 15/15 and 13/13 are post-fix regression results on questions it has since been tuned on; document retrieval recall@3 is 0.85 on 20 unseen questions (0.95 on the development set, which is optimistic). Full list: `00_Project_Management/Handover/DEPENDENCIES_AND_LIMITATIONS.md`.

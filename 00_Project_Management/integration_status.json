@@ -29,8 +29,9 @@
     "text": "Live LLM-planner evaluation with a free local Ollama model is scripted (tools/ollama_eval.py) but not yet run; the LLM paths are tested with mocks only."
   },
   "streamlit_deploy": {
-    "status": "reviewed_not_deployed",
-    "text": "Deployment review passed (deploy/DEPLOYMENT_REVIEW.md: clean-clone boot, 391 MB, no secrets, free tier); not deployed pending team approval."
+    "status": "verified",
+    "url": "https://talentiq-capstone.streamlit.app",
+    "text": "Deployed 5 Dec on Streamlit Community Cloud (free, public, Python 3.13, no secrets, rule-based planner); 8/8 pages and 4 assistant checks verified on the live app (00_Project_Management/evidence/streamlit_cloud/)."
   },
   "clean_clone": {
     "status": "verified",
