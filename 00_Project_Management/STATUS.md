@@ -6,7 +6,7 @@
 | BLS JOLTS | Licence read on the official BLS copyright page (public domain except previously copyrighted photos and illustrations; cite BLS; emblem not used). 7 series, 994 monthly values (Jan 2015 to Oct 2026) with official titles from `jt.industry` / `jt.dataelement`; spot-checked to the raw file; BJ01-BJ06 0 failures, BJ07 7 preliminary values (info) |
 | UCI Absenteeism | Integrated earlier today; BU checks 0 failures |
 | Independence | Benchmarks in a separate schema with no IBM keys (BU03, BJ06); model code never references them (test). Risk scores and model metrics identical to `v1.1.0` (byte comparison; only run timings differ) |
-| Full rebuild | ALL STEPS OK; IBM DQ 27 pass / 0 fail / 1 info; 65 tests passed, 0 skipped |
+| Full rebuild | ALL STEPS OK; IBM DQ 27 pass / 0 fail / 1 info; 66 passed, 0 skipped (4 Dec) |
 | Documentation | README, `DATA_SOURCES.md` (hashes, citations, changes), `12_External_Benchmarks.md` (findings and caveats), architecture and data-flow diagrams, compliance tracker (new Submission_Readiness sheet) |
 | Handover | Team handover package (`Handover/00_START_HERE.md`): three guides, `FINAL_HANDOVER.md`, `DEPENDENCIES_AND_LIMITATIONS.md`, agent prompts for Jessica and Siddhi, Shambhavi's integration and submission checklist. Frozen-core guard `tools/check_frozen.py` and `.github/CODEOWNERS`. Deck roadmap slide corrected (20 slides, validated) |
 | Tag | `v1.1.0` verified on GitHub at `09d564b`; tag CI green |

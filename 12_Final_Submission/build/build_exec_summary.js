@@ -72,7 +72,7 @@ const children = [
   li([b("Two measures need care. "), "There are no training outcomes (training effectiveness is shown only on a labelled synthetic demo) and no market pay benchmark (only internal pay position is shown)."]),
 
   h("Status and next steps"),
-  li([b("Verified: "), "warehouse, data quality, SQL, notebooks, model, risk scoring, fairness audit, synthetic training demo, Streamlit app and assistant (" + TESTS + " automated tests passing)."]),
+  li([b("Verified: "), "warehouse, data quality, SQL, notebooks, model, risk scoring, fairness audit, synthetic training demo, separate real benchmarks (UCI, BLS JOLTS), Streamlit app and assistant (" + TESTS + " automated tests, CI on Linux and Windows)."]),
   li([b("Before submission: "), (PBI_OK ? "" : "Power BI Desktop refresh and KPI reconciliation; ") + "review by all three team members; confirmation of the three-member registration."]),
   new Paragraph({ pageBreakBefore: true, heading: "Heading1", children: [new TextRun("Attrition prediction and retention risk scoring")] }),
   p(["Logistic regression was selected over a dummy baseline, random forest and LightGBM by cross-validated PR-AUC. Data were split before preprocessing, thresholds were chosen on development data only and the test set was used once. Gender, age and marital status are excluded from model inputs (cost: CV PR-AUC " + F.prauc_without_protected + " versus " + F.prauc_with_protected + "). Every employee has an out-of-fold risk score and a Low, Medium or High band."]),

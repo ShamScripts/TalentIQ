@@ -7,7 +7,7 @@ Status as of 3 Dec 2026 (core frozen). Owners: **J** = Jessica Thomas, **S** = S
 | # | Dependency | From | To | What is handed over | Blocks |
 |---|---|---|---|---|---|
 | 1 | Power BI verified (J1) | J | SJ | PR with `07_PowerBI/verification.json` (status `verified`), `07_PowerBI/exports/TalentIQ_report.pdf` and `page-*.png`; the `.pbix` sent **privately** (not in Git) | Deck and summary regeneration, submission package, D10/D11 sign-off |
-| 2 | Deck and summary regenerated | SJ | All | Updated `11_Presentation/*.pptx`, `12_Final_Submission/*.pdf/.docx` (regenerated in Claude's workspace: the deck generator uses a theme helper that is not on team laptops) | Rehearsal |
+| 2 | Deck and summary regenerated | SJ | All | Updated `11_Presentation/*.pptx`, `12_Final_Submission/*.pdf/.docx` (`npm install`, then `npm run deck` and `npm run summary` on any laptop; theme helper vendored 4 Dec) | Rehearsal |
 | 3 | Windows build evidence (S0) | S | SJ | `00_Project_Management/evidence/siddhi/windows_build.txt` | Submission readiness gate G09 |
 | 4 | Fabric workspace access | SJ | SJ | Not needed any more: Fabric reassigned to Shambhavi (4 Dec), who owns the workspace | none |
 | 5 | Fabric run (J2) | SJ | SJ | Bronze/Silver/Gold Delta tables in `talentiq_lh` | J3, J4, J5, J8 |

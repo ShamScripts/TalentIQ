@@ -3,8 +3,8 @@
 const pptxgen = require("pptxgenjs");
 const fs = require("fs");
 const path = require("path");
-const SKILL = process.env.PPTX_SKILL;
-const { applyTheme } = require(path.join(SKILL, "scripts/apply_theme.js"));
+// Vendored (Apache-2.0) so the deck builds from this repo alone; see vendor/README.md.
+const { applyTheme } = require(path.join(__dirname, "vendor", "apply_theme.js"));
 const D = JSON.parse(fs.readFileSync("11_Presentation/build/deck_data.json"));
 const F = D.facts;
 const OUT = "11_Presentation/TalentIQ_Final_Presentation.pptx";
@@ -14,6 +14,7 @@ const NAMES = TEAM.members.map(m => m.name);
 const PERSPECTIVES = TEAM.members.map(m => m.name + ": " + (m.background_confirmed ? m.background : "perspective to be confirmed")).join(". ") + ".";
 const PBI_DIR = "07_PowerBI/exports";
 const PBI_PAGES = fs.existsSync(PBI_DIR) ? fs.readdirSync(PBI_DIR).filter(f => /^page-\d+\.png$/.test(f)).sort() : [];
+const FABRIC_OK = fs.existsSync("fabric/FABRIC_RUN_LOG.md") && /Status:\s*verified/i.test(fs.readFileSync("fabric/FABRIC_RUN_LOG.md", "utf8"));
 const PBI_OK = PBI_PAGES.length > 0 && fs.existsSync("07_PowerBI/verification.json") && JSON.parse(fs.readFileSync("07_PowerBI/verification.json")).status === "verified";
 
 const THEME = { name: "TalentIQ", headFontFace: "Cambria", bodyFontFace: "Calibri",
@@ -104,7 +105,7 @@ const scope = [["Mandatory task (brief)", "Delivered in TalentIQ"],
   ["Attrition risk model + risk scoring", "Logistic regression; out-of-fold scores and bands for all 1,470"],
   ["CHRO dashboard", "Native Power BI project: 6 pages, 27 DAX measures" + (PBI_OK ? " (opened, refreshed, reconciled)" : " (Desktop verification pending)")],
   ["KPIs", "Attrition, satisfaction, retention risk observed; training effectiveness shown on a labelled synthetic demo"],
-  ["Beyond the brief (v1.1)", "Streamlit web app (8 modules) and a guarded AI workforce assistant"]];
+  ["Beyond the brief", "Streamlit app (8 modules), guarded AI assistant, real external benchmarks (UCI, BLS)"]];
 s.addTable(scope.map((r, i) => r.map(c => ({ text: c, options: { bold: i == 0, color: i == 0 ? "FFFFFF" : HEX.ink, fill: { color: i == 0 ? HEX.navy : (i % 2 ? "FFFFFF" : HEX.tint) } } }))),
   { x: 0.5, y: 1.15, w: 9.0, colW: [3.0, 6.0], fontSize: 12, fontFace: "Calibri", border: { type: "solid", color: HEX.grid, pt: 0.5 }, rowH: 0.5 });
 
@@ -131,7 +132,7 @@ txt(s, [{ text: "Training-effectiveness demo only: " + D.td.enrolments.toLocaleS
 s = content("Data and engineering", "Implemented architecture",
   "Suggested speaker: Jessica. Local medallion architecture in Python, DuckDB and Parquet. Walk left to right: hash-gated source, Bronze, Silver with the DQ gate, Gold star schema plus the separate synthetic demo schema, ML, then Power BI, the Streamlit app and the assistant. Fabric was the preferred target but no eligible non-employer account was available, so the local implementation is what is diagrammed.");
 img(s, "03_Data_Modelling/diagrams/01_architecture.png", 0.4, 1.05, 9.2, 3.3);
-txt(s, "Bronze, Silver, Gold in DuckDB + Parquet; 20 SQL queries; Power BI (6 pages); Streamlit (8 modules); separate synthetic demo schema. One command rebuilds it: python run_all.py. Microsoft Fabric: not implemented.",
+txt(s, "Bronze, Silver, Gold in DuckDB + Parquet; 20 SQL queries; Power BI (6 pages); Streamlit (8 modules); separate synthetic demo schema. One command rebuilds it: python run_all.py. Microsoft Fabric: " + (FABRIC_OK ? "run verified in a Fabric workspace (bonus)." : "Spark notebooks match DuckDB locally; cloud run is a bonus in progress."),
     { x: 0.5, y: 4.5, w: 9.0, h: 0.6, fontSize: 13, color: HEX.muted });
 
 // 7 Data flow

@@ -11,7 +11,7 @@ Speaker allocation is a **provisional proposal for three presenters** (Shambhavi
 | 3 | Business problem | Shambhavi Jha | We answer "who" at segment level and "what actions" as testable hypotheses. |
 | 4 | Scope and status | Shambhavi Jha | Mandatory tasks and their verification status; training effectiveness shown on a labelled synthetic demo. |
 | 5 | Dataset | Jessica Thomas | 1,470 fictional employees, one snapshot, ODbL, hash-verified; gaps stated, not filled. |
-| 6 | Architecture | Jessica Thomas | Local medallion pipeline in DuckDB; Fabric was not verified, so we did not claim it. |
+| 6 | Architecture | Jessica Thomas | Local medallion pipeline in DuckDB with separate demo and benchmark schemas; Fabric status exactly as in `fabric/FABRIC_RUN_LOG.md` (bonus). |
 | 7 | Data flow | Jessica Thomas | Trace OverTime from Bronze to the dashboard and the model. |
 | 8 | Data quality | Jessica Thomas | 28 checks, 0 failures, and negative tests that prove the checks work. |
 | 9 | Dimensional model | Jessica Thomas | One row per employee; no date dimension because inventing dates would fabricate history. |
@@ -35,6 +35,8 @@ Speaker allocation is a **provisional proposal for three presenters** (Shambhavi
 5. `08_AI_Insights/AI_Insights_Report.md`: show one grounded insight and one refused question (45 s).
 
 ## Viva questions and honest answers
+
+The full, current bank (54 questions with sources and leads) is `Viva_Question_Bank.md`; the demo sequence and allocation are in `Demo_and_Presenter_Plan.md`. The short list below is kept for quick revision.
 
 **Data**
 1. *Is this real employee data?* No. It is a fictional dataset created by IBM data scientists. We chose it because it is licensed, documented and covers most source areas in the brief; we never used employer data.
@@ -61,11 +63,11 @@ Speaker allocation is a **provisional proposal for three presenters** (Shambhavi
 18. *Are the scores predictions of the future?* No. They are retrospective out-of-fold classifications; future validation needs dated data.
 
 **BI, AI and governance**
-19. *How do you know the dashboard numbers are right?* The DAX measures use the same definitions as SQL, and headline KPIs are reconciled (headcount 1,470, leavers 237, 16.1%). Tests check Gold CSVs against SQL.
+19. *How do you know the dashboard numbers are right?* The DAX measures use the same definitions as SQL, and `tools/verify_powerbi_export.py` checks the exported report against the SQL KPIs (headcount 1,470, leavers 237, 16.1%). Claim reconciliation only once `07_PowerBI/verification.json` says `verified`.
 20. *Is the AI insight generation real AI?* The narratives were drafted by an AI model (Claude) from aggregate facts. Every number is bound to a verified fact and machine-checked. A template-only baseline is labelled separately.
 21. *What stops misuse of risk scores?* The governance framework lists prohibited uses, requires human review and recommends aggregate use; the dashboard shows the warning on the first page.
 25. *Why is the assistant rule-based?* No LLM API was approved for cost; the rule planner is deterministic and honest about it. An optional Claude tool-use planner exists under the same guardrails but was only tested with mocks.
-22. *Did you use Microsoft Fabric?* No. Access was not verified on a non-employer tenant, so we implemented and documented a local fallback rather than claim it.
+22. *Did you use Microsoft Fabric?* Answer from `fabric/FABRIC_RUN_LOG.md` only. Verified: workspace and Lakehouse on a university account; Spark notebooks reproduce the Gold tables exactly when run locally. Cloud run limited by trial Spark capacity (HTTP 430); Warehouse T-SQL fallback prepared.
 23. *What would you do with real data?* Fresh privacy, legal and fairness assessment, employee consultation, dated data, temporal validation and monitoring before any use.
 24. *What did each of you contribute?* Answer only from `Contribution_Register.xlsx`, which records who built and who validated each workstream, with dates and evidence. Be explicit that implementation was AI-assisted, as the programme permits.
 26. *Your team grew from two to three members. How did you divide the work?* Answer from the contribution register; do not claim work that is not recorded there.

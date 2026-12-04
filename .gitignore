@@ -34,3 +34,5 @@ warehouse/*.duckdb
 **/.pbi/localSettings.json
 **/.pbi/cache.abf
 01_Raw_Datasets/jt*.txt
+
+node_modules/
