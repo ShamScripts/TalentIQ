@@ -28,5 +28,16 @@ Then fill in `fabric/FABRIC_RUN_LOG.md` (date, runtime, the three printed result
 - Hash mismatch: re-download the CSV from the repo (raw file, not opened and re-saved in Excel).
 - Paste the error to Claude; fixes go into `fabric/notebooks/*.py`, then `python fabric/build_ipynb.py` and `python fabric/run_local.py` must still print `PARITY OK`.
 
+## If Spark fails with `TooManyRequestsForCapacity` (HTTP 430)
+This means no Spark cores were free on the trial capacity. It is not a code error. Note that the Lakehouse **Load to Tables** button also runs on Spark, so it fails the same way.
+1. **Free the cores first.** Open the **Monitoring hub**, cancel every running or idle notebook session (including ones from earlier attempts), close other notebook tabs, wait 10 to 15 minutes, then run the notebooks **one at a time**. Parallel runs and idle "zombie" sessions are the usual cause.
+2. **Spark-free fallback (Warehouse + T-SQL):**
+   a. Upload `data/gold/*.parquet` (the 8 star-schema files) to `talentiq_lh` > Files > `gold/`.
+   b. Workspace > New item > **Warehouse** `talentiq_wh`.
+   c. New SQL query: paste `fabric/warehouse/01_load_gold_warehouse.sql`, replace `<workspace>` and `<lakehouse>` in the OneLake URLs, run. It creates and loads all 8 tables with `COPY INTO` (OneLake source is a Fabric preview feature), then prints row counts and the headline KPIs.
+   d. Expect `1470 / 237 / 16.12`. Save a screenshot as evidence.
+   e. The Warehouse has its own semantic model and appears in lineage, so steps 7 and 8 above apply to it.
+3. Record honestly which route was used. Gold loaded through the Warehouse shows Fabric storage, SQL and lineage; it does **not** show the Spark Bronze and Silver notebooks running in Fabric (those remain verified locally only).
+
 ## Optional after this (only if time remains)
 J3 risk and demo tables, J4 Power BI on Fabric, J8 benchmarks: see the task table in `Handover_Jessica_PowerBI_Fabric.md` (now owned by Shambhavi).
