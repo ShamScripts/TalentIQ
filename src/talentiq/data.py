@@ -120,3 +120,10 @@ def training_demo(level: str = "programme") -> pd.DataFrame:
 
 def gold_csv(name: str) -> pd.DataFrame:
     return pd.read_csv(GOLD / f"{name}.csv")
+
+
+def benchmark_status() -> dict | None:
+    p = ROOT / "data/benchmark_status.json"
+    if not p.exists():
+        return None
+    return json.loads(p.read_text(encoding="utf-8"))

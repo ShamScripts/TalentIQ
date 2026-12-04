@@ -96,3 +96,29 @@ def test_public_repo_has_no_personal_paths_emails_or_workspace_links():
             if (pat.search(line) or bad_email) and "re.compile" not in line:
                 hits.append(f"{f}:{i}: {line.strip()[:120]}")
     assert not hits, "\n".join(hits[:20])
+
+
+def test_rag_v2_recall_and_search_docs_tool():
+    from talentiq import rag, assistant
+    res = rag.evaluate(k=3)
+    assert res["questions"] >= 20
+    assert res["recall_at_k"] >= 0.9
+    tool_res = assistant.tool_search_docs("What uses of risk scores are prohibited?")
+    assert tool_res.tool == "search_docs"
+    assert len(tool_res.data) >= 1
+
+
+def test_mlops_monitor_has_summary_and_thresholds():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("monitor", ROOT / "mlops/monitor.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    rep = mod.run()
+    assert rep["integrity_ok"] is True
+    assert rep["alert_summary"]["overall_status"] == "OK"
+    assert rep["thresholds"]["investigate"] == 0.25
+
+
+def test_benchmark_status_helper():
+    from talentiq import data
+    assert data.benchmark_status() is None or isinstance(data.benchmark_status(), dict)

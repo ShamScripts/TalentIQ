@@ -126,6 +126,17 @@ def page_overview():
             st.markdown(f"**{i['title']}**  \n{i['text']}")
     st.caption("Insights are AI-drafted from verified aggregate metrics (all employees); every number is machine-checked against the facts file.")
     download(pd.concat([dep.assign(view="department"), ten.assign(view="tenure_band")]), "overview")
+    render_benchmark_panel()
+
+
+def render_benchmark_panel():
+    status = D.benchmark_status()
+    if not status or status.get("status") == "awaiting_download":
+        return
+    with st.expander("External benchmarks (context only — not joined to employees)", expanded=False):
+        st.caption(status.get("comparability_caveat", "Context only; never joined to employee records or used in the model."))
+        for b in status.get("benchmarks", []):
+            st.markdown(f"- **{b.get('name', 'Benchmark')}** ({b.get('licence', 'licence n/a')}): {b.get('source', '')}")
 
 
 def page_workforce():

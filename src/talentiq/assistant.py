@@ -129,8 +129,18 @@ def tool_recommendations() -> ToolResult:
     return ToolResult("recommendations", {}, None, df, "Evidence-linked hypotheses to pilot, not measured effects.")
 
 
+def tool_search_docs(query: str) -> ToolResult:
+    from .rag import answer as rag_answer
+    res = rag_answer(query, k=3)
+    if res["status"] == "no_evidence":
+        return ToolResult("search_docs", {"query": query}, [], res["answer"])
+    rows = [{"citation": c["source"], "score": c["score"]} for c in res["citations"]]
+    return ToolResult("search_docs", {"query": query}, rows, res["answer"])
+
+
 TOOLS = {"metric_by": tool_metric_by, "model_performance": tool_model_performance, "drivers": tool_drivers,
-         "fairness": tool_fairness, "training_demo": tool_training_demo, "recommendations": tool_recommendations}
+         "fairness": tool_fairness, "training_demo": tool_training_demo, "recommendations": tool_recommendations,
+         "search_docs": tool_search_docs}
 TOOL_SCHEMAS = [
     {"name": "metric_by", "description": "Aggregate a workforce metric, optionally grouped by one dimension and filtered. Read-only; small groups suppressed.",
      "input_schema": {"type": "object", "properties": {"metric": {"type": "string", "enum": list(METRICS)}, "by": {"type": "string", "enum": list(DIMENSIONS)},
@@ -140,6 +150,8 @@ TOOL_SCHEMAS = [
     {"name": "fairness", "description": "Subgroup recall, false positive rate and selection rate.", "input_schema": {"type": "object", "properties": {}}},
     {"name": "training_demo", "description": "SYNTHETIC training effectiveness demo KPIs.", "input_schema": {"type": "object", "properties": {"by": {"type": "string", "enum": ["programme", "department", "overall"]}}}},
     {"name": "recommendations", "description": "Evidence-linked retention recommendations.", "input_schema": {"type": "object", "properties": {}}},
+    {"name": "search_docs", "description": "Search TalentIQ methodology, governance, and architecture documentation with citations.",
+     "input_schema": {"type": "object", "properties": {"query": {"type": "string"}}, "required": ["query"]}},
 ]
 
 # ---------------- guardrails ----------------
@@ -289,6 +301,9 @@ def compose(res: ToolResult) -> str:
         return f"[SYNTHETIC DEMO] {r.enrolments} enrolments: completion {r.completion_rate_pct}%, pass rate {r.pass_rate_pct_of_completers}%, average gain {r.avg_learning_gain} pts."
     if res.tool == "recommendations":
         return "\n".join(f"- {r.title}: {r.text}" for _, r in d.iterrows())
+    if res.tool == "search_docs":
+        cites = "; ".join(f"[{i + 1}] {r['citation']}" for i, r in enumerate(res.rows))
+        return f"{res.note}\n\nSources: {cites}" if cites else res.note
     return d.to_string(index=False)
 
 

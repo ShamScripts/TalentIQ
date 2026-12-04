@@ -1,7 +1,7 @@
 {
   "k": 3,
-  "questions": 10,
-  "recall_at_k": 0.7,
+  "questions": 20,
+  "recall_at_k": 0.95,
   "rows": [
     {
       "question": "How was the decision threshold chosen?",
@@ -10,17 +10,17 @@
       "top": [
         "README.md",
         "10_Documentation/04_ML_Evaluation_Report.md",
-        "09_Governance/Model_Card.md"
+        "10_Documentation/04_ML_Evaluation_Report.md"
       ]
     },
     {
       "question": "Why is training effectiveness synthetic?",
       "expected": "10_Documentation/06_Training_Effectiveness_Demo.md",
-      "hit": false,
+      "hit": true,
       "top": [
-        "08_AI_Insights/AI_Insights_Report.md",
-        "10_Documentation/03_Data_Model.md",
-        "08_AI_Insights/AI_Insights_Report.md"
+        "10_Documentation/06_Training_Effectiveness_Demo.md",
+        "10_Documentation/06_Training_Effectiveness_Demo.md",
+        "10_Documentation/06_Training_Effectiveness_Demo.md"
       ]
     },
     {
@@ -29,16 +29,16 @@
       "hit": true,
       "top": [
         "09_Governance/Governance_Framework.md",
-        "README.md",
-        "08_AI_Insights/AI_Insights_Report.md"
+        "08_AI_Insights/AI_Insights_Report.md",
+        "10_Documentation/04_ML_Evaluation_Report.md"
       ]
     },
     {
       "question": "What is the licence of the IBM dataset?",
       "expected": "09_Governance/Data_Licence_and_Provenance.md",
-      "hit": false,
+      "hit": true,
       "top": [
-        "10_Documentation/06_Training_Effectiveness_Demo.md",
+        "09_Governance/Data_Licence_and_Provenance.md",
         "10_Documentation/11_Dataset_Evaluation_and_Integration_Plan.md",
         "10_Documentation/11_Dataset_Evaluation_and_Integration_Plan.md"
       ]
@@ -56,11 +56,11 @@
     {
       "question": "Which data quality checks were run?",
       "expected": "10_Documentation/02_Data_Quality_Report.md",
-      "hit": false,
+      "hit": true,
       "top": [
-        "10_Documentation/07_Technical_Audit.md",
-        "10_Documentation/12_External_Benchmarks.md",
-        "README.md"
+        "10_Documentation/02_Data_Quality_Report.md",
+        "README.md",
+        "10_Documentation/02_Data_Quality_Report.md"
       ]
     },
     {
@@ -79,8 +79,8 @@
       "hit": true,
       "top": [
         "07_PowerBI/POWERBI_GUIDE.md",
-        "10_Documentation/02_Data_Quality_Report.md",
-        "README.md"
+        "10_Documentation/Windows_Setup_and_Run_Guide.md",
+        "10_Documentation/02_Data_Quality_Report.md"
       ]
     },
     {
@@ -90,7 +90,7 @@
       "top": [
         "10_Documentation/07_Technical_Audit.md",
         "10_Documentation/07_Technical_Audit.md",
-        "10_Documentation/10_Technical_Architecture_Review.md"
+        "10_Documentation/07_Technical_Audit.md"
       ]
     },
     {
@@ -100,7 +100,107 @@
       "top": [
         "10_Documentation/Windows_Setup_and_Run_Guide.md",
         "10_Documentation/Windows_Setup_and_Run_Guide.md",
+        "10_Documentation/Windows_Setup_and_Run_Guide.md"
+      ]
+    },
+    {
+      "question": "What are the external benchmark datasets used for context?",
+      "expected": "10_Documentation/12_External_Benchmarks.md",
+      "hit": true,
+      "top": [
+        "10_Documentation/12_External_Benchmarks.md",
+        "10_Documentation/12_External_Benchmarks.md",
+        "10_Documentation/11_Dataset_Evaluation_and_Integration_Plan.md"
+      ]
+    },
+    {
+      "question": "What is the business problem and scope of TalentIQ?",
+      "expected": "10_Documentation/01_Problem_Statement.md",
+      "hit": true,
+      "top": [
+        "10_Documentation/01_Problem_Statement.md",
+        "10_Documentation/01_Problem_Statement.md",
+        "10_Documentation/01_Problem_Statement.md"
+      ]
+    },
+    {
+      "question": "What are the recommended retention actions and roadmap?",
+      "expected": "10_Documentation/05_Business_Recommendations_and_Roadmap.md",
+      "hit": true,
+      "top": [
+        "10_Documentation/05_Business_Recommendations_and_Roadmap.md",
+        "10_Documentation/05_Business_Recommendations_and_Roadmap.md",
         "README.md"
+      ]
+    },
+    {
+      "question": "What are the pages and features of the Streamlit application?",
+      "expected": "10_Documentation/09_Application_Guide.md",
+      "hit": true,
+      "top": [
+        "10_Documentation/Windows_Setup_and_Run_Guide.md",
+        "10_Documentation/09_Application_Guide.md",
+        "10_Documentation/09_Application_Guide.md"
+      ]
+    },
+    {
+      "question": "What did the technical architecture review conclude?",
+      "expected": "10_Documentation/10_Technical_Architecture_Review.md",
+      "hit": true,
+      "top": [
+        "10_Documentation/10_Technical_Architecture_Review.md",
+        "10_Documentation/10_Technical_Architecture_Review.md",
+        "10_Documentation/10_Technical_Architecture_Review.md"
+      ]
+    },
+    {
+      "question": "How were candidate datasets evaluated for integration?",
+      "expected": "10_Documentation/11_Dataset_Evaluation_and_Integration_Plan.md",
+      "hit": true,
+      "top": [
+        "10_Documentation/11_Dataset_Evaluation_and_Integration_Plan.md",
+        "10_Documentation/04_ML_Evaluation_Report.md",
+        "10_Documentation/10_Technical_Architecture_Review.md"
+      ]
+    },
+    {
+      "question": "What are the model card details and intended use?",
+      "expected": "09_Governance/Model_Card.md",
+      "hit": true,
+      "top": [
+        "09_Governance/Model_Card.md",
+        "09_Governance/Model_Card.md",
+        "09_Governance/Governance_Framework.md"
+      ]
+    },
+    {
+      "question": "How does data lineage flow from bronze to gold?",
+      "expected": "09_Governance/lineage.md",
+      "hit": true,
+      "top": [
+        "09_Governance/Governance_Framework.md",
+        "09_Governance/lineage.md",
+        "09_Governance/lineage.md"
+      ]
+    },
+    {
+      "question": "What are the key findings in the AI insights report?",
+      "expected": "08_AI_Insights/AI_Insights_Report.md",
+      "hit": true,
+      "top": [
+        "08_AI_Insights/AI_Insights_Report.md",
+        "08_AI_Insights/AI_Insights_Report.md",
+        "08_AI_Insights/AI_Insights_Report.md"
+      ]
+    },
+    {
+      "question": "What is the overall architecture of TalentIQ?",
+      "expected": "README.md",
+      "hit": false,
+      "top": [
+        "10_Documentation/04_ML_Evaluation_Report.md",
+        "10_Documentation/10_Technical_Architecture_Review.md",
+        "10_Documentation/10_Technical_Architecture_Review.md"
       ]
     }
   ]
