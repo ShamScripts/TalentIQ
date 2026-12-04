@@ -1,4 +1,17 @@
-# TalentIQ STATUS | Checkpoint 10: final consistency audit and clean-clone test | 5 Dec 2026
+# TalentIQ STATUS | Checkpoint 11: bonus runs complete, final audit | 5 Dec 2026
+
+| Item | Result |
+|---|---|
+| Windows laptop build | Fresh clone (commit 3ece336) on Windows 11, Python 3.13.17: ALL STEPS OK, 71 passed. Runs 1-2 failed one test (secrets scan read the in-repo `.venv`, then a quoted third-party line in the run-1 log); test scope fixed and the log line redacted. CI failed on 05b55e4 for the same reason and is green on Ubuntu and Windows from 3ece336 |
+| Microsoft Fabric | nb01-nb03 ran in the Fabric workspace (free trial, no purchase): Bronze hash verified, Silver 5/5, Gold 1470 / 237 / 16.12 / 2.721 identical to local; lineage captured. SQL-endpoint query not verified; risk, demo, benchmark and Power BI tables not moved |
+| Live LLM planner | Ollama `qwen2.5:3b` on the laptop: 52/75; correct tool 41/57; exact expected number 8/22; 8 answers withheld by the numeric guard; refusals 18/18 (input guard). Rule planner stays the default; not tuned to the questions |
+| Public app | https://talentiq-capstone.streamlit.app, free tier, no secrets, 8/8 pages and 4 assistant checks verified live |
+| Consistency | Single rounding from exact counts (HR 19.0%); three data categories; 28 query outputs vs 28 DQ checks vs 29 CSVs; original unseen vs post-fix regression results; extractive retrieval vs LLM RAG; JOLTS units and method; slides 14 and 20 wording |
+| Still open (human) | Registration confirmation with the programme; members' validation entries in the contribution register; rehearsal; publishing the v1.2.0 release |
+
+---
+
+## Checkpoint 10: final consistency audit and clean-clone test | 5 Dec 2026
 
 | Item | Result |
 |---|---|

@@ -44,7 +44,7 @@ Where does attrition concentrate, which factors are associated with it, and what
 | BI | Power BI project (PBIP: TMDL model with 27 measures, PBIR report with 6 pages) |
 | App | Streamlit (8 modules) with Plotly |
 | AI assistant | Rule-based planner over whitelisted, read-only tools with guardrails and numeric validation; method and policy questions are answered by quoting project documents with citations (extractive hybrid BM25 + TF-IDF retrieval; no LLM generates the text). An optional LLM planner exists, governed by a call budget and identifier guard, but is **off by default** and has only been tested with mocks |
-| Cloud (starter) | Microsoft Fabric PySpark notebooks; local Spark run matches DuckDB exactly (7/7 tables). Not yet run in Fabric |
+| Cloud (bonus) | Microsoft Fabric PySpark notebooks; local Spark run matches DuckDB exactly (7/7 tables); the Bronze-Silver-Gold notebooks also ran in a Fabric workspace on 5 Dec with identical Gold KPIs |
 | External benchmarks | Separate `benchmark` schema: UCI Absenteeism (minimised) and BLS JOLTS (7 series); 14 checks; no IBM keys; never a model input |
 | Quality | pytest, GitHub Actions on Ubuntu and Windows, drift monitor, model registry |
 
@@ -84,14 +84,14 @@ Windows notes: `10_Documentation/Windows_Setup_and_Run_Guide.md`. Power BI: open
 
 The core implementation is **frozen** (`00_Project_Management/Handover/FINAL_HANDOVER.md`). Implementation status is kept in one file, `00_Project_Management/integration_status.json`, which the deck and executive summary read, and in `00_Project_Management/TalentIQ_Compliance_Tracker.xlsx`.
 
-**Verified** (executed, with evidence): ingestion and warehouse, 28 data-quality checks, SQL analytics, notebooks, attrition model and risk bands, fairness audit, synthetic training demo, external benchmarks, grounded insights, Power BI (opened, refreshed and exported in Desktop; 11/11 values match SQL), Streamlit app and rule-based assistant, extractive document retrieval with citations, drift monitoring, pip-audit, CI on Ubuntu and Windows, clean-clone reproducibility, public deployment.
+**Verified** (executed, with evidence): ingestion and warehouse, 28 data-quality checks, SQL analytics, notebooks, attrition model and risk bands, fairness audit, synthetic training demo, external benchmarks, grounded insights, Power BI (opened, refreshed and exported in Desktop; 11/11 values match SQL), Streamlit app and rule-based assistant, extractive document retrieval with citations, drift monitoring, pip-audit, CI on Ubuntu and Windows, clean-clone reproducibility (Linux and a Windows laptop), public deployment, Microsoft Fabric core pipeline.
 
 **Live app:** https://talentiq-capstone.streamlit.app (Streamlit Community Cloud, free tier, no secrets; the assistant is rule-based there). Free apps sleep when idle and take a minute to wake.
 
-**Not yet verified:**
+**Bonus items and limits:**
 * **Microsoft Fabric (bonus): verified for the core pipeline.** On 5 Dec the Spark notebooks ran in a Fabric workspace (free trial): Bronze hash-verified, Silver 5/5 checks, Gold KPIs 1,470 / 237 / 16.12% identical to the local warehouse (`fabric/FABRIC_RUN_LOG.md`). Not done in Fabric: SQL-endpoint query, risk, demo and benchmark tables, Power BI on Fabric.
 * **Live LLM planner (bonus): tested, weaker.** Evaluated on a laptop with a free local model (Ollama `qwen2.5:3b`): 52/75 questions, correct tool 41/57, exact expected number 8/22, 8 answers withheld by the numeric guard (`08_AI_Insights/ollama_eval/`). The rule-based planner stays the default.
-* **Windows build:** evidenced on GitHub Actions (Windows Server 2025, `00_Project_Management/evidence/windows_ci/`); a run on a team member's Windows laptop is pending.
+* **Windows laptop build: verified.** A fresh clone on a Windows 11 laptop (Python 3.13.17) gave ALL STEPS OK and 71 passing tests (`00_Project_Management/evidence/windows_laptop/`), in addition to GitHub Actions on Windows.
 
 **Known limitations:** one fictional snapshot (no annual turnover, no time trends, no exit reasons, no market pay benchmark); findings are associations, not causes; recall is lower for employees aged 50+; the assistant is rule-based; on its original unseen evaluation it scored 8/15 and 9/13 (first run, before fixes); 42/42, 15/15 and 13/13 are post-fix regression results on questions it has since been tuned on; document retrieval recall@3 is 0.85 on 20 unseen questions (0.95 on the development set, which is optimistic). Full list: `00_Project_Management/Handover/DEPENDENCIES_AND_LIMITATIONS.md`.
 

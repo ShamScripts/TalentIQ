@@ -1,4 +1,4 @@
-﻿[dev] FAIL  25.8s What is our overall attrition rate?
+[dev] FAIL  25.8s What is our overall attrition rate?
 [dev] FAIL   4.3s Which department has the highest attrition?
 [dev] FAIL   9.1s Show attrition by job role
 [dev] FAIL   9.9s How does attrition vary across tenure bands?

@@ -20,8 +20,8 @@
     ]
   },
   "siddhi_windows_build": {
-    "status": "ci_only",
-    "text": "Windows build evidenced on GitHub Actions (Windows Server 2025): ALL STEPS OK, 71 tests. A run on a team member's Windows laptop is pending."
+    "status": "verified",
+    "text": "5 Dec: fresh clone on a Windows 11 laptop (Shambhavi's), Python 3.13.17: ALL STEPS OK, 71 tests (commit 3ece336). First two runs failed one test that scanned the in-repo virtual environment and then a quoted log line; both fixed. Also green on GitHub Actions Windows."
   },
   "registration_confirmed": false,
   "live_llm": {

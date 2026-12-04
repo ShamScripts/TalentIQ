@@ -58,7 +58,7 @@ BON = [("B01", "Microsoft Fabric", "Verified (core): Spark notebooks nb01-nb03 r
        ("B02", "Databricks", "Not pursued", ""),
        ("B03", "Real-time Streaming", "Not pursued", ""),
        ("B04", "RAG", "Partial: retrieval stage verified (extractive hybrid BM25 + TF-IDF answers with citations; recall@3 17/20 on unseen questions); live LLM generation not verified", "src/talentiq/rag.py; rag/"),
-       ("B05", "Agentic AI", "Partial: tool-using assistant (rule planner); LLM framework mock-tested only", "src/talentiq/assistant.py; src/talentiq/llm.py"),
+       ("B05", "Agentic AI", "Partial: tool-using assistant (rule planner, default); LLM tool-calling planner tested live with a free local model on 5 Dec (52/75, weaker, off by default)", "src/talentiq/assistant.py; src/talentiq/llm.py"),
        ("B06", "MLOps", "Partial: model registry + integrity/drift monitor (tested) + monitor workflow (not executed)", "mlops/; 06_Machine_Learning/artifacts/model_registry.json"),
        ("B07", "CI/CD", "Partial: workflows written (Linux + Windows CI, monitor); not executed until repo is pushed", ".github/workflows/"),
        ("B08", "Data Lineage", V, "09_Governance/lineage.md; STTM"), ("B09", "Governance Framework", V, "09_Governance/"),
@@ -76,7 +76,7 @@ PORT = [
  ("P08", "README, case studies, LinkedIn, CV bullets, interview prep, demo storyboard", "13_Portfolio/", "Claims checked against evidence", "In progress", "Publication requires approval"),
  ("P09", "Microsoft Fabric version", "fabric/; fabric/FABRIC_RUN_LOG.md", "5 Dec: nb01-nb03 ran in Fabric (trial, no purchase): Bronze hash verified, Silver 5/5, Gold 1470/237/16.12/2.721 identical to local; lineage captured", "Verified", "Core Bronze-Silver-Gold only; SQL-endpoint query, risk/demo/benchmark tables and Power BI on Fabric not done"),
  ("P11", "Document retrieval (extractive; RAG retrieval stage)", "src/talentiq/rag.py; rag/unseen_eval.py", "Hybrid BM25 + TF-IDF (Siddhi, PR #2): recall@3 19/20 dev, 17/20 (0.85) on unseen questions; cited answers via search_docs", V, "Extractive answers; LLM synthesis not run live"),
- ("P12", "LLM framework", "src/talentiq/llm.py; assistant.LLMPlanner; tools/ollama_eval.py", "Mock tests only; both paths share budget and identifier guard; live Ollama evaluation scripted, not yet run", "Partial", "Ollama blocked in the cloud build environment; laptop run pending; paid API not approved"),
+ ("P12", "LLM framework", "src/talentiq/llm.py; assistant.LLMPlanner; tools/ollama_eval.py", "Live evaluation 5 Dec with Ollama qwen2.5:3b on a laptop: 52/75, tool 41/57, exact number 8/22, 8 withheld by numeric guard, refusals 18/18 (input guard); both LLM paths share budget and identifier guard", "Verified (evaluated)", "Weaker than the rule planner, so off by default; paid API not approved; not tuned to the questions"),
  ("P13", "MLOps monitor", "mlops/monitor.py; mlops/monitor_config.json", "Configurable thresholds and alert summary (Siddhi); integrity OK; injected drift detected (test)", V, "Scheduled workflow exists; no real new batches yet"),
  ("P14", "Deployment configs and review", "Dockerfile; deploy/STREAMLIT_CLOUD.md; deploy/DEPLOYMENT_REVIEW.md", "Deployed 5 Dec with approval: https://talentiq-capstone.streamlit.app (free tier, no secrets); 8/8 pages and assistant checks verified live", "Verified", "Free apps sleep when idle; Docker image not built"),
  ("P15", "GitHub repository", "github.com/ShamScripts/TalentIQ (public, history sanitized)", "GitHub Actions CI on ubuntu-latest and windows-latest: see STATUS.md", "Verified", "v1.1.0 tag pushed from a team laptop (workspace proxy refuses tags)"),
@@ -85,7 +85,7 @@ PORT = [
 ]
 def _ok(path):
     return (ROOT / path).exists()
-S0 = _ok("00_Project_Management/evidence/siddhi/windows_build.txt")
+S0 = _ok("00_Project_Management/evidence/siddhi/windows_build.txt") or _ok("00_Project_Management/evidence/windows_laptop/windows_laptop_build.txt")
 READY = [
  ("G01", "Core implementation frozen", "All", "00_Project_Management/Handover/FINAL_HANDOVER.md", "Freeze rules published; bug fixes only via reviewed PR", V),
  ("G02", "CI green on Ubuntu and Windows (main)", "Shambhavi", "GitHub Actions", "Checked after every push; see STATUS.md", V),
@@ -95,7 +95,7 @@ READY = [
  ("G06", "Power BI verified in Desktop (D10, mandatory)", "Jessica", "07_PowerBI/verification.json", "Status 'verified' written by tools/verify_powerbi_export.py", pbi_status if PBI.get("status") == "verified" else "Open"),
  ("G07", "Deck and executive summary regenerated with real Power BI screenshots (D11, D12)", "Shambhavi", "11_Presentation; 12_Final_Submission", "Regenerated after D10; validated; 2-page check", V if PBI.get("status") == "verified" else "Open"),
  ("G08", "Submission package builds with no NOT READY line", "Shambhavi", "tools/build_submission.py", "Run after G06-G07", V if (ROOT / "12_Final_Submission/TalentIQ_Submission/submission_manifest.csv").exists() and pd.read_csv(ROOT / "12_Final_Submission/TalentIQ_Submission/submission_manifest.csv").Status.astype(str).str.startswith("Verified").all() else "Open"),
- ("G09", "Independent Windows build evidence (S0)", "Siddhi / Shambhavi", "00_Project_Management/evidence/windows_ci/ (CI); evidence/siddhi/windows_build.txt (laptop)", "ALL STEPS OK on Windows", V if S0 else "Partially verified: Windows CI (Server 2025) ALL STEPS OK, 71 tests; laptop run pending"),
+ ("G09", "Independent Windows build evidence (S0)", "Shambhavi (run on her laptop, 5 Dec)", "00_Project_Management/evidence/windows_laptop/windows_laptop_build.txt; evidence/windows_ci/ (CI)", "ALL STEPS OK on a Windows laptop from a fresh clone", V if S0 else "Partially verified: Windows CI only"),
  ("G10", "Three-member registration confirmed with the programme", "Shambhavi", "Email or confirmation", "Programme coordinators", "Open"),
  ("G11", "Contribution register completed by each member", "All", "00_Project_Management/Contribution_Register.xlsx", "Each member records own work and reviews", "Open"),
  ("G12", "Presentation rehearsal", "All", "11_Presentation/Speaker_Script_and_Viva.md", "Timed run-through", "Open"),

@@ -29,7 +29,7 @@ Status words to use precisely: **verified** (executed with evidence), **partiall
 18. **Why no date dimension?** The source has no dates; adding one would fabricate history.
 19. **What is the grain of the fact tables?** One row per employee in the snapshot (`fact_workforce_snapshot`, `fact_retention_risk`).
 20. **What is a junk dimension here?** `dim_work_pattern`: the 6 combinations of overtime and business travel.
-21. **Is the build reproducible?** Yes: CI rebuilds from the raw file on Ubuntu and Windows on every push and runs 71 tests. Data files are checked out byte-for-byte so hashes hold on Windows.
+21. **Is the build reproducible?** Yes: CI rebuilds from the raw file on Ubuntu and Windows on every push and runs 71 tests; on 5 Dec a fresh clone also gave ALL STEPS OK on Linux (all outputs byte-identical) and on a Windows 11 laptop. The laptop run first exposed a test that scanned the in-repo virtual environment; we fixed the test, not the check. Data files are checked out byte-for-byte so hashes hold on Windows.
 22. **Known engineering weaknesses?** Surrogate keys by `ROW_NUMBER` (unstable under incremental loads), full reloads only, dependencies pinned but not locked. [`DEPENDENCIES_AND_LIMITATIONS.md`]
 
 ## D. Analysis and findings (Lead: Siddhi)
@@ -61,7 +61,7 @@ Status words to use precisely: **verified** (executed with evidence), **partiall
 
 ## G. App, AI and governance (Lead: Siddhi for app/assistant, Shambhavi for governance)
 44. **What does the web app do?** 8 Streamlit modules on the same warehouse and model: filters, drill-downs, downloads, a hypothetical-profile explorer.
-45. **Is the assistant generative AI?** No. A rule-based planner calling whitelisted read-only tools with guardrails and numeric validation. An optional LLM planner exists, off by default, tested only with mocks.
+45. **Is the assistant generative AI?** No. A rule-based planner calling whitelisted read-only tools with guardrails and numeric validation. An optional LLM planner exists, off by default; tested live with a free local model it scored 52/75 (see Q55).
 46. **How good is it?** Original unseen evaluation (first run, before any fix): hold-out v1 8/15 (53%), hold-out v2 9/13 (69%). That is the generalisation figure to quote. After fixes, the development bank (first run 32/42) and both hold-outs pass in full (42/42, 15/15, 13/13), but those are post-fix regression results on questions the planner was tuned on, not unseen performance. [`08_AI_Assistant_Report.md`]
 47. **What is the RAG component?** Only the retrieval half of RAG is implemented and verified: answers are **extractive** (relevant passages quoted with citations); no LLM generates the text, so do not call it LLM-powered RAG. Hybrid BM25 + TF-IDF retrieval over the project documents (Siddhi, PR #2), exposed to the assistant as `search_docs`, which answers method and policy questions with citations. Recall@3: 19/20 on the development set, but **17/20 (0.85) on 20 unseen questions** written before any tuning (the previous TF-IDF scored 16/20). Quote 0.85; the development figure is optimistic because several questions echo document titles. [`rag/retrieval_eval_unseen.json`]
 48. **How were AI-drafted insights controlled?** 13 insights typed Observed, Prediction or Recommendation; every number bound to a verified fact; a validator blocks untraceable numbers and causal wording.

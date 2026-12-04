@@ -1,4 +1,4 @@
-﻿bank,question,expected,status,tools_used,tool_ok,value_ok,untraceable_numbers,pass,seconds,answer
+bank,question,expected,status,tools_used,tool_ok,value_ok,untraceable_numbers,pass,seconds,answer
 dev,What is our overall attrition rate?,metric_by,answered,metric_by,True,False,,False,25.8,"Based on the provided data, the headcount in the Sales department is 446, and their attrition rate is 20.63%. Please note that this is the attrition rate per department, not an overall attrition rate. For an overall attrition rate, we would need to aggregate these values. Would you like to proceed w"
 dev,Which department has the highest attrition?,metric_by,answered,metric_by,True,False,,False,4.3,"Based on the data provided, the Sales department has the highest attrition rate at 20.63%."
 dev,Show attrition by job role,metric_by,answered,metric_by,True,False,,False,9.1,The attrition rates by job role are as follows: - Sales Representative: 39.76% - Laboratory Technician: 23.94% - Human Resources: 23.08% - Sales Executive: 17.48% - Research Scientist: 16.1% - Manufacturing Director: 6.9% - Healthcare Representative: 6.87% - Manager: 4.9% - Research Director: 2.5%
