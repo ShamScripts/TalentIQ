@@ -32,7 +32,7 @@ trade_tbl = pd.DataFrame(AGE["threshold_tradeoff"]).to_markdown(index=False)
 docs["01_Problem_Statement.md"] = f"""# D01 Problem Statement | TalentIQ
 
 **TalentIQ: AI-Powered Workforce Intelligence & Retention Analytics Platform**
-Team: {TEAM.with_backgrounds()}. Techoholic Capstone, Project 9: Workforce Analytics & Employee Attrition Prediction Platform.
+Team: {TEAM.with_backgrounds()}. Tecoholic Capstone, Project 9: Workforce Analytics & Employee Attrition Prediction Platform.
 
 ## Business problem
 Organizations face workforce attrition and talent-retention challenges (official brief, Project 9). Unplanned exits disrupt teams, add hiring and

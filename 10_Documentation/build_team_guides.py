@@ -43,7 +43,7 @@ It does not describe past contributions; those are recorded only in `Contributio
 
 GUIDES = {
     S: dict(focus="HR domain review, governance, recommendations, training demo labelling, assistant safeguards", items=[
-        ("Problem statement and KPIs", ["10_Documentation/01_Problem_Statement.md", "Official Techoholic capstone brief, Project 9 (p. 9; programme document kept locally, not in the public repo)"],
+        ("Problem statement and KPIs", ["10_Documentation/01_Problem_Statement.md", "Official Tecoholic capstone brief, Project 9 (p. 9; programme document kept locally, not in the public repo)"],
          ["(read) compare the scope table with the brief's Project 9 tasks and KPIs"],
          [f"Four KPIs present: attrition rate {F['attrition_rate']}%, satisfaction {F['satisfaction_index']}/4, retention risk {F['high_pct_workforce']}% High, training effectiveness 'not measurable (observed)' + synthetic demo"],
          ["Why is 16.1% not an annual turnover rate?", "Why is training effectiveness not claimed from observed data?"]),

@@ -79,7 +79,7 @@ txt(s, "From trusted HR data to governed, supportive retention planning", { x: 0
   txt(s, m[0], { x: x + 0.18, y: 3.42, w: 2.6, h: 0.35, fontSize: 16, bold: true, color: "FFFFFF", fontFace: "Cambria" });
   txt(s, m[1], { x: x + 0.18, y: 3.8, w: 2.6, h: 0.45, fontSize: 11, color: HEX.pale });
 });
-txt(s, "Techoholic Capstone  |  December 2026  |  Live app: talentiq-capstone.streamlit.app", { x: 0.7, y: 4.85, w: 8.6, h: 0.3, fontSize: 11, color: HEX.pale });
+txt(s, "Tecoholic Capstone  |  December 2026  |  Live app: talentiq-capstone.streamlit.app", { x: 0.7, y: 4.85, w: 8.6, h: 0.3, fontSize: 11, color: HEX.pale });
 
 // 2. Business problem -----------------------------------------------------------
 s = slide(2, "The business problem", "HR sees attrition only after people leave");

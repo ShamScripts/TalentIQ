@@ -1,4 +1,4 @@
-"""Assemble the Techoholic submission package (13 mandatory deliverables) with a status manifest.
+"""Assemble the Tecoholic submission package (13 mandatory deliverables) with a status manifest.
 Usage: python tools/build_submission.py   ->  12_Final_Submission/TalentIQ_Submission/ and TalentIQ_Submission.zip
 Markdown reports are converted to PDF when pandoc and LibreOffice are available; otherwise the Markdown is included as is."""
 import json, shutil, subprocess, sys
@@ -62,7 +62,7 @@ def main():
     man = pd.DataFrame(rows).fillna("").replace("nan", "")
     team = json.loads((ROOT / "00_Project_Management/team.json").read_text(encoding="utf-8"))
     names = ", ".join(m["name"] for m in team["members"])
-    readme = ["# TalentIQ: Techoholic Capstone submission (Project 9)", "", f"Team: {names}.", "",
+    readme = ["# TalentIQ: Tecoholic Capstone submission (Project 9)", "", f"Team: {names}.", "",
               "Data: IBM HR Analytics Employee Attrition & Performance (fictional; ODbL 1.0 / DbCL 1.0). A separate, clearly labelled synthetic module demonstrates training effectiveness.",
               "External context (separate, never joined to employees or used by the model): UCI Absenteeism at Work (CC BY 4.0, minimised) and BLS JOLTS (public domain). Full attribution: `DATA_SOURCES.md`.",
               "Full reproducible source: https://github.com/ShamScripts/TalentIQ (`python run_all.py`; CI on Ubuntu and Windows).", "", "Brief compliance, bonus-feature evidence, deployment review and contribution register: `00_Brief_Compliance_and_Bonus/`.", "", "## Deliverables and verification status", "",

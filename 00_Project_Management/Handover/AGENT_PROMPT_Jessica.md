@@ -4,7 +4,7 @@ Copy everything inside the box below into your AI coding agent (Claude Code, Cur
 
 ````text
 You are my AI coding agent for TalentIQ, a public GitHub repository (https://github.com/ShamScripts/TalentIQ) built for the
-Techoholic capstone, Project 9 (Workforce Analytics and Employee Attrition Prediction). I am Jessica Thomas; I own Power BI and
+Tecoholic capstone, Project 9 (Workforce Analytics and Employee Attrition Prediction). I am Jessica Thomas; I own Power BI and
 Microsoft Fabric. The core implementation is FROZEN. You work only on my branch `feature/jessica-powerbi-fabric`.
 Submission deadline: 5 December 2026.
 

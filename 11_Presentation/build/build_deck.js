@@ -60,7 +60,7 @@ pres.defineSlideMaster({ title: "DARK", background: { color: HEX.navy },
             { placeholder: { options: { name: "body", type: "body", x: 0.6, y: 2.5, w: 8.8, h: 2.4, fontSize: 16, color: HEX.pale, valign: "top" }, text: "" } }] });
 pres.defineSlideMaster({ title: "CONTENT", background: { color: "FFFFFF" },
   objects: [{ placeholder: { options: { name: "title", type: "title", x: 0.5, y: 0.42, w: 9.0, h: 0.6, fontSize: 24, bold: true, color: C.text1, fontFace: "Cambria", valign: "middle", align: "left", margin: 0 }, text: "" } },
-            { text: { text: "TalentIQ v" + VERSION + "  |  Techoholic Capstone, Project 9  |  IBM data is fictional", options: { x: 0.5, y: 5.28, w: 6.5, h: 0.22, fontSize: 9, color: HEX.muted, margin: 0 } } }],
+            { text: { text: "TalentIQ v" + VERSION + "  |  Tecoholic Capstone, Project 9  |  IBM data is fictional", options: { x: 0.5, y: 5.28, w: 6.5, h: 0.22, fontSize: 9, color: HEX.muted, margin: 0 } } }],
   slideNumber: { x: 9.0, y: 5.28, w: 0.5, h: 0.22, fontSize: 9, color: HEX.muted, align: "right" } });
 
 const ACTS = Object.keys(ACT);
@@ -110,7 +110,7 @@ let s = pres.addSlide({ masterName: "DARK", sectionTitle: ACTS[0] });
 s.addText("TalentIQ", { placeholder: "title" });
 s.addText([{ text: "One workforce intelligence platform: from trusted HR data to supportive retention action", options: { breakLine: true, bold: true, color: "FFFFFF", fontSize: 20 } },
            { text: " ", options: { breakLine: true, fontSize: 8 } },
-           { text: "Techoholic Capstone | Project 9: Workforce Analytics & Employee Attrition Prediction", options: { breakLine: true } },
+           { text: "Tecoholic Capstone | Project 9: Workforce Analytics & Employee Attrition Prediction", options: { breakLine: true } },
            { text: NAMES.join("  |  ") + "  |  December 2026  |  v" + VERSION }], { placeholder: "body" });
 s.addNotes("Open with the purpose, not the technology: TalentIQ helps HR leaders understand where attrition concentrates and act supportively. Say up front that the employee data is IBM's fictional sample, so findings are about a fictional organisation.");
 

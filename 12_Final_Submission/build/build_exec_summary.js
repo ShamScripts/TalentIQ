@@ -62,7 +62,7 @@ const glance = new Table({ width: { size: GW * 4, type: WidthType.DXA }, columnW
 const children = [
   new Paragraph({ spacing: { after: 40 }, children: [new TextRun({ text: "TalentIQ  |  Executive Summary", bold: true, size: 36, color: NAVY, font: "Cambria" })] }),
   new Paragraph({ spacing: { after: 160 }, border: { bottom: { style: BorderStyle.SINGLE, size: 6, color: TEAL, space: 4 } },
-    children: [new TextRun({ text: "AI-Powered Workforce Intelligence & Retention Analytics Platform. Techoholic Capstone, Project 9. " + NAMES_TXT + ", December 2026.", color: MUTED, size: 20 })] }),
+    children: [new TextRun({ text: "AI-Powered Workforce Intelligence & Retention Analytics Platform. Tecoholic Capstone, Project 9. " + NAMES_TXT + ", December 2026.", color: MUTED, size: 20 })] }),
 
   glance,
   h("Problem and approach"),

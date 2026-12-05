@@ -141,7 +141,7 @@ The core is frozen from this commit. No new datasets or scope until Jessica and 
 TalentIQ is now a **three-member team: Shambhavi Jha, Jessica Thomas and Siddhi Mishra**. Single source of truth: `00_Project_Management/team.json`.
 - **Siddhi Mishra:** professional background and contributions are **pending**; nothing has been invented or attributed. Artifacts show "to be confirmed".
 - **Registration:** the official brief (11 pages) contains **no team-size, team-composition or registration rules**, so it neither permits nor forbids three members.
-  **Action:** confirm the change from two to three members with the Techoholic programme coordinators (and update any registration form) before submission.
+  **Action:** confirm the change from two to three members with the Tecoholic programme coordinators (and update any registration form) before submission.
 - Updated: deck (title, motivation slide, provisional presenter on every slide's notes, 6 slides each), speaker script and viva, executive summary
   (still 2 pages), problem statement and governance docs, README, portfolio case studies, LinkedIn drafts, carousel, CV entries, storyboard, publication checklist, trackers.
 - New: `Contribution_Register.xlsx` (who implemented and who validated each of 23 workstreams; all member validations "Pending" until recorded), presentation allocation sheet.

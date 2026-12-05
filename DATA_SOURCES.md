@@ -38,4 +38,4 @@ These sources are **never joined to IBM employees and never used as model featur
 
 ## 4. Not redistributed
 
-The official Techoholic capstone brief is programme material. It is kept locally by the team and is not included in this repository.
+The official Tecoholic capstone brief is programme material. It is kept locally by the team and is not included in this repository.

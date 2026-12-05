@@ -1,7 +1,7 @@
 # D01 Problem Statement | TalentIQ
 
 **TalentIQ: AI-Powered Workforce Intelligence & Retention Analytics Platform**
-Team: Shambhavi Jha (Human Resources and AI-enabled Human Capital Management); Jessica Thomas (Data Analytics); Siddhi Mishra (Applied AI and Intelligent Application Development (focus of project contributions)). Techoholic Capstone, Project 9: Workforce Analytics & Employee Attrition Prediction Platform.
+Team: Shambhavi Jha (Human Resources and AI-enabled Human Capital Management); Jessica Thomas (Data Analytics); Siddhi Mishra (Applied AI and Intelligent Application Development (focus of project contributions)). Tecoholic Capstone, Project 9: Workforce Analytics & Employee Attrition Prediction Platform.
 
 ## Business problem
 Organizations face workforce attrition and talent-retention challenges (official brief, Project 9). Unplanned exits disrupt teams, add hiring and

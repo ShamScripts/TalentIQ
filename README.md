@@ -2,7 +2,7 @@
 
 [![TalentIQ CI](https://github.com/ShamScripts/TalentIQ/actions/workflows/ci.yml/badge.svg)](https://github.com/ShamScripts/TalentIQ/actions/workflows/ci.yml)
 
-An end-to-end people analytics prototype: a hash-verified data pipeline, a star-schema warehouse, an attrition-risk model with a fairness audit, a Power BI report, a Streamlit app and a guarded AI assistant. Built as Project 9 (Workforce Analytics and Employee Attrition Prediction) of the Techoholic capstone programme.
+An end-to-end people analytics prototype: a hash-verified data pipeline, a star-schema warehouse, an attrition-risk model with a fairness audit, a Power BI report, a Streamlit app and a guarded AI assistant. Built as Project 9 (Workforce Analytics and Employee Attrition Prediction) of the Tecoholic capstone programme.
 
 > Predictive analytics should help organizations understand and support their employees, not simply predict who might leave.
 
