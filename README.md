@@ -130,7 +130,7 @@ Windows notes: [`10_Documentation/Windows_Setup_and_Run_Guide.md`](10_Documentat
 
 | Format | Where | How to open |
 |---|---|---|
-| **PBIP project** (in this repository) | `07_PowerBI/TalentIQ/TalentIQ.pbip` (generated) and `07_PowerBI/TalentIQ/TalentIQ_verified.pbip` (saved from Power BI Desktop during verification) | Power BI Desktop (current version; enable the PBIP/PBIR preview features if prompted). Run `python run_all.py` first, then set the `DataFolder` parameter to `<your clone>\data\gold\` and select **Refresh**. Guide: [`07_PowerBI/POWERBI_GUIDE.md`](07_PowerBI/POWERBI_GUIDE.md) |
+| **PBIP project** (in this repository) | `07_PowerBI/TalentIQ/TalentIQ.pbip` (canonical) and `07_PowerBI/TalentIQ/TalentIQ_verified.pbip` (the Desktop save the verified PDF was exported from) | Power BI Desktop (current version; enable the PBIP/PBIR preview features if prompted). Run `python run_all.py` first, then set the `DataFolder` parameter to `<your clone>\data\gold\` and select **Refresh**. Guide: [`07_PowerBI/POWERBI_GUIDE.md`](07_PowerBI/POWERBI_GUIDE.md) |
 | **PBIX file** (single file) | Provided in the academic submission package, not stored in Git | Double-click in Power BI Desktop. If the data path differs on your machine, set the `DataFolder` parameter as above and refresh |
 | **Verified PDF export** | `07_PowerBI/exports/TalentIQ_report_verified.pdf` | Any PDF reader; no Power BI needed |
 
