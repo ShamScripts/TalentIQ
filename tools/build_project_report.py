@@ -34,54 +34,154 @@ ACK = ("We would like to express our sincere gratitude to our instructor, K. D. 
        "the Career Readiness Program for the Academic Year 2026–27. The programme enabled us to apply our learning across "
        "data engineering, analytics, machine learning and artificial intelligence to a practical workforce intelligence problem.")
 
-D = "03_Data_Modelling/diagrams/"
-# (source, chapter title, figures inserted after the chapter heading)
-CHAPTERS = [
-    ("10_Documentation/01_Problem_Statement.md", "Problem Statement", []),
-    ("10_Documentation/10_Technical_Architecture_Review.md", "Technical Architecture",
-     [(D + "01_architecture.png", "System architecture"), (D + "02_data_flow.png", "Data flow, Bronze to Gold")]),
-    ("10_Documentation/02_Data_Quality_Report.md", "Data Quality", []),
-    ("10_Documentation/03_Data_Model.md", "Data Model (Star Schema)", [(D + "03_star_schema.png", "Star schema")]),
-    ("10_Documentation/04_ML_Evaluation_Report.md", "Machine Learning Evaluation", []),
-    ("10_Documentation/06_Training_Effectiveness_Demo.md", "Training Effectiveness KPI", []),
-    ("10_Documentation/12_External_Benchmarks.md", "External Benchmarks", []),
-    ("10_Documentation/08_AI_Assistant_Report.md", "AI Workforce Assistant", []),
-    ("10_Documentation/09_Application_Guide.md", "Web Application", []),
-    ("10_Documentation/05_Business_Recommendations_and_Roadmap.md", "Business Recommendations and Roadmap", []),
-    ("09_Governance/Governance_Framework.md", "Governance Framework", []),
-    ("09_Governance/Model_Card.md", "Model Card", []),
-    ("09_Governance/lineage.md", "Data Lineage", []),
-    ("09_Governance/Data_Licence_and_Provenance.md", "Data Licence and Provenance", []),
-    ("DATA_SOURCES.md", "Data Sources and Acknowledgements", []),
-]
-PB = '```{=openxml}\n<w:p><w:r><w:br w:type="page"/></w:r></w:p>\n```'
-ROT_DIR = Path(tempfile.mkdtemp(prefix="tiq_fig_"))
+FIG_DIR = Path(tempfile.mkdtemp(prefix="tiq_fig_"))
+CONTENT = ROOT / "tools/report_content"
 LINK = re.compile(r"(?<!!)\[([^\]]+)\]\((?!https?:)([^)]+)\)")
 IMG = re.compile(r"!\[([^\]]*)\]\(([^)]+)\)")
+PATHLIKE = re.compile(r"`([^`]*(?:/|\.(?:md|py|sql|json|csv|ipynb|svg|dot|xlsx|pbip|png|txt|joblib|parquet))[^`]*)`")
+PB = '```{=openxml}\n<w:p><w:r><w:br w:type="page"/></w:r></w:p>\n```'
+# Figures placed on landscape pages (identified by caption key) and their width there.
+LANDSCAPE = {"LANDFIG_ARCH": 9.4, "LANDFIG_FLOW": 9.0}
+CAPTIONS = {  # captions for images embedded in source documents
+    "01_evaluation.png": "FIG_EVAL: Held-out test evaluation: ROC curve, precision-recall curve, calibration and confusion matrix at the 0.20 threshold",
+    "02_permutation_importance.png": "FIG_IMP: Permutation importance on the held-out test set",
+}
 
 
-def chapter_md(src: str, title: str, figs) -> str:
+def evaluation_grid() -> Path:
+    """Same four evaluation panels, arranged 2 x 2 instead of in one strip so they are legible on a page."""
+    im = Image.open(ROOT / "06_Machine_Learning/figures/01_evaluation.png"); w, h = im.size; q = w / 4
+    panels = [im.crop((round(i * q), 0, round((i + 1) * q), h)) for i in range(4)]
+    pw = max(x.width for x in panels); grid = Image.new("RGB", (pw * 2, h * 2), "white")
+    for i, x in enumerate(panels):
+        grid.paste(x, ((i % 2) * pw, (i // 2) * h))
+    out = FIG_DIR / "01_evaluation_grid.png"; grid.save(out)
+    return out
+
+
+def clean(src: str, keep=None, drop=(), drop_para=(), shift=0, replace=()) -> str:
+    """Turn a project document into report prose: no title line, no file-path jargon, no version labels,
+    headings renumbered by the report, images given numbered captions."""
     path = ROOT / src
-    lines = path.read_text(encoding="utf-8").splitlines()
+    text = path.read_text(encoding="utf-8")
+    lines = text.splitlines()
     if lines and lines[0].startswith("# "):
         lines = lines[1:]
-    body = "\n".join(lines)
-    body = re.sub(r"^(#{1,5}) ", lambda m: "#" + m.group(1) + " ", body, flags=re.M)  # demote one level
-    body = IMG.sub(lambda m: f"![{m.group(1)}]({(path.parent / m.group(2)).resolve()}){{width=6in}}", body)
-    body = LINK.sub(lambda m: m.group(1), body)  # local file links become plain text
-    out = [f"# {title}", "", f"*Source document: `{src}`*", ""]
-    tail = []
-    for f, cap in figs:
-        src_img = ROOT / f
-        w, h = Image.open(src_img).size
-        if w / h > 1.8:  # wide diagram: rotate onto its own page so it prints at full page height
-            rot = ROT_DIR / (src_img.stem + "_rotated.png")
-            Image.open(src_img).rotate(90, expand=True).save(rot)
-            tail += ["", PB, "", f"![{cap} (rotated for legibility)]({rot}){{height=8.3in}}", ""]
-        else:
-            out += [f"![{cap}]({src_img}){{width=6.2in}}", ""]
-    return "\n".join(out) + body + "\n" + "\n".join(tail) + "\n"
+    text = "\n".join(lines)
+    for a, b in replace:
+        assert a in text, (src, a[:50]); text = text.replace(a, b)
+    # sections: keep/drop by level-2 heading text
+    parts = re.split(r"(?m)^(?=## )", text)
+    out = []
+    for part in parts:
+        head = part.splitlines()[0] if part.startswith("## ") else ""
+        if keep is not None and not any(k in head for k in keep) and not (head == "" and "PREAMBLE" in keep):
+            continue
+        if any(d in head for d in drop) and head:
+            continue
+        out.append(part)
+    text = "".join(out)
+    # paragraphs that only point at files or record build metadata
+    blocks = re.split(r"\n\s*\n", text)
+    blocks = [b for b in blocks if not any(b.lstrip().startswith(d) for d in drop_para)]
+    text = "\n\n".join(blocks)
+    text = re.sub(r"(?m)^(#{2,6}) +\d+(?:\.\d+)*\.? +", r"\1 ", text)                     # source numbering
+    text = re.sub(r" ?\((?:v1\.\d(?:, delivered)?)\)", "", text)                             # version labels
+    text = re.sub(r"\*\*Also delivered \(v1\.\d\):\*\*", "**Also delivered:**", text)
+    text = re.sub(r" ?\((?:see |executed, |evidence: )?`[^`]*`(?:[,;] (?:and )?`[^`]*`)*\)", "", text)  # path-only parentheses
+    text = PATHLIKE.sub(lambda m: Path(m.group(1).rstrip("/")).name, text)                   # remaining paths -> file name
 
+    def img(m):
+        name = Path(m.group(2)).name
+        target = evaluation_grid() if name == "01_evaluation.png" else (path.parent / m.group(2)).resolve()
+        cap = CAPTIONS.get(name, m.group(1))
+        width = "5.6in" if name == "01_evaluation.png" else "6.0in"
+        return f"![{cap}]({target}){{width={width}}}"
+    text = IMG.sub(img, text)
+    text = LINK.sub(lambda m: m.group(1), text)
+    if shift:
+        text = re.sub(r"(?m)^(#{2,5}) ", lambda m: "#" * shift + m.group(1) + " ", text)
+    return text.strip() + "\n"
+
+
+def top_crop(src: Path, ratio: float) -> Path:
+    """Top part of a full-page screenshot (height = ratio x width) so the figure fits one page with its caption."""
+    im = Image.open(src); w, h = im.size
+    out = FIG_DIR / (src.stem + "_top.png"); im.crop((0, 0, w, min(h, round(w * ratio)))).save(out)
+    return out
+
+
+def content(name: str) -> str:
+    return (CONTENT / name).read_text(encoding="utf-8").strip() + "\n"
+
+
+def unnumbered(md: str) -> str:
+    return re.sub(r"(?m)^(#{1,6} .*?)(?: \{-\})?$", r"\1 {-}", md)
+
+
+def number_figures(md: str) -> tuple[str, dict]:
+    """Replace FIG_* / LANDFIG_* keys with sequential figure numbers, in caption order."""
+    keys = []
+    for m in re.finditer(r"!\[((?:LAND)?FIG_[A-Z0-9]+):", md):
+        if m.group(1) not in keys:
+            keys.append(m.group(1))
+    num = {k: i + 1 for i, k in enumerate(keys)}
+    for k in sorted(num, key=len, reverse=True):
+        md = md.replace(f"![{k}:", f"![Figure {num[k]}:").replace(f"({k})", f"(Figure {num[k]})").replace(k, f"{num[k]}")
+    return md, num
+
+
+def assemble() -> tuple[str, dict]:
+    D = ROOT / "03_Data_Modelling/diagrams"
+    S = ROOT / "13_Portfolio/screenshots/app"
+    parts = [
+        content("executive_summary.md"),
+        "# Introduction\n",
+        clean("10_Documentation/01_Problem_Statement.md", drop_para=("**TalentIQ:",),
+              replace=[("(official brief, Project 9)", "(official brief, Project Brief 9)")]),
+        content("introduction_approach.md"),
+        "# Data and Data Quality\n",
+        content("data_intro.md"),
+        clean("10_Documentation/02_Data_Quality_Report.md", drop_para=("Executed by",), shift=1),
+        "# Architecture and Data Model\n",
+        content("architecture.md"),
+        "## Data model\n",
+        clean("10_Documentation/03_Data_Model.md", drop_para=("Diagram:",), shift=1),
+        f"![FIG_STAR: Star schema of the Gold layer]({D / '03_star_schema.png'}){{width=6.3in}}\n",
+        f"![LANDFIG_ARCH: TalentIQ architecture, from the verified raw file to the dashboard, application and assistant]({D / '01_architecture.png'}){{width=6.3in}}\n",
+        f"![LANDFIG_FLOW: Data flow from Bronze to Gold]({D / '02_data_flow.png'}){{width=6.3in}}\n",
+        content("eda.md"),
+        "# Attrition Prediction and Retention Risk\n",
+        clean("10_Documentation/04_ML_Evaluation_Report.md", drop_para=("Notebook:",)),
+        "# Training Effectiveness KPI\n",
+        clean("10_Documentation/06_Training_Effectiveness_Demo.md",
+              replace=[("`src/talentiq/training_demo.py` generates a reproducible demonstration", "A seeded generator produces a reproducible demonstration")]),
+        "# External Labour-Market Context\n",
+        clean("10_Documentation/12_External_Benchmarks.md", keep=("PREAMBLE", "Design rules", "UCI results", "JOLTS results", "Comparability caveats"),
+              drop_para=("Approved by the team",),
+              replace=[(" and by `tests/test_benchmarks.py` (no reference to benchmarks in the model code)", " and by an automated test confirming that the model code never references benchmarks"),
+                       ("If the files are not present, `load_benchmarks.py` reports \"awaiting manual download\" and the rest of the build is unaffected.", "If the files are not present, the benchmark loader reports that they are awaiting download and the rest of the build is unaffected.")]),
+        content("dashboard.md"),
+        clean("10_Documentation/09_Application_Guide.md", drop_para=("Run:",), shift=1,
+              replace=[(" Screenshots: `13_Portfolio/screenshots/app/`. Tests: `tests/test_app.py`.", " Automated tests render every page and exercise the filters and chat.")]),
+        f"![FIG_APP: Predictive retention module of the Streamlit application (top of the page)]({top_crop(S / '06_predictive_retention.png', 0.85)}){{width=6.0in}}\n",
+        "## AI workforce assistant\n",
+        clean("10_Documentation/08_AI_Assistant_Report.md", shift=1),
+        f"![FIG_ASSIST: The assistant answering a method question by quoting project documents with citations]({S / '10_assistant_docs_answer.png'}){{width=6.3in}}\n",
+        "# Governance and Responsible AI\n",
+        clean("09_Governance/Governance_Framework.md", drop_para=("Applies to v1.0",),
+              replace=[("- Model card: `Model_Card.md`.", "- Model card: Appendix B."),
+                       ("in `00_Project_Management/Contribution_Register.xlsx`, not inferred.", "in the contribution register (Appendix C), not inferred.")]),
+        "# Business Recommendations and Roadmap\n",
+        clean("10_Documentation/05_Business_Recommendations_and_Roadmap.md",
+              replace=[("Each recommendation is linked to evidence (insight IDs from `08_AI_Insights/AI_Insights_Report.md`).",
+                        "Each recommendation is linked to evidence from the grounded insights engine (insight labels I01 to I13), whose figures are reported in Chapters 4 and 5.")]),
+        content("conclusion.md"),
+        unnumbered("# Appendix A: Data Sources, Licences and Lineage\n\n" + clean("DATA_SOURCES.md") + "\n## Data lineage\n\n" + clean("09_Governance/lineage.md")),
+        unnumbered("# Appendix B: Model Card\n\n" + clean("09_Governance/Model_Card.md")),
+        unnumbered(contributions_md()),
+    ]
+    return number_figures("\n\n".join(parts))
 
 def contributions_md() -> str:
     ws = openpyxl.load_workbook(ROOT / "00_Project_Management/Contribution_Register.xlsx")["Contribution_Register"]
@@ -89,7 +189,7 @@ def contributions_md() -> str:
     hdr = rows[0]
     ix = {h: i for i, h in enumerate(hdr)}
     v = lambda r, k: "" if r[ix[k]] in (None, "None") else str(r[ix[k]]).replace("|", "/").replace("\n", " ")
-    md = ["# Contribution Register", "", "*Source: `00_Project_Management/Contribution_Register.xlsx` (reproduced as recorded).*", "",
+    md = ["# Appendix C: Contribution Register", "", "The register records the team member who directed, owns and is accountable for each workstream, with the date and evidence. It is reproduced as recorded.", "",
           "| ID | Workstream | Implemented by | Date | Notes |",
           "|:" + "-"*3 + "|:" + "-"*20 + "|:" + "-"*15 + "|:" + "-"*8 + "|:" + "-"*30 + "|"]
     for r in rows[1:]:
@@ -195,7 +295,7 @@ def build_cover(doc: Document, anchor):
     p = para(); p.add_run().add_break(WD_BREAK.PAGE)
 
 
-def post_process(src: Path, dst: Path):
+def post_process(src: Path, dst: Path, landscape: dict | None = None):
     doc = Document(str(src))
     style_doc(doc)
     body = doc.element.body
@@ -244,7 +344,65 @@ def post_process(src: Path, dst: Path):
     r = fp.add_run("TalentIQ  |  " + ACAD["capstone_short"] + "  |  " + ACAD["institution"] + "  ·  " + ACAD["training_partner"] + "  |  Page ")
     r.font.size = Pt(8.5); r.font.color.rgb = MUTED
     fr = field(fp, "PAGE"); fr.font.size = Pt(8.5); fr.font.color.rgb = MUTED
+    # figure captions and figure paragraphs
+    for par in doc.paragraphs:
+        sn = par.style.name if par.style is not None else ""
+        if sn in ("Image Caption", "Table Caption"):
+            par.alignment = WD_ALIGN_PARAGRAPH.CENTER
+            par.paragraph_format.space_after = Pt(10)
+            for r in par.runs:
+                r.font.size = Pt(9.5); r.italic = True; r.font.color.rgb = MUTED
+        elif sn in ("Captioned Figure", "Figure"):
+            par.alignment = WD_ALIGN_PARAGRAPH.CENTER
+            par.paragraph_format.keep_with_next = True
+    if landscape:
+        place_landscape(doc, landscape)
     doc.save(str(dst))
+
+
+def place_landscape(doc: Document, landscape: dict):
+    """Put the wide diagrams on landscape pages (one section) instead of rotating them."""
+    from copy import deepcopy
+    body = doc.element.body
+    final = body.find(qn("w:sectPr"))
+    caps = {}
+    for par in doc.paragraphs:
+        m = re.match(r"Figure (\d+):", par.text.strip())
+        if m and int(m.group(1)) in landscape:
+            caps[int(m.group(1))] = par
+    nums = sorted(caps)
+    assert nums == sorted(landscape), ("landscape captions not found", nums)
+    first_img = caps[nums[0]]._p.getprevious()
+    # end the preceding portrait section just before the first landscape figure
+    sp = OxmlElement("w:p"); ppr = OxmlElement("w:pPr"); ppr.append(deepcopy(final)); sp.append(ppr)
+    first_img.addprevious(sp)
+    for n in nums[1:]:
+        img = caps[n]._p.getprevious()
+        ip = img.find(qn("w:pPr"))
+        if ip is None:
+            ip = OxmlElement("w:pPr"); img.insert(0, ip)
+        pb = OxmlElement("w:pageBreakBefore"); ip.insert(0, pb)
+    for n in nums:  # widen the drawings to the landscape text width
+        img = caps[n]._p.getprevious(); f = landscape[n]
+        for tag in ("wp:extent", "a:ext"):
+            for e in img.iter(qn(tag)):
+                cx, cy = int(e.get("cx")), int(e.get("cy"))
+                scale = f * 914400 / cx
+                e.set("cx", str(int(cx * scale))); e.set("cy", str(int(cy * scale)))
+    land = deepcopy(final)
+    for e in list(land):
+        if e.tag in (qn("w:headerReference"), qn("w:footerReference"), qn("w:titlePg")):
+            land.remove(e)
+    pg = land.find(qn("w:pgSz")); w, h = pg.get(qn("w:w")), pg.get(qn("w:h"))
+    pg.set(qn("w:w"), h); pg.set(qn("w:h"), w); pg.set(qn("w:orient"), "landscape")
+    last_cap = caps[nums[-1]]._p
+    cp = last_cap.find(qn("w:pPr"))
+    if cp is None:
+        cp = OxmlElement("w:pPr"); last_cap.insert(0, cp)
+    cp.append(land)
+    for e in list(final):  # later portrait pages show the footer on their first page
+        if e.tag == qn("w:titlePg"):
+            final.remove(e)
 
 
 UNO = r'''
@@ -293,18 +451,15 @@ def update_toc_and_pdf(docx: Path, pdf: Path):
 
 
 def main():
-    md = ["---", f'title: "TalentIQ Project Report"', "---", ""]
-    md = []
-    for src, title, figs in CHAPTERS:
-        md.append(chapter_md(src, title, figs))
-    md.append(contributions_md())
+    md, fignum = assemble()
+    landscape = {fignum[k]: w for k, w in LANDSCAPE.items()}
     with tempfile.TemporaryDirectory() as td:
-        mdp = Path(td) / "report.md"; mdp.write_text("\n\n".join(md), encoding="utf-8")
+        mdp = Path(td) / "report.md"; mdp.write_text(md, encoding="utf-8")
         raw = Path(td) / "raw.docx"
-        subprocess.run(["pandoc", str(mdp), "-f", "markdown+pipe_tables-implicit_figures+implicit_figures", "-o", str(raw),
-                        "--toc", "--toc-depth=2", "--resource-path", str(ROOT)], check=True)
+        subprocess.run(["pandoc", str(mdp), "-f", "markdown+pipe_tables+implicit_figures", "-o", str(raw),
+                        "--toc", "--toc-depth=1", "--number-sections", "--resource-path", str(ROOT)], check=True)
         out = OUT_DIR / "TalentIQ_Project_Report.docx"
-        post_process(raw, out)
+        post_process(raw, out, landscape)
     pdf = OUT_DIR / "TalentIQ_Project_Report.pdf"
     if pdf.exists():
         pdf.unlink()
