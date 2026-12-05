@@ -18,7 +18,7 @@ const VERSION = (fs.readFileSync("src/talentiq/__init__.py", "utf8").match(/__ve
 const NAMES = TEAM.members.map(m => m.name);
 const ACAD = JSON.parse(fs.readFileSync("assets/branding/academic.json"));
 const LOGO_BITS = ACAD.logos.institution, LOGO_TEC = ACAD.logos.training_partner;
-const BITS_AR = 777 / 1050, TEC_AR = 789 / 864;  // width / height of the supplied logos (unchanged proportions)
+const BITS_AR = 444 / 600, TEC_AR = 548 / 600;  // width / height of the supplied logos (unchanged proportions)
 const PBI_DIR = "07_PowerBI/exports";
 const PBI_PAGES = fs.existsSync(PBI_DIR) ? fs.readdirSync(PBI_DIR).filter(f => /^page-\d+\.png$/.test(f)).sort((a, b) => parseInt(a.match(/\d+/)) - parseInt(b.match(/\d+/))) : [];
 const PBI_OK = PBI_PAGES.length > 0 && fs.existsSync("07_PowerBI/verification.json") && JSON.parse(fs.readFileSync("07_PowerBI/verification.json")).status === "verified";
