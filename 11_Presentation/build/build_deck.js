@@ -16,6 +16,9 @@ const PRESENTERS = JSON.parse(fs.readFileSync("11_Presentation/build/presenters.
 const ST = JSON.parse(fs.readFileSync("00_Project_Management/integration_status.json"));
 const VERSION = (fs.readFileSync("src/talentiq/__init__.py", "utf8").match(/__version__ = "([^"]+)"/) || [, "?"])[1];
 const NAMES = TEAM.members.map(m => m.name);
+const ACAD = JSON.parse(fs.readFileSync("assets/branding/academic.json"));
+const LOGO_BITS = ACAD.logos.institution, LOGO_TEC = ACAD.logos.training_partner;
+const BITS_AR = 777 / 1050, TEC_AR = 789 / 864;  // width / height of the supplied logos (unchanged proportions)
 const PBI_DIR = "07_PowerBI/exports";
 const PBI_PAGES = fs.existsSync(PBI_DIR) ? fs.readdirSync(PBI_DIR).filter(f => /^page-\d+\.png$/.test(f)).sort((a, b) => parseInt(a.match(/\d+/)) - parseInt(b.match(/\d+/))) : [];
 const PBI_OK = PBI_PAGES.length > 0 && fs.existsSync("07_PowerBI/verification.json") && JSON.parse(fs.readFileSync("07_PowerBI/verification.json")).status === "verified";
@@ -60,7 +63,9 @@ pres.defineSlideMaster({ title: "DARK", background: { color: HEX.navy },
             { placeholder: { options: { name: "body", type: "body", x: 0.6, y: 2.5, w: 8.8, h: 2.4, fontSize: 16, color: HEX.pale, valign: "top" }, text: "" } }] });
 pres.defineSlideMaster({ title: "CONTENT", background: { color: "FFFFFF" },
   objects: [{ placeholder: { options: { name: "title", type: "title", x: 0.5, y: 0.42, w: 9.0, h: 0.6, fontSize: 24, bold: true, color: C.text1, fontFace: "Cambria", valign: "middle", align: "left", margin: 0 }, text: "" } },
-            { text: { text: "TalentIQ v" + VERSION + "  |  Tecoholic Capstone, Project 9  |  IBM data is fictional", options: { x: 0.5, y: 5.28, w: 6.5, h: 0.22, fontSize: 9, color: HEX.muted, margin: 0 } } }],
+            { text: { text: "TalentIQ  |  " + ACAD.institution + "  \u00b7  " + ACAD.training_partner + "  |  " + ACAD.course + "  |  " + ACAD.capstone_short + "  |  Fictional IBM data", options: { x: 0.5, y: 5.28, w: 7.6, h: 0.22, fontSize: 8, color: HEX.muted, margin: 0 } } },
+            { image: { x: 8.28, y: 5.19, w: 0.3 * BITS_AR, h: 0.3, path: LOGO_BITS } },
+            { image: { x: 8.56, y: 5.2, w: 0.27 * TEC_AR, h: 0.27, path: LOGO_TEC } }],
   slideNumber: { x: 9.0, y: 5.28, w: 0.5, h: 0.22, fontSize: 9, color: HEX.muted, align: "right" } });
 
 const ACTS = Object.keys(ACT);
@@ -106,12 +111,25 @@ const FABRIC_LINE = FABRIC_OK ? "Microsoft Fabric (bonus): Bronze-Silver-Gold no
 
 // ---------------- Act 1: Why TalentIQ ----------------
 pres.addSection({ title: ACTS[0] });
-let s = pres.addSlide({ masterName: "DARK", sectionTitle: ACTS[0] });
-s.addText("TalentIQ", { placeholder: "title" });
-s.addText([{ text: "One workforce intelligence platform: from trusted HR data to supportive retention action", options: { breakLine: true, bold: true, color: "FFFFFF", fontSize: 20 } },
-           { text: " ", options: { breakLine: true, fontSize: 8 } },
-           { text: "Tecoholic Capstone | Project 9: Workforce Analytics & Employee Attrition Prediction", options: { breakLine: true } },
-           { text: NAMES.join("  |  ") + "  |  December 2026  |  v" + VERSION }], { placeholder: "body" });
+let s = pres.addSlide({ sectionTitle: ACTS[0] });
+s.background = { color: HEX.navy };
+// Academic branding band: logos on white so their original colours stay true.
+s.addShape(pres.shapes.RECTANGLE, { x: 0, y: 0, w: 10, h: 1.05, fill: { color: "FFFFFF" }, line: { color: "FFFFFF" } });
+s.addShape(pres.shapes.RECTANGLE, { x: 0, y: 1.05, w: 10, h: 0.05, fill: { color: HEX.teal }, line: { color: HEX.teal } });
+s.addImage({ path: LOGO_BITS, x: 0.5, y: 0.1, w: 0.85 * BITS_AR, h: 0.85, altText: "BITS Pilani, Dubai Campus logo" });
+s.addImage({ path: LOGO_TEC, x: 9.5 - 0.78 * TEC_AR, y: 0.135, w: 0.78 * TEC_AR, h: 0.78, altText: "Tecoholic logo" });
+txt(s, [{ text: ACAD.programme, options: { breakLine: true, bold: true } }, { text: ACAD.course + "  |  " + ACAD.institution + "  |  " + ACAD.training_partner }],
+    { x: 1.35, y: 0.22, w: 7.3, h: 0.62, fontSize: 12, color: HEX.navy, align: "center", valign: "middle" });
+txt(s, "TalentIQ", { x: 0.6, y: 1.3, w: 8.8, h: 0.85, fontSize: 44, bold: true, color: "FFFFFF", fontFace: "Cambria" });
+txt(s, ACAD.project_subtitle, { x: 0.6, y: 2.12, w: 8.8, h: 0.45, fontSize: 20, color: "FFFFFF", fontFace: "Cambria" });
+txt(s, "One workforce intelligence platform: from trusted HR data to supportive retention action", { x: 0.6, y: 2.58, w: 8.8, h: 0.35, fontSize: 13, italic: true, color: HEX.pale });
+txt(s, ACAD.capstone, { x: 0.6, y: 3.1, w: 8.8, h: 0.32, fontSize: 13, bold: true, color: HEX.pale });
+s.addShape(pres.shapes.LINE, { x: 0.6, y: 3.58, w: 8.8, h: 0, line: { color: "3A5A7A", width: 0.75 } });
+txt(s, [{ text: "Submitted by", options: { breakLine: true, fontSize: 10, color: HEX.pale } }, { text: ACAD.submitted_by.join("   |   "), options: { bold: true, fontSize: 15, color: "FFFFFF" } }],
+    { x: 0.6, y: 3.72, w: 5.6, h: 0.65, fontFace: "Calibri" });
+txt(s, [{ text: "Under the guidance of", options: { breakLine: true, fontSize: 10, color: HEX.pale } }, { text: ACAD.instructor, options: { bold: true, fontSize: 15, color: "FFFFFF" } }],
+    { x: 6.4, y: 3.72, w: 3.0, h: 0.65, align: "right" });
+txt(s, ACAD.submission_date + "  |  TalentIQ v" + VERSION + "  |  " + ACAD.live_app.replace("https://", ""), { x: 0.6, y: 4.85, w: 8.8, h: 0.3, fontSize: 11, color: HEX.pale });
 s.addNotes("Open with the purpose, not the technology: TalentIQ helps HR leaders understand where attrition concentrates and act supportively. Say up front that the employee data is IBM's fictional sample, so findings are about a fictional organisation.");
 
 s = content(ACTS[0], "A familiar problem, chosen for the perspectives we bring",
@@ -375,14 +393,21 @@ road.forEach((r, i) => { const y = 1.15 + i * 1.18; card(s, 5.95, y, 3.55, 1.05,
   txt(s, r[1], { x: 6.1, y: y + 0.4, w: 3.3, h: 0.6, fontSize: 11, color: r[4] }); });
 takeaway(s, "Pilot, measure, then scale: the platform makes each step measurable.", HEX.purple);
 
-s = pres.addSlide({ masterName: "DARK", sectionTitle: ACTS[3] });
-s.addText("Understand, then support", { placeholder: "title" });
+s = pres.addSlide({ sectionTitle: ACTS[3] });
+s.background = { color: HEX.navy };
+txt(s, "Understand, then support", { x: 0.6, y: 0.45, w: 6.8, h: 0.8, fontSize: 36, bold: true, color: "FFFFFF", fontFace: "Cambria", valign: "middle" });
 s.addText([{ text: "We found: ", options: { bold: true, color: "FFFFFF" } }, { text: "attrition concentrates in early-tenure, entry-level roles under sustained overtime.", options: { breakLine: true } },
            { text: "We built: ", options: { bold: true, color: "FFFFFF" } }, { text: "one platform where data, model, dashboard, app and assistant share a single governed warehouse, with figures reconciled across them.", options: { breakLine: true } },
            { text: "We recommend: ", options: { bold: true, color: "FFFFFF" } }, { text: "supportive pilots for the highest-risk segments, measured against a comparison group.", options: { breakLine: true } },
            { text: "We are honest about limits: ", options: { bold: true, color: "FFFFFF" } }, { text: "fictional single-snapshot data; associations, not causes; a disclosed fairness gap.", options: { breakLine: true } },
-           { text: " ", options: { breakLine: true, fontSize: 8 } },
-           { text: "Thank you. Questions?", options: { bold: true, color: "FFFFFF", fontSize: 20 } }], { placeholder: "body", fontSize: 15, paraSpaceAfter: 6 });
+           { text: " ", options: { breakLine: true, fontSize: 6 } }, { text: "Thank you. Questions?", options: { bold: true, color: "FFFFFF", fontSize: 20 } }], { isTextBox: true, x: 0.6, y: 1.4, w: 8.8, h: 3.4, fontSize: 15, color: HEX.pale, valign: "top", paraSpaceAfter: 6, margin: 0 });
+s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 7.65, y: 0.25, w: 1.85, h: 0.78, fill: { color: "FFFFFF" }, line: { color: "FFFFFF" }, rectRadius: 0.06 });
+s.addImage({ path: LOGO_BITS, x: 7.82, y: 0.31, w: 0.66 * BITS_AR, h: 0.66, altText: "BITS Pilani, Dubai Campus logo" });
+s.addImage({ path: LOGO_TEC, x: 8.83, y: 0.34, w: 0.6 * TEC_AR, h: 0.6, altText: "Tecoholic logo" });
+s.addShape(pres.shapes.LINE, { x: 0.6, y: 4.93, w: 8.8, h: 0, line: { color: "3A5A7A", width: 0.75 } });
+txt(s, ACAD.submitted_by.join("  |  ") + "   |   Under the guidance of " + ACAD.instructor + "   |   " + ACAD.institution + " and " + ACAD.training_partner,
+    { x: 0.6, y: 5.0, w: 8.8, h: 0.24, fontSize: 10, color: "FFFFFF" });
+txt(s, ACAD.github.replace("https://", "") + "   |   " + ACAD.live_app.replace("https://", ""), { x: 0.6, y: 5.25, w: 8.8, h: 0.24, fontSize: 10, color: HEX.pale });
 s.addNotes("Each member delivers one line. Close on the philosophy: the purpose of predicting attrition is to support people earlier. Then invite questions; answers are prepared in 11_Presentation/Viva_Question_Bank.md.");
 
 (async () => {

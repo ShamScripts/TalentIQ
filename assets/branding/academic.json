@@ -1,0 +1,26 @@
+{
+ "project_title": "TalentIQ",
+ "project_subtitle": "AI-Powered Workforce Intelligence & Retention Analytics Platform",
+ "full_title": "TalentIQ – AI-Powered Workforce Intelligence & Retention Analytics Platform",
+ "programme": "Career Readiness Program for the Academic Year 2026–27",
+ "programme_short": "Career Readiness Program 2026–27",
+ "course": "AI for Data Engineering & Analytics",
+ "capstone": "Project Brief 9 – Workforce Analytics & Employee Attrition Prediction Platform",
+ "capstone_short": "Project Brief 9",
+ "institution": "BITS Pilani, Dubai Campus",
+ "training_partner": "Tecoholic",
+ "instructor": "K. D. Pathak",
+ "submitted_by": [
+  "Shambhavi Jha",
+  "Jessica Thomas",
+  "Siddhi Mishra"
+ ],
+ "submission_date": "5 December 2026",
+ "github": "https://github.com/ShamScripts/TalentIQ",
+ "live_app": "https://talentiq-capstone.streamlit.app",
+ "logos": {
+  "institution": "assets/branding/bits_pilani_dubai_logo.png",
+  "training_partner": "assets/branding/tecoholic_logo.png"
+ },
+ "logo_note": "Official logos supplied by the team (BITS Pilani, Dubai Campus; Tecoholic). Only uniform white or transparent margins were trimmed; colours and proportions unchanged."
+}

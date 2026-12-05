@@ -2,7 +2,8 @@
 // Run from repo root: node 12_Final_Submission/build/build_exec_summary.js
 const fs = require("fs");
 const { Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell, WidthType, ShadingType, AlignmentType,
-        LevelFormat, BorderStyle, Footer, PageNumber } = require("docx");
+        LevelFormat, BorderStyle, Footer, PageNumber, ImageRun, VerticalAlign } = require("docx");
+const ACAD = JSON.parse(fs.readFileSync("assets/branding/academic.json"));
 const F = JSON.parse(fs.readFileSync("08_AI_Insights/facts.json"));
 const PBI_OK = fs.existsSync("07_PowerBI/verification.json") && JSON.parse(fs.readFileSync("07_PowerBI/verification.json")).status === "verified";
 const PBI_TXT = PBI_OK ? ", with KPIs reconciled to SQL." : "; its Desktop refresh and KPI reconciliation are being completed.";
@@ -22,7 +23,7 @@ print(json.dumps({'y_last': int(q.index.max()), 'q_last': float(q.iloc[-1]), 'y_
 const RU = JSON.parse(fs.readFileSync("rag/retrieval_eval_unseen.json"));
 const NAVY = "14324F", TEAL = "1A9E8F", MUTED = "5B6B7F";
 
-const p = (text, o = {}) => new Paragraph({ spacing: { after: 100 }, ...o, children: (Array.isArray(text) ? text : [text]).map(t => typeof t === "string" ? new TextRun(t) : t) });
+const p = (text, o = {}) => new Paragraph({ spacing: { after: 100 }, alignment: AlignmentType.JUSTIFIED, widowControl: true, ...o, children: (Array.isArray(text) ? text : [text]).map(t => typeof t === "string" ? new TextRun(t) : t) });
 const b = (t) => new TextRun({ text: t, bold: true });
 const h = (t) => new Paragraph({ heading: "Heading1", children: [new TextRun(t)] });
 const li = (parts) => new Paragraph({ numbering: { reference: "dots", level: 0 }, spacing: { after: 60 }, children: parts.map(t => typeof t === "string" ? new TextRun(t) : t) });
@@ -59,10 +60,24 @@ const gcell = (big, small) => new TableCell({ width: { size: GW, type: WidthType
 const glance = new Table({ width: { size: GW * 4, type: WidthType.DXA }, columnWidths: [GW, GW, GW, GW], rows: [new TableRow({ children: [
   gcell(F.headcount, "employees (fictional IBM snapshot)"), gcell("27 / 27", "data-quality checks passed (1 info)"),
   gcell(F.test_auc, "held-out ROC-AUC (baseline 0.500)"), gcell(F.high_obs + "%", "observed attrition in High risk band")] })] });
+const LOGO_H = 56; // px at 96 dpi (about 0.58 in); widths keep the supplied aspect ratios
+const noB = { top: { style: BorderStyle.NONE, size: 0, color: "FFFFFF" }, bottom: { style: BorderStyle.NONE, size: 0, color: "FFFFFF" }, left: { style: BorderStyle.NONE, size: 0, color: "FFFFFF" }, right: { style: BorderStyle.NONE, size: 0, color: "FFFFFF" } };
+const logoCell = (file, ar, w, align, alt) => new TableCell({ width: { size: w, type: WidthType.DXA }, borders: noB, verticalAlign: VerticalAlign.CENTER, margins: { top: 0, bottom: 0, left: 0, right: 0 },
+  children: [new Paragraph({ alignment: align, children: [new ImageRun({ type: "png", data: fs.readFileSync(file), transformation: { width: Math.round(LOGO_H * ar), height: LOGO_H }, altText: { title: alt, description: alt, name: alt } })] })] });
+const HW = [1000, 7026, 1000];
+const brandHeader = new Table({ width: { size: 9026, type: WidthType.DXA }, columnWidths: HW, borders: { ...noB, insideHorizontal: noB.top, insideVertical: noB.top }, rows: [new TableRow({ children: [
+  logoCell(ACAD.logos.institution, 777 / 1050, HW[0], AlignmentType.LEFT, "BITS Pilani, Dubai Campus logo"),
+  new TableCell({ width: { size: HW[1], type: WidthType.DXA }, borders: noB, verticalAlign: VerticalAlign.CENTER, children: [
+    new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 0 }, children: [new TextRun({ text: "TalentIQ  |  Executive Summary", bold: true, size: 32, color: NAVY, font: "Cambria" })] }),
+    new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 0 }, children: [new TextRun({ text: ACAD.project_subtitle, size: 18, color: NAVY })] }),
+    new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 0 }, children: [new TextRun({ text: ACAD.programme + "  |  " + ACAD.course, size: 15, color: MUTED })] }),
+    new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 0 }, children: [new TextRun({ text: ACAD.capstone_short + "  |  " + ACAD.institution + " and " + ACAD.training_partner + "  |  " + ACAD.submission_date, size: 15, color: MUTED })] }),
+    new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 0 }, children: [new TextRun({ text: "Submitted by " + ACAD.submitted_by.slice(0, -1).join(", ") + " and " + ACAD.submitted_by[ACAD.submitted_by.length - 1] + "  |  Instructor: " + ACAD.instructor, size: 15, color: MUTED })] })] }),
+  logoCell(ACAD.logos.training_partner, 789 / 864, HW[2], AlignmentType.RIGHT, "Tecoholic logo")] })] });
+const brandRule = new Paragraph({ spacing: { before: 40, after: 120 }, border: { bottom: { style: BorderStyle.SINGLE, size: 6, color: TEAL, space: 1 } }, children: [] });
 const children = [
-  new Paragraph({ spacing: { after: 40 }, children: [new TextRun({ text: "TalentIQ  |  Executive Summary", bold: true, size: 36, color: NAVY, font: "Cambria" })] }),
-  new Paragraph({ spacing: { after: 160 }, border: { bottom: { style: BorderStyle.SINGLE, size: 6, color: TEAL, space: 4 } },
-    children: [new TextRun({ text: "AI-Powered Workforce Intelligence & Retention Analytics Platform. Tecoholic Capstone, Project 9. " + NAMES_TXT + ", December 2026.", color: MUTED, size: 20 })] }),
+  brandHeader,
+  brandRule,
 
   glance,
   h("Problem and approach"),
