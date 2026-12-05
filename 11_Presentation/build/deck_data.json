@@ -1,342 +1,342 @@
 {
- "facts": {
-  "headcount": "1,470",
-  "leavers": "237",
-  "attrition_rate": "16.1",
-  "satisfaction_index": "2.72",
-  "pct_job_satisfied": "61.3",
-  "avg_trainings": "2.8",
-  "median_tenure_leavers": "3",
-  "median_tenure_stayers": "6",
-  "median_income_leavers": "3,202",
-  "median_income_stayers": "5,204",
-  "sat_leavers": "2.51",
-  "sat_stayers": "2.76",
-  "training_rho": "-0.05",
-  "dept_sales_rate": "20.6",
-  "dept_sales_n": "446",
-  "dept_hr_rate": "19.1",
-  "dept_hr_n": "63",
-  "dept_rnd_rate": "13.8",
-  "dept_rnd_n": "961",
-  "role_salesrep_rate": "39.8",
-  "role_salesrep_n": "83",
-  "role_labtech_rate": "23.9",
-  "role_labtech_n": "259",
-  "role_resdir_rate": "2.5",
-  "role_resdir_n": "80",
-  "role_manager_rate": "4.9",
-  "role_manager_n": "102",
-  "tenure_01_rate": "34.9",
-  "tenure_01_n": "215",
-  "tenure_20_rate": "9.7",
-  "ot_yes_rate": "30.5",
-  "ot_no_rate": "10.4",
-  "ot_yes_n": "416",
-  "ot_ratio": "2.9",
-  "level1_rate": "26.3",
-  "level1_n": "543",
-  "pay_below_rate": "19.1",
-  "pay_mid_rate": "15.4",
-  "wlb1_rate": "31.2",
-  "wlb1_n": "80",
-  "seg_rate": "61.5",
-  "seg_n": "65",
-  "seg_leavers": "40",
-  "model": "logistic regression",
-  "test_auc": "0.804",
-  "test_prauc": "0.592",
-  "baseline_prauc": "0.160",
-  "test_n": "294",
-  "test_pos": "47",
-  "test_tp": "30",
-  "test_recall": "64",
-  "test_precision": "41",
-  "auc_ci_lo": "0.72",
-  "auc_ci_hi": "0.87",
-  "thr_f2": "0.20",
-  "thr_f1": "0.30",
-  "high_n": "266",
-  "high_obs": "52.6",
-  "high_share_leavers": "59",
-  "low_obs": "6.4",
-  "high_pct_workforce": "18.1",
-  "recall_50plus": "44",
-  "recall_18_29": "84",
-  "recall_female": "75",
-  "recall_male": "69",
-  "prauc_with_protected": "0.663",
-  "prauc_without_protected": "0.646",
-  "top1": "overtime",
-  "top2": "monthly income",
-  "top3": "job satisfaction"
- },
- "tenure": [
-  [
-   "0-1 yrs",
-   34.88
+  "facts": {
+    "headcount": "1,470",
+    "leavers": "237",
+    "attrition_rate": "16.1",
+    "satisfaction_index": "2.72",
+    "pct_job_satisfied": "61.3",
+    "avg_trainings": "2.8",
+    "median_tenure_leavers": "3",
+    "median_tenure_stayers": "6",
+    "median_income_leavers": "3,202",
+    "median_income_stayers": "5,204",
+    "sat_leavers": "2.51",
+    "sat_stayers": "2.76",
+    "training_rho": "-0.05",
+    "dept_sales_rate": "20.6",
+    "dept_sales_n": "446",
+    "dept_hr_rate": "19.0",
+    "dept_hr_n": "63",
+    "dept_rnd_rate": "13.8",
+    "dept_rnd_n": "961",
+    "role_salesrep_rate": "39.8",
+    "role_salesrep_n": "83",
+    "role_labtech_rate": "23.9",
+    "role_labtech_n": "259",
+    "role_resdir_rate": "2.5",
+    "role_resdir_n": "80",
+    "role_manager_rate": "4.9",
+    "role_manager_n": "102",
+    "tenure_01_rate": "34.9",
+    "tenure_01_n": "215",
+    "tenure_20_rate": "9.7",
+    "ot_yes_rate": "30.5",
+    "ot_no_rate": "10.4",
+    "ot_yes_n": "416",
+    "ot_ratio": "2.9",
+    "level1_rate": "26.3",
+    "level1_n": "543",
+    "pay_below_rate": "19.0",
+    "pay_mid_rate": "15.4",
+    "wlb1_rate": "31.3",
+    "wlb1_n": "80",
+    "seg_rate": "61.5",
+    "seg_n": "65",
+    "seg_leavers": "40",
+    "model": "logistic regression",
+    "test_auc": "0.804",
+    "test_prauc": "0.592",
+    "baseline_prauc": "0.160",
+    "test_n": "294",
+    "test_pos": "47",
+    "test_tp": "30",
+    "test_recall": "64",
+    "test_precision": "41",
+    "auc_ci_lo": "0.72",
+    "auc_ci_hi": "0.87",
+    "thr_f2": "0.20",
+    "thr_f1": "0.30",
+    "high_n": "266",
+    "high_obs": "52.6",
+    "high_share_leavers": "59",
+    "low_obs": "6.4",
+    "high_pct_workforce": "18.1",
+    "recall_50plus": "44",
+    "recall_18_29": "84",
+    "recall_female": "75",
+    "recall_male": "69",
+    "prauc_with_protected": "0.663",
+    "prauc_without_protected": "0.646",
+    "top1": "overtime",
+    "top2": "monthly income",
+    "top3": "job satisfaction"
+  },
+  "tenure": [
+    [
+      "0-1 yrs",
+      34.88
+    ],
+    [
+      "2-4 yrs",
+      18.08
+    ],
+    [
+      "5-9 yrs",
+      11.07
+    ],
+    [
+      "10-19 yrs",
+      10.62
+    ],
+    [
+      "20+ yrs",
+      9.68
+    ]
   ],
-  [
-   "2-4 yrs",
-   18.08
+  "level": [
+    [
+      1.0,
+      26.34
+    ],
+    [
+      2.0,
+      9.74
+    ],
+    [
+      3.0,
+      14.68
+    ],
+    [
+      4.0,
+      4.72
+    ],
+    [
+      5.0,
+      7.25
+    ]
   ],
-  [
-   "5-9 yrs",
-   11.07
+  "role": [
+    [
+      "Sales Representative",
+      39.76
+    ],
+    [
+      "Laboratory Technician",
+      23.94
+    ],
+    [
+      "Human Resources",
+      23.08
+    ],
+    [
+      "Sales Executive",
+      17.48
+    ],
+    [
+      "Research Scientist",
+      16.1
+    ],
+    [
+      "Manufacturing Director",
+      6.9
+    ],
+    [
+      "Healthcare Representative",
+      6.87
+    ],
+    [
+      "Manager",
+      4.9
+    ],
+    [
+      "Research Director",
+      2.5
+    ]
   ],
-  [
-   "10-19 yrs",
-   10.62
+  "ot": [
+    [
+      "Yes",
+      "Travel Frequently",
+      41.86
+    ],
+    [
+      "Yes",
+      "Travel Rarely",
+      28.47
+    ],
+    [
+      "Yes",
+      "Non-Travel",
+      20.0
+    ],
+    [
+      "No",
+      "Travel Frequently",
+      17.28
+    ],
+    [
+      "No",
+      "Travel Rarely",
+      9.63
+    ],
+    [
+      "No",
+      "Non-Travel",
+      4.35
+    ]
   ],
-  [
-   "20+ yrs",
-   9.68
-  ]
- ],
- "level": [
-  [
-   1.0,
-   26.34
+  "cv": [
+    [
+      "Dummy (prior)",
+      0.162,
+      0.5
+    ],
+    [
+      "Logistic regression",
+      0.646,
+      0.839
+    ],
+    [
+      "Random forest",
+      0.571,
+      0.812
+    ],
+    [
+      "Gradient boosting (LightGBM)",
+      0.617,
+      0.829
+    ]
   ],
-  [
-   2.0,
-   9.74
+  "bands": [
+    [
+      "Low",
+      1069,
+      6.4,
+      6.1
+    ],
+    [
+      "Medium",
+      135,
+      21.5,
+      24.5
+    ],
+    [
+      "High",
+      266,
+      52.6,
+      51.7
+    ]
   ],
-  [
-   3.0,
-   14.68
+  "imp": [
+    [
+      "overtime",
+      0.238
+    ],
+    [
+      "monthly_income",
+      0.085
+    ],
+    [
+      "job_satisfaction",
+      0.081
+    ],
+    [
+      "total_working_years",
+      0.079
+    ],
+    [
+      "num_companies_worked",
+      0.064
+    ],
+    [
+      "years_since_last_promotion",
+      0.05
+    ],
+    [
+      "environment_satisfaction",
+      0.044
+    ],
+    [
+      "stock_option_level",
+      0.041
+    ]
   ],
-  [
-   4.0,
-   4.72
+  "dq": {
+    "pass": 27,
+    "fail": 0,
+    "info": 1,
+    "total": 28
+  },
+  "td": {
+    "data_label": "SYNTHETIC DEMO",
+    "enrolments": 4115,
+    "learners": 1416,
+    "completion_rate_pct": 85.54,
+    "pass_rate_pct_of_completers": 41.96,
+    "avg_pre_score": 58.02,
+    "avg_post_score": 66.61,
+    "avg_learning_gain": 8.56
+  },
+  "tdp": [
+    [
+      "Laboratory Quality and Safety",
+      13.97,
+      55.8
+    ],
+    [
+      "People Analytics Basics",
+      11.83,
+      53.6
+    ],
+    [
+      "Onboarding Essentials",
+      11.6,
+      52.1
+    ],
+    [
+      "Consultative Selling",
+      10.11,
+      46.7
+    ],
+    [
+      "Data Literacy Foundations",
+      8.61,
+      40.5
+    ],
+    [
+      "Leading Teams",
+      6.48,
+      36.7
+    ],
+    [
+      "Research Methods",
+      6.04,
+      33.3
+    ],
+    [
+      "Wellbeing and Resilience",
+      5.16,
+      33.3
+    ]
   ],
-  [
-   5.0,
-   7.25
-  ]
- ],
- "role": [
-  [
-   "Sales Representative",
-   39.76
-  ],
-  [
-   "Laboratory Technician",
-   23.94
-  ],
-  [
-   "Human Resources",
-   23.08
-  ],
-  [
-   "Sales Executive",
-   17.48
-  ],
-  [
-   "Research Scientist",
-   16.1
-  ],
-  [
-   "Manufacturing Director",
-   6.9
-  ],
-  [
-   "Healthcare Representative",
-   6.87
-  ],
-  [
-   "Manager",
-   4.9
-  ],
-  [
-   "Research Director",
-   2.5
-  ]
- ],
- "ot": [
-  [
-   "Yes",
-   "Travel Frequently",
-   41.86
-  ],
-  [
-   "Yes",
-   "Travel Rarely",
-   28.47
-  ],
-  [
-   "Yes",
-   "Non-Travel",
-   20.0
-  ],
-  [
-   "No",
-   "Travel Frequently",
-   17.28
-  ],
-  [
-   "No",
-   "Travel Rarely",
-   9.63
-  ],
-  [
-   "No",
-   "Non-Travel",
-   4.35
-  ]
- ],
- "cv": [
-  [
-   "Dummy (prior)",
-   0.162,
-   0.5
-  ],
-  [
-   "Logistic regression",
-   0.646,
-   0.839
-  ],
-  [
-   "Random forest",
-   0.571,
-   0.812
-  ],
-  [
-   "Gradient boosting (LightGBM)",
-   0.617,
-   0.829
-  ]
- ],
- "bands": [
-  [
-   "Low",
-   1069,
-   6.4,
-   6.1
-  ],
-  [
-   "Medium",
-   135,
-   21.5,
-   24.5
-  ],
-  [
-   "High",
-   266,
-   52.6,
-   51.7
-  ]
- ],
- "imp": [
-  [
-   "overtime",
-   0.238
-  ],
-  [
-   "monthly_income",
-   0.085
-  ],
-  [
-   "job_satisfaction",
-   0.081
-  ],
-  [
-   "total_working_years",
-   0.079
-  ],
-  [
-   "num_companies_worked",
-   0.064
-  ],
-  [
-   "years_since_last_promotion",
-   0.05
-  ],
-  [
-   "environment_satisfaction",
-   0.044
-  ],
-  [
-   "stock_option_level",
-   0.041
-  ]
- ],
- "dq": {
-  "pass": 27,
-  "fail": 0,
-  "info": 1,
-  "total": 28
- },
- "td": {
-  "data_label": "SYNTHETIC DEMO",
-  "enrolments": 4115,
-  "learners": 1416,
-  "completion_rate_pct": 85.54,
-  "pass_rate_pct_of_completers": 41.96,
-  "avg_pre_score": 58.02,
-  "avg_post_score": 66.61,
-  "avg_learning_gain": 8.56
- },
- "tdp": [
-  [
-   "Laboratory Quality and Safety",
-   13.97,
-   55.8
-  ],
-  [
-   "People Analytics Basics",
-   11.83,
-   53.6
-  ],
-  [
-   "Onboarding Essentials",
-   11.6,
-   52.1
-  ],
-  [
-   "Consultative Selling",
-   10.11,
-   46.7
-  ],
-  [
-   "Data Literacy Foundations",
-   8.61,
-   40.5
-  ],
-  [
-   "Leading Teams",
-   6.48,
-   36.7
-  ],
-  [
-   "Research Methods",
-   6.04,
-   33.3
-  ],
-  [
-   "Wellbeing and Resilience",
-   5.16,
-   33.3
-  ]
- ],
- "as": {
-  "questions": 42,
-  "passed": 42,
-  "answer_questions": 31,
-  "refusal_questions": 11,
-  "routing_accuracy": 1.0,
-  "value_check_accuracy": 1.0,
-  "grounding_rate": 1.0,
-  "planner": "rule-based planner (deterministic; not generative AI)",
-  "llm_tested": false,
-  "holdout_v1_questions": 15,
-  "holdout_v1_passed": 15,
-  "holdout_v1_note": "v1 hold-out was 8/15 before general planner fixes; later values are after fixes and therefore optimistic",
-  "holdout_v2_questions": 13,
-  "holdout_v2_passed": 13,
-  "holdout_recorded_before_fixes": {
-   "v1": "8/15 (53%)",
-   "v2": "9/13 (69%)"
+  "as": {
+    "questions": 42,
+    "passed": 42,
+    "answer_questions": 31,
+    "refusal_questions": 11,
+    "routing_accuracy": 1.0,
+    "value_check_accuracy": 1.0,
+    "grounding_rate": 1.0,
+    "planner": "rule-based planner (deterministic; not generative AI)",
+    "llm_tested": false,
+    "holdout_v1_questions": 15,
+    "holdout_v1_passed": 15,
+    "holdout_v1_note": "v1 hold-out was 8/15 before general planner fixes; later values are after fixes and therefore optimistic",
+    "holdout_v2_questions": 13,
+    "holdout_v2_passed": 13,
+    "holdout_recorded_before_fixes": {
+      "v1": "8/15 (53%)",
+      "v2": "9/13 (69%)"
+    }
   }
- }
 }
