@@ -8,7 +8,7 @@ Status words to use precisely: **verified** (executed with evidence), **partiall
 1. **What problem does TalentIQ solve?** Which employees are likely to leave and what actions can prevent it. We answer "who" at segment level with a validated model, and "what" as evidence-linked actions to pilot, not promises.
 2. **Why this topic if attrition prediction is common?** It combines our three perspectives (HR and AI-enabled HCM; data analytics; Siddhi's to be stated by her), and our philosophy: analytics should help organisations understand and support employees, not just predict exits.
 3. **What is in scope versus beyond the brief?** All 13 mandatory deliverables; beyond the brief: Streamlit app, guarded AI assistant, external benchmarks, CI on two operating systems. Fabric is a bonus.
-4. **How did you divide the work?** Answer only from the contribution register. Implementation was AI-assisted (Claude), which the programme permits; each member validated their own area.
+4. **How did you divide the work?** Answer only from the contribution register. Implementation ownership and validation are recorded separately; AI-assisted development, which the programme permits, was used under Shambhavi's direction.
 5. **What is not finished?** Fabric covers the core Bronze-Silver-Gold pipeline only (no risk, benchmark or Power BI tables in Fabric; SQL-endpoint query not verified); the live LLM planner was tested locally and is weaker than the rule planner (52/75), so it is off by default; registration confirmation and members' validation entries. [`00_Project_Management/STATUS.md`]
 
 ## B. Data and provenance (Lead: Jessica)

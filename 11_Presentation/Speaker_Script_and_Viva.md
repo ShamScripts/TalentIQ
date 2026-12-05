@@ -32,7 +32,7 @@
 
 **BI, AI and governance**
 19. *How do you know the dashboard numbers are right?* The DAX measures use the same definitions as SQL, and `tools/verify_powerbi_export.py` checks the exported report against the SQL KPIs (headcount 1,470, leavers 237, 16.1%). Claim reconciliation only once `07_PowerBI/verification.json` says `verified`.
-20. *Is the AI insight generation real AI?* The narratives were drafted by an AI model (Claude) from aggregate facts. Every number is bound to a verified fact and machine-checked. A template-only baseline is labelled separately.
+20. *Is the AI insight generation real AI?* The narratives were drafted by a large language model from aggregate facts. Every number is bound to a verified fact and machine-checked. A template-only baseline is labelled separately.
 21. *What stops misuse of risk scores?* The governance framework lists prohibited uses, requires human review and recommends aggregate use; the dashboard shows the warning on the first page.
 22. *Why is the assistant rule-based?* No paid LLM API was approved. We tested the optional LLM planner with a free local model (52/75 versus the rule planner's results), so the deterministic rule planner stays the default.
 23. *Did you use Microsoft Fabric?* Yes, for the core pipeline: on 5 Dec the Spark notebooks ran in a Fabric workspace and reproduced the Gold KPIs exactly (1,470 / 237 / 16.12%). Risk, benchmark and Power BI tables were not moved to Fabric. Source: `fabric/FABRIC_RUN_LOG.md`.

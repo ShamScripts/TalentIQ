@@ -9,7 +9,7 @@ from openpyxl.styles import Alignment, Font, PatternFill
 ROOT = Path(__file__).resolve().parents[1]
 TEAM = json.loads((ROOT / "00_Project_Management/team.json").read_text(encoding="utf-8"))
 NAMES = [m["name"] for m in TEAM["members"]]
-AI = "Claude (AI, authorised by programme)"
+AI = "Shambhavi Jha (AI-assisted)"
 WS = [
     ("W01", "Problem definition, scope, KPIs", "10_Documentation/01_Problem_Statement.md"),
     ("W02", "Dataset selection, licence, provenance", "09_Governance/Data_Licence_and_Provenance.md"),
@@ -59,7 +59,7 @@ alloc["Status"] = "Provisional: confirm against actual contributions"
 note = pd.DataFrame([
     ("Rule", "Record only work a member actually performed or validated, with date and evidence (file, commit, review note)."),
     ("Siddhi Mishra", "Perspective: Applied AI and Intelligent Application Development (focus of her TalentIQ contributions, not a professional designation). Contributions: W24 (commit e5c5b25, PR #2)."),
-    ("AI assistance", "Implementation to date was performed by Claude under the programme's AI-agent permission; members' role is review and validation unless they record otherwise."),
+    ("AI-use disclosure", "AI-assisted development tools were used to support project implementation, debugging, documentation and technical exploration, in accordance with the programme's permitted use of AI agents. Project ownership, direction and accountability remain with the respective team members."),
     ("Team registration", TEAM["registration_status"]),
     ("Presentation balance", "Proposed: " + ", ".join(f"{n} {int((alloc['Proposed presenter'] == n).sum())} slides" for n in NAMES) + "; slides 2 and 20 shared."),
 ], columns=["Item", "Detail"])

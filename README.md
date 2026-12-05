@@ -103,11 +103,11 @@ Risk scores describe patterns in fictional data. They are designed to prioritise
 
 | Member | Focus in this project |
 |---|---|
-| Shambhavi Jha | HR and AI-enabled HCM perspective: core analytics, HR interpretation, governance, integration, Microsoft Fabric |
-| Jessica Thomas | Data analytics: Power BI report |
-| Siddhi Mishra | Streamlit enhancements, retrieval and AI features, MLOps and deployment |
+| Shambhavi Jha | HR and AI-enabled HCM perspective; project planning and AI-assisted technical implementation: data pipeline, warehouse, analytics, model, app and assistant, governance, documentation, integration, deployment, Microsoft Fabric |
+| Jessica Thomas | Data analytics: Power BI Desktop refresh, export and KPI reconciliation of the CHRO report |
+| Siddhi Mishra | Applied AI: hybrid document retrieval and the search_docs tool for the assistant, MLOps monitor configuration, benchmark panel |
 
-Built with AI assistance (Claude, Anthropic), which the programme permits. Every reported number is produced by code in this repository and re-checked by CI. Contributions are tracked in `00_Project_Management/Contribution_Register.xlsx`.
+**AI-use disclosure.** AI-assisted development tools were used to support project implementation, debugging, documentation and technical exploration, in accordance with the programme's permitted use of AI agents. Project ownership, direction and accountability remain with the respective team members. Every reported number is produced by code in this repository and re-checked by CI. Implementation ownership and each member's validation are recorded separately in `00_Project_Management/Contribution_Register.xlsx`.
 
 ## Data and licences
 

@@ -27,7 +27,7 @@ Then fill in `fabric/FABRIC_RUN_LOG.md` (date, runtime, the three printed result
 - `%run _common` not found: import `_common.ipynb` into the same workspace first.
 - Download or file-not-found error: upload the CSV to `Files/raw/emp_attrition.csv` in the attached Lakehouse and rerun.
 - Hash mismatch: re-download the CSV from the repo (raw file, not opened and re-saved in Excel).
-- Paste the error to Claude; fixes go into `fabric/notebooks/*.py`, then `python fabric/build_ipynb.py` and `python fabric/run_local.py` must still print `PARITY OK`.
+- Record the exact error; fixes go into `fabric/notebooks/*.py`, then `python fabric/build_ipynb.py` and `python fabric/run_local.py` must still print `PARITY OK`.
 
 ## If Spark fails with `TooManyRequestsForCapacity` (HTTP 430)
 This means no Spark cores were free on the trial capacity. It is not a code error. Note that the Lakehouse **Load to Tables** button also runs on Spark, so it fails the same way.

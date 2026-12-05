@@ -328,9 +328,10 @@ any use of the model on real employees without a fresh legal, privacy and fairne
 Narratives are drafted by an AI model from aggregate facts only; every number is bound to a verified metric and machine-checked; causal language is
 blocked in descriptive and predictive statements; unsupported, causal and individual questions are refused. No employee-level data is sent to any external AI service.
 
-## 6. AI assistance disclosure
-This project was built with AI assistance (Claude, Anthropic) as permitted by the programme. Students reviewed the outputs, and every result
-was produced by executed code with saved evidence. Individual contributions are recorded in `00_Project_Management/STATUS.md`, not inferred.
+## 6. AI-use disclosure
+AI-assisted development tools were used to support project implementation, debugging, documentation and technical exploration, in accordance with the programme's permitted use of AI agents. Project ownership, direction and accountability remain with the respective team members.
+Every reported result was produced by executed code with saved evidence. Individual contributions, including which work was AI-assisted, are recorded
+in `00_Project_Management/Contribution_Register.xlsx`, not inferred.
 
 ## 7. Release controls
 Public release (GitHub, LinkedIn) requires all three team members' approval, a secrets scan (automated test), licence attribution and accurate labelling:

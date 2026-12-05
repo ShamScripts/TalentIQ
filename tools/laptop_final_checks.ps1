@@ -79,4 +79,4 @@ if ($SkipOllama) {
     if (Test-Path $p) { Set-Content -Encoding utf8 -Path (Join-Path $Out $f) -Value (Sanitize (Get-Content -Raw $p)) }
   }
 }
-Write-Host "Done. Evidence is in: $Out  (tell Claude it has finished)"
+Write-Host "Done. Evidence is in: $Out  (share this folder with the integration owner)"

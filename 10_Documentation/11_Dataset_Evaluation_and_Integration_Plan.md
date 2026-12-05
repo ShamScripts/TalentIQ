@@ -2,7 +2,7 @@
 
 ## How this review was done (and its limits)
 Web search is not enabled for this organisation, and the build environment can reach only GitHub (UCI, BLS, FRED, Kaggle, data.gov, Open University,
-Hugging Face, Zenodo, ILO and Stack Overflow were refused by the network proxy). The evaluation below therefore uses Claude's knowledge up to mid-2026.
+Hugging Face, Zenodo, ILO and Stack Overflow were refused by the network proxy). The evaluation below is therefore an AI-assisted desk review based on knowledge up to mid-2026, not on live sources.
 **Every size, licence and coverage statement for a dataset other than IBM is "to verify at source" before use.** Nothing has been downloaded or integrated.
 The only verified dataset is the IBM file already in use (hash-checked, licence confirmed in IBM's repository).
 
@@ -51,7 +51,7 @@ they are **never joined to employees**, never used as model features, and every 
 ### Tier 1: achievable before 5 Dec, only after Power BI (D10) is verified (about 4-6 hours total)
 1. **UCI Absenteeism:** Bronze ingestion with hash; `benchmark.absenteeism_event` (grain: one absence record); 3-4 SQL queries (absence hours by reason, day of week, season); one Streamlit section and one Power BI visual group.
 2. **BLS JOLTS quits rate:** `benchmark.jolts_quits_rate` (grain: industry x month); show annual quit rates by industry beside TalentIQ's **snapshot** attrition with an explicit "not comparable as a rate" caveat.
-3. Download by a team member (both sources are blocked from Claude's workspace), commit raw files under `01_Raw_Datasets/benchmarks/` with source URL, licence and SHA-256 in a manifest; Claude or the owner builds the ingestion.
+3. Download by a team member (both sources are blocked from the cloud development workspace), commit raw files under `01_Raw_Datasets/benchmarks/` with source URL, licence and SHA-256 in a manifest; the integration owner builds the ingestion.
 
 ### Tier 2: portfolio v1.2 (after submission)
 OULAD real learning-outcome benchmark beside the synthetic demo; OEWS salary-benchmark methodology page (role-to-SOC mapping, clearly not applied to IBM pay).

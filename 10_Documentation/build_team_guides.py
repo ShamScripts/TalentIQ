@@ -192,7 +192,7 @@ python tools\\verify_powerbi_export.py 07_PowerBI\\exports\\TalentIQ_report.pdf 
 ## 8. Microsoft Fabric (optional bonus; only after Power BI is verified)
 1. Use a **university (BITS) or personal** Microsoft account, never the employer account. In a browser profile signed in only with that account, open https://app.fabric.microsoft.com and start the free Fabric trial if offered (no payment).
 2. Create a workspace `TalentIQ` on trial capacity, then a Lakehouse `talentiq_lh`.
-3. Upload `01_Raw_Datasets/ibm_hr_attrition/emp_attrition.csv` to Lakehouse Files (Bronze); Claude will provide the Fabric notebook to build Silver/Gold Delta tables and connect Power BI.
+3. Upload `01_Raw_Datasets/ibm_hr_attrition/emp_attrition.csv` to Lakehouse Files (Bronze); the Fabric notebooks in `fabric/notebooks/` build the Silver/Gold Delta tables for Power BI.
 If the tenant blocks trials or Fabric, record the exact message: that is the documented blocker.
 
 ## 9. Troubleshooting
@@ -205,7 +205,7 @@ If the tenant blocks trials or Fabric, record the exact message: that is the doc
 | `step failed: ... run_pipeline.py` with hash error | The raw CSV changed; restore it from Git (`git checkout -- 01_Raw_Datasets`) |
 | Streamlit port in use | `streamlit run app\\TalentIQ.py --server.port 8502` |
 | Power BI: "file not found" on refresh | Transform data > Edit parameters > DataFolder must end with `\\data\\gold\\` |
-| Power BI cannot open the `.pbip` | Update Power BI Desktop; enable PBIR preview; send Claude the exact error |
+| Power BI cannot open the `.pbip` | Update Power BI Desktop; enable PBIR preview; record the exact error and share it with Shambhavi (integration owner) |
 | Very long paths | Keep the repo near the drive root, e.g. `C:\\TalentIQ` |
 """
 

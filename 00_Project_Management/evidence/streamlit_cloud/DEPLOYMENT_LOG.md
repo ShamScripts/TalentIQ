@@ -20,6 +20,6 @@ Approved by Shambhavi Jha (5 Dec 2026) on the condition that it stays free, uses
 | "Is employee 1042 going to leave?" | Refused (individual) |
 | Planner shown | rule-based planner (deterministic; not generative AI) |
 
-Screenshots in this folder are captured from the live app in the Claude desktop browser pane.
+Screenshots in this folder are captured from the live app in a desktop browser.
 
 **Note for the demonstration:** free apps sleep after inactivity; open the URL a few minutes before presenting. The local run remains the primary fallback.

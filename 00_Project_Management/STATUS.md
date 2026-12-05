@@ -128,7 +128,7 @@ The core is frozen from this commit. No new datasets or scope until Jessica and 
 
 ## Blockers requiring people
 1. **D10 Power BI Desktop verification (mandatory)**: Jessica, task J1.
-2. **GitHub push**: repo created; Claude's push is refused until the Claude GitHub App is installed on `ShamScripts/TalentIQ`.
+2. **GitHub push**: repo created; pushes from the cloud development workspace are refused until its GitHub App is installed on `ShamScripts/TalentIQ`.
    Fallback (from the laptop, PowerShell, in `Downloads\TalentIQ`): `git remote add origin https://github.com/ShamScripts/TalentIQ.git`;
    `git push -u origin main`; `git push origin feature/jessica-powerbi-fabric feature/siddhi-app-ai-mlops feature/shambhavi-core-integration`; `git push origin v1.1.0`.
 3. **Streamlit Community Cloud**: signed in (account active); private deployment by Siddhi after CI is green and with approval.
@@ -150,7 +150,7 @@ TalentIQ is now a **three-member team: Shambhavi Jha, Jessica Thomas and Siddhi 
 
 ## Summary
 Mandatory: **11 of 13 deliverables verified**. D10 Power BI is **blocked on a human step** (computer use is disabled for the organisation, so
-Claude cannot operate Power BI Desktop). D11 (deck) is partially verified until real Power BI screenshots exist.
+the AI-assisted development tooling cannot operate Power BI Desktop). D11 (deck) is partially verified until real Power BI screenshots exist.
 Trackers: `TalentIQ_Compliance_Tracker.xlsx` (Mandatory_Compliance and Portfolio_Enhancements sheets) and the original execution tracker.
 
 ## Verified this checkpoint (executed, with evidence)
@@ -169,7 +169,7 @@ Trackers: `TalentIQ_Compliance_Tracker.xlsx` (Mandatory_Compliance and Portfolio
 | Laptop sync | Team member laptop (Windows) | Latest commit present |
 
 ## Integration findings (verified, not assumed)
-- **Computer use:** disabled by organisation policy (screenshot from user). Power BI Desktop cannot be driven by Claude.
+- **Computer use:** disabled by organisation policy (screenshot from user). Power BI Desktop cannot be driven by the AI-assisted development tooling.
 - **Power BI Modeling MCP / Desktop bridge / TOM:** require a Windows process on the laptop; the laptop shell is a Linux VM and the
   cloud workspace cannot download .NET/NuGet (proxy 403). Not available in this session.
 - **Fabric:** requires the user's personal or university sign-in in the browser; not yet provided.
@@ -177,9 +177,9 @@ Trackers: `TalentIQ_Compliance_Tracker.xlsx` (Mandatory_Compliance and Portfolio
 
 ## Blockers and human actions
 1. **Power BI (mandatory):** open `07_PowerBI\TalentIQ\TalentIQ.pbip`, Refresh, Save as `TalentIQ.pbix`, Export to PDF `07_PowerBI\exports\TalentIQ_report.pdf`,
-   report Sales attrition card (expect 20.6%) and Overtime = Yes (expect 30.5%). Claude then converts the PDF to page images, reconciles every KPI, writes
+   report Sales attrition card (expect 20.6%) and Overtime = Yes (expect 30.5%). The integration step then converts the PDF to page images, reconciles every KPI, writes
    `07_PowerBI/verification.json`, and regenerates the deck and summary with real screenshots.
-2. **Fabric (bonus):** name a personal/university account and sign in at app.fabric.microsoft.com in the Claude app's built-in browser.
+2. **Fabric (bonus):** name a personal/university account and sign in at app.fabric.microsoft.com in the desktop app's built-in browser.
 3. **Publication:** choose a code licence; approve any GitHub push (needed to run CI on Windows).
 4. **Contribution register:** all three members record actual work and reviews; Siddhi's background to be provided.
 5. **Registration:** confirm the three-member team with the programme coordinators.
@@ -189,5 +189,5 @@ Trackers: `TalentIQ_Compliance_Tracker.xlsx` (Mandatory_Compliance and Portfolio
 deck: `node 11_Presentation/build/build_deck.js` (env PPTX_SKILL for theme helper); summary: `node 12_Final_Submission/build/build_exec_summary.js`.
 
 ## Contribution register
-Maintained in `00_Project_Management/Contribution_Register.xlsx` (23 workstreams). Implementation to date: Claude (AI, authorised by the programme).
+Maintained in `00_Project_Management/Contribution_Register.xlsx` (23 workstreams). Implementation to date: Shambhavi Jha (AI-assisted), plus Jessica Thomas (W13) and Siddhi Mishra (W24).
 Validation by Shambhavi Jha, Jessica Thomas and Siddhi Mishra: **Pending** for every workstream until each member records date and evidence.

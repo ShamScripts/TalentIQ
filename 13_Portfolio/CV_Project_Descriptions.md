@@ -1,7 +1,7 @@
 # CV project descriptions
 
 **Rule:** keep only the bullets that describe work you personally did or reviewed (see the contribution log in `00_Project_Management/STATUS.md`).
-The project was built with AI assistance (Claude), as permitted by the programme; say so if asked. No em dashes used.
+The project used AI-assisted development tools, as permitted by the programme; say so if asked. No em dashes used.
 
 ## Team entry (all three members)
 **TalentIQ: Workforce Intelligence and Retention Analytics (Capstone, Dec 2026)** | Python, SQL (DuckDB), scikit-learn, Power BI, Streamlit

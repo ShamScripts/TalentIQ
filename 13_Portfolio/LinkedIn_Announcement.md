@@ -14,7 +14,7 @@ What we built, on IBM's public, fictional HR dataset:
 
 The principle that guided us: predictive analytics should help organizations understand and support their employees, not simply predict who might leave.
 
-Built with AI assistance (Claude), which our programme permits. Prototype only; no real employee data.
+Built with AI-assisted development tools, which our programme permits. Prototype only; no real employee data.
 
 #PeopleAnalytics #HRTech #DataAnalytics #ResponsibleAI
 

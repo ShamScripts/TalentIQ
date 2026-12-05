@@ -275,10 +275,12 @@ except Exception: pass
 
 
 def update_toc_and_pdf(docx: Path, pdf: Path):
-    skill = next(Path("/root/.claude/skills/synced").glob("*/pptx/scripts"))
-    sys.path.insert(0, str(skill))
-    from office.soffice import get_soffice_env
-    env = get_soffice_env()
+    env = dict(os.environ)
+    helper = os.environ.get("OFFICE_HELPER_DIR")  # optional: directory providing office.soffice (sandbox socket shim)
+    if helper:
+        sys.path.insert(0, helper)
+        from office.soffice import get_soffice_env
+        env = get_soffice_env()
     with tempfile.TemporaryDirectory() as prof:
         port = "2087"
         proc = subprocess.Popen(["soffice", f"-env:UserInstallation=file://{prof}", "--headless", "--invisible", "--norestore",
