@@ -59,7 +59,7 @@ def main():
         t = TRACK.loc[f"D{i:02d}"]
         rows.append({"Deliverable": folder.replace("_", " "), "Folder": folder, "Status": t.Status, "Verification": t["Verification method"],
                      "Result": t["Test result"], "Limitation": t["Remaining limitation"]})
-    man = pd.DataFrame(rows)
+    man = pd.DataFrame(rows).fillna("").replace("nan", "")
     team = json.loads((ROOT / "00_Project_Management/team.json").read_text(encoding="utf-8"))
     names = ", ".join(m["name"] for m in team["members"])
     readme = ["# TalentIQ: Techoholic Capstone submission (Project 9)", "", f"Team: {names}.", "",
