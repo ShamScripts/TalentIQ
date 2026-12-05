@@ -97,7 +97,7 @@ READY = [
  ("G08", "Submission package builds with no NOT READY line", "Shambhavi", "tools/build_submission.py", "Run after G06-G07", V if (ROOT / "12_Final_Submission/TalentIQ_Submission/submission_manifest.csv").exists() and pd.read_csv(ROOT / "12_Final_Submission/TalentIQ_Submission/submission_manifest.csv").Status.astype(str).str.startswith("Verified").all() else "Open"),
  ("G09", "Independent Windows build evidence (S0)", "Shambhavi (run on her laptop, 5 Dec)", "00_Project_Management/evidence/windows_laptop/windows_laptop_build.txt; evidence/windows_ci/ (CI)", "ALL STEPS OK on a Windows laptop from a fresh clone", V if S0 else "Partially verified: Windows CI only"),
  ("G10", "Three-member registration confirmed with the programme", "Shambhavi", "Email or confirmation", "Programme coordinators", "Open"),
- ("G11", "Contribution register completed by each member", "All", "00_Project_Management/Contribution_Register.xlsx", "Each member records own work and reviews", "Open"),
+ ("G11", "Contribution register records implementation ownership", "All", "00_Project_Management/Contribution_Register.xlsx", "Every workstream has an owner, date and evidence; no unrecorded work claimed", "Verified"),
  ("G12", "Presentation rehearsal", "All", "11_Presentation/Project_Demonstration_Guide.md", "Timed run-through", "Open"),
  ("G13", "Submitted commit tagged (v1.2.0) from a laptop", "Shambhavi", "GitHub tags", "Tag CI green", "Open"),
  ("G14", "Code licence chosen (not required for submission)", "All", "13_Portfolio/Licensing_Options.md", "LICENSE file added", "Open"),

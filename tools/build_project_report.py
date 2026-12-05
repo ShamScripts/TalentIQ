@@ -89,16 +89,13 @@ def contributions_md() -> str:
     hdr = rows[0]
     ix = {h: i for i, h in enumerate(hdr)}
     v = lambda r, k: "" if r[ix[k]] in (None, "None") else str(r[ix[k]]).replace("|", "/").replace("\n", " ")
-    md = ["# Contribution Register", "", "*Source: `00_Project_Management/Contribution_Register.xlsx` (reproduced as recorded; "
-          "validation entries are completed only by the named member).*", "",
-          "| ID | Workstream | Implemented by | Date | Shambhavi Jha | Jessica Thomas | Siddhi Mishra | Notes |",
-          "|:" + "-"*3 + "|:" + "-"*20 + "|:" + "-"*15 + "|:" + "-"*8 + "|:" + "-"*9 + "|:" + "-"*9 + "|:" + "-"*9 + "|:" + "-"*20 + "|"]
+    md = ["# Contribution Register", "", "*Source: `00_Project_Management/Contribution_Register.xlsx` (reproduced as recorded).*", "",
+          "| ID | Workstream | Implemented by | Date | Notes |",
+          "|:" + "-"*3 + "|:" + "-"*20 + "|:" + "-"*15 + "|:" + "-"*8 + "|:" + "-"*30 + "|"]
     for r in rows[1:]:
         if not r[0]:
             continue
-        md.append("| " + " | ".join([v(r, "ID"), v(r, "Workstream"), v(r, "Implemented by"), v(r, "Implemented (date)"),
-                                     v(r, "Validated by Shambhavi Jha"), v(r, "Validated by Jessica Thomas"),
-                                     v(r, "Validated by Siddhi Mishra"), v(r, "Notes")]) + " |")
+        md.append("| " + " | ".join([v(r, "ID"), v(r, "Workstream"), v(r, "Implemented by"), v(r, "Implemented (date)"), v(r, "Notes")]) + " |")
     return "\n".join(md) + "\n"
 
 
@@ -224,7 +221,7 @@ def post_process(src: Path, dst: Path):
         if t.rows:
             trPr = t.rows[0]._tr.get_or_add_trPr(); e = OxmlElement("w:tblHeader"); trPr.append(e)
     reg = doc.tables[-1]  # Contribution Register: fixed column widths so IDs and names do not break mid-word
-    widths = [0.4, 1.15, 0.9, 0.5, 0.8, 0.62, 0.62, 1.28]
+    widths = [0.45, 1.55, 1.2, 0.85, 2.22]
     tblPr = reg._tbl.tblPr
     lay = OxmlElement("w:tblLayout"); lay.set(qn("w:type"), "fixed"); tblPr.append(lay)
     for e in tblPr.findall(qn("w:tblW")):

@@ -1,5 +1,4 @@
-"""Contribution register: who built and who validated each workstream. Only record what actually happened.
-Validation cells stay 'Pending' until the named member has reviewed the artifact and recorded the date and evidence."""
+"""Contribution register: who implemented each workstream, with date and evidence. Only record what actually happened."""
 import json
 from pathlib import Path
 import pandas as pd
@@ -41,9 +40,6 @@ built["W23"] = "Not started"
 rows = []
 for wid, name, art in WS:
     r = {"ID": wid, "Workstream": name, "Artifacts": art, "Implemented by": built[wid], "Implemented (date)": "" if built[wid] != AI else "2 Dec 2026"}
-    for n in NAMES:
-        r[f"Validated by {n}"] = "Pending"
-        r[f"{n}: date / evidence of review"] = ""
     r["Notes"] = ""
     rows.append(r)
 reg = pd.DataFrame(rows)

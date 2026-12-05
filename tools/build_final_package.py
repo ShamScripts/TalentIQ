@@ -104,8 +104,7 @@ def main():
     (pkg / "Project_Report").mkdir()
     for ext in ("docx", "pdf"):
         shutil.copy2(ROOT / f"12_Final_Submission/TalentIQ_Project_Report.{ext}", pkg / "Project_Report")
-    readme = (TPL / "README.md").read_text(encoding="utf-8").replace("{PBIX_HOW}", pbix_how).replace(
-        "{VALIDATION_STATUS}", "Members' validation entries are completed only by each named member; entries not yet confirmed are shown as Pending.")
+    readme = (TPL / "README.md").read_text(encoding="utf-8").replace("{PBIX_HOW}", pbix_how)
     (pkg / "README.md").write_text(readme, encoding="utf-8")
 
     # 4. remove caches and temporary files

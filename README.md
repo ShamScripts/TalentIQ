@@ -159,7 +159,7 @@ Windows notes: [`10_Documentation/Windows_Setup_and_Run_Guide.md`](10_Documentat
 | Jessica Thomas | Data analytics: Power BI Desktop refresh, export and KPI reconciliation of the CHRO report |
 | Siddhi Mishra | Applied AI: hybrid document retrieval and the `search_docs` tool for the assistant, MLOps monitor configuration, benchmark panel |
 
-Implementation ownership and each member's independent validation are recorded separately in [`00_Project_Management/Contribution_Register.xlsx`](00_Project_Management/Contribution_Register.xlsx).
+Implementation ownership, with dates and evidence, is recorded in [`00_Project_Management/Contribution_Register.xlsx`](00_Project_Management/Contribution_Register.xlsx).
 
 **Development methodology and AI-use disclosure.** AI-assisted development tools were used to support project implementation, debugging, documentation and technical exploration, in accordance with the programme's permitted use of AI agents. Project ownership, direction and accountability remain with the respective team members. Every reported number is produced by executed code in this repository and re-checked by CI.
 

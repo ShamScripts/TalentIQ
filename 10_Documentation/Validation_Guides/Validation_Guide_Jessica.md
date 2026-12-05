@@ -72,7 +72,7 @@ python tools/verify_powerbi_export.py 07_PowerBI/exports/TalentIQ_report.pdf --s
 
 ## Evidence to record
 
-Record in `00_Project_Management/Contribution_Register.xlsx`: in the row for each workstream you checked, set 'Validated by <your name>' to Done (or Issues found) and add the date and evidence (command output saved to `00_Project_Management/evidence/<your-first-name>/`, a screenshot, or a short note). Never mark a row you did not personally check.
+Save the date and evidence of each check you performed (command output, a screenshot or a short note) in `00_Project_Management/evidence/<your-first-name>/`. Never record a check you did not personally perform.
 
 ## Relevant viva questions
 

@@ -166,6 +166,6 @@ Locally (after installing requirements): `streamlit run app/TalentIQ.py` from `0
 
 ## 12. Contributions and disclosure
 
-Implementation ownership and each member's independent validation are recorded separately in `01_Mandatory_Deliverables/00_Brief_Compliance_and_Bonus/Contribution_Register.xlsx`. {VALIDATION_STATUS}
+Implementation ownership, with dates and evidence, is recorded in `01_Mandatory_Deliverables/00_Brief_Compliance_and_Bonus/Contribution_Register.xlsx`.
 
 **AI-use disclosure.** AI-assisted development tools were used to support project implementation, debugging, documentation and technical exploration, in accordance with the programme's permitted use of AI agents. Project ownership, direction and accountability remain with the respective team members.

@@ -14,9 +14,8 @@ AS = json.loads((ROOT / "08_AI_Insights/assistant_eval_summary.json").read_text(
 S, J, M = [m["name"] for m in TEAM["members"]]
 G = ROOT / "10_Documentation/Validation_Guides"
 G.mkdir(exist_ok=True)
-EVIDENCE = ("Record in `00_Project_Management/Contribution_Register.xlsx`: in the row for each workstream you checked, set "
-            "'Validated by <your name>' to Done (or Issues found) and add the date and evidence (command output saved to "
-            "`00_Project_Management/evidence/<your-first-name>/`, a screenshot, or a short note). Never mark a row you did not personally check.")
+EVIDENCE = ("Save the date and evidence of each check you performed (command output, a screenshot or a short note) in "
+            "`00_Project_Management/evidence/<your-first-name>/`. Never record a check you did not personally perform.")
 SETUP = "Complete `10_Documentation/Windows_Setup_and_Run_Guide.md` steps 1-4 first (virtual environment, install, `python run_all.py`)."
 
 ALLOC = f"""# Three-member task allocation (final integration, 3-5 Dec 2026)

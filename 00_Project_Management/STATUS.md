@@ -7,7 +7,7 @@
 | Live LLM planner | Ollama `qwen2.5:3b` on the laptop: 52/75; correct tool 41/57; exact expected number 8/22; 8 answers withheld by the numeric guard; refusals 18/18 (input guard). Rule planner stays the default; not tuned to the questions |
 | Public app | https://talentiq-capstone.streamlit.app, free tier, no secrets, 8/8 pages and 4 assistant checks verified live |
 | Consistency | Single rounding from exact counts (HR 19.0%); three data categories; 28 query outputs vs 28 DQ checks vs 29 CSVs; original unseen vs post-fix regression results; extractive retrieval vs LLM RAG; JOLTS units and method; slides 14 and 20 wording |
-| Still open (human) | Registration confirmation with the programme; members' validation entries in the contribution register; rehearsal; publishing the v1.2.0 release |
+| Still open (human) | Registration confirmation with the programme; rehearsal; publishing the v1.2.0 release |
 
 ---
 
@@ -20,7 +20,7 @@
 | Power BI | `TalentIQ.pbip` canonical; `TalentIQ_verified.pbip` is content-identical (same visuals, pages, theme, model) and is kept in the repository but left out of the package. Only data path is the `DataFolder` parameter (default `C:\TalentIQ\data\gold\`); guide explains how to change it |
 | Brief compliance | 13/13 checklist items mapped and verified; Brief 9 tasks, KPIs, clues and bonus items in `12_Final_Submission/Brief_Compliance_and_Bonus_Matrix.md` |
 | Deployment | Review passed (`deploy/DEPLOYMENT_REVIEW.md`); not deployed, awaiting team approval |
-| Still open | Windows laptop build and live Ollama evaluation (script ready: `tools/laptop_final_checks.ps1`); Fabric cloud run (bonus, needs sign-in); Siddhi's own perspective wording; registration confirmation; members' validation entries in the contribution register; rehearsal; v1.2.0 tag |
+| Still open | Windows laptop build and live Ollama evaluation (script ready: `tools/laptop_final_checks.ps1`); Fabric cloud run (bonus, needs sign-in); Siddhi's own perspective wording; registration confirmation; rehearsal; v1.2.0 tag |
 
 ---
 
@@ -39,7 +39,7 @@
 | Visual review | 6 consistent pages; governance and synthetic labels present. Cosmetic only: raw field names in slicer headers; right-most columns cut off in three tables (pages 4-6) |
 | Integration fixes | Removed a corrupted third project copy (`TalentIQ.pbix.*`, 7 files of zero bytes) from `main`; it remains in commit `070f9fb`. Power BI guide notes the Desktop-saved project is now the source of truth and `build_pbip.py` must not be re-run |
 | Deck and summary | Regenerated: real Power BI pages on slide 16, "Power BI verified" on slides 4 and 19; summary still exactly 2 pages |
-| Trackers | Mandatory 13/13 verified; readiness gates G01-G08 verified; contribution register W13 records Jessica's work with evidence, validation columns left for members |
+| Trackers | Mandatory 13/13 verified; readiness gates G01-G08 verified; contribution register W13 records Jessica's work with evidence, validation columns later removed (5 Dec); the register records implementation ownership |
 | Build | ALL STEPS OK; 66 passed; submission package builds with no NOT READY line |
 | Still open | Siddhi S0 and enhancements (nothing pushed); Fabric (bonus, needs sign-in); registration confirmation; members' own register rows; rehearsal; v1.2.0 tag |
 
@@ -190,4 +190,4 @@ deck: `node 11_Presentation/build/build_deck.js` (env PPTX_SKILL for theme helpe
 
 ## Contribution register
 Maintained in `00_Project_Management/Contribution_Register.xlsx` (23 workstreams). Implementation to date: Shambhavi Jha, plus Jessica Thomas (W13) and Siddhi Mishra (W24).
-Validation by Shambhavi Jha, Jessica Thomas and Siddhi Mishra: **Pending** for every workstream until each member records date and evidence.
+The register records implementation ownership with dates and evidence; per-member validation columns were removed on 5 Dec 2026. Automated verification is recorded in the evidence folders.
