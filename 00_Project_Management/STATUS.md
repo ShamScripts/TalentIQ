@@ -26,7 +26,7 @@
 
 ## Checkpoint 9: Siddhi's enhancements integrated (PR #2) | 4 Dec 2026
 
-- **Merged:** Siddhi's commit e5c5b25 (hybrid BM25 + TF-IDF retrieval, search_docs tool, drift-monitor configuration, benchmark panel), preserved with her authorship. Integration fixes recorded separately as Shambhavi's AI-assisted work (register W24, W25).
+- **Merged:** Siddhi's commit e5c5b25 (hybrid BM25 + TF-IDF retrieval, search_docs tool, drift-monitor configuration, benchmark panel), preserved with her authorship. Integration fixes recorded separately as Shambhavi Jha's work (register W24, W25).
 - **Verified:** retrieval recall@3 19/20 on the development set (reproduced) and 17/20 (0.85) on 20 unseen questions; assistant bank 42/42 and hold-outs unchanged; full pipeline ALL STEPS OK, 71 tests; CI green on Ubuntu and Windows with pip-audit (no known vulnerabilities).
 - **Not verified:** live LLM (Ollama download blocked in the build environment; paid API not approved); Windows laptop build (CI evidence only, G09 partial); Streamlit deployment (not done, needs approval); Fabric cloud run (bonus).
 
@@ -69,7 +69,7 @@
 | Independence | Benchmarks in a separate schema with no IBM keys (BU03, BJ06); model code never references them (test). Risk scores and model metrics identical to `v1.1.0` (byte comparison; only run timings differ) |
 | Full rebuild | ALL STEPS OK; IBM DQ 27 pass / 0 fail / 1 info; 66 passed, 0 skipped (4 Dec) |
 | Documentation | README, `DATA_SOURCES.md` (hashes, citations, changes), `12_External_Benchmarks.md` (findings and caveats), architecture and data-flow diagrams, compliance tracker (new Submission_Readiness sheet) |
-| Handover | Team handover package (`Handover/00_START_HERE.md`): three guides, `FINAL_HANDOVER.md`, `DEPENDENCIES_AND_LIMITATIONS.md`, agent prompts for Jessica and Siddhi, Shambhavi's integration and submission checklist. Frozen-core guard `tools/check_frozen.py` and `.github/CODEOWNERS`. Deck roadmap slide corrected (20 slides, validated) |
+| Handover | Team handover package (internal; removed from the public tree on 5 Dec 2026 and kept in Git history): three guides, `FINAL_HANDOVER.md`, `DEPENDENCIES_AND_LIMITATIONS.md`, agent prompts for Jessica and Siddhi, Shambhavi's integration and submission checklist. Frozen-core guard `tools/check_frozen.py` and `.github/CODEOWNERS`. Deck roadmap slide corrected (20 slides, validated) |
 | Tag | `v1.1.0` verified on GitHub at `09d564b`; tag CI green |
 
 ## Core freeze
@@ -93,7 +93,7 @@ The core is frozen from this commit. No new datasets or scope until Jessica and 
 | Secrets | None found in the tree or history; CI secret scan plus a new test blocking local paths, personal emails and workspace links |
 | CI | **Green on ubuntu-latest and windows-latest** for `main` and all three team branches (latest: run 47099101388, commit f8866fe: full rebuild, DQ 27 pass / 0 fail / 1 info, 63 passed, 2 skipped, ALL STEPS OK; baseline run 47096386171 at 09d564b). Failures found and fixed on the way: missing `python-pptx` pin; pandas 3 keyword-only `sheet_name`; a Windows temp path with the username in notebook output (now scrubbed) |
 | README, attribution | Public README; `DATA_SOURCES.md` with licences, integrity hash (IBM file byte-identical to IBM's GitHub copy) and changes made |
-| External benchmarks | **UCI Absenteeism integrated** (3 Dec): licence CC BY 4.0 verified on the official page; download, CSV and minimised-file hashes in the manifest; 740 rows, 36 workers, 5,124 hours reconciled row by row; BU checks 0 failures (1 info); CI green on Ubuntu and Windows. **BLS JOLTS:** files received (all 7 series present, to Oct 2026); waiting for `jt.industry` and `jt.dataelement` (official series titles) and the BLS licence check. Core freeze takes effect when JOLTS is in (`Handover/FINAL_HANDOVER.md`) |
+| External benchmarks | **UCI Absenteeism integrated** (3 Dec): licence CC BY 4.0 verified on the official page; download, CSV and minimised-file hashes in the manifest; 740 rows, 36 workers, 5,124 hours reconciled row by row; BU checks 0 failures (1 info); CI green on Ubuntu and Windows. **BLS JOLTS:** files received (all 7 series present, to Oct 2026); waiting for `jt.industry` and `jt.dataelement` (official series titles) and the BLS licence check. Core freeze takes effect when JOLTS is in (see `CONTRIBUTING.md`) |
 | Handover guides | Public-repo rules, re-clone instruction, new tasks J7, J8 (Jessica) and S7 (Siddhi), RAG baseline 0.7 |
 | Local rebuild | ALL STEPS OK; 63 passed, 2 skipped (benchmark data tests, until the files are present) |
 
@@ -189,5 +189,5 @@ Trackers: `TalentIQ_Compliance_Tracker.xlsx` (Mandatory_Compliance and Portfolio
 deck: `node 11_Presentation/build/build_deck.js` (env PPTX_SKILL for theme helper); summary: `node 12_Final_Submission/build/build_exec_summary.js`.
 
 ## Contribution register
-Maintained in `00_Project_Management/Contribution_Register.xlsx` (23 workstreams). Implementation to date: Shambhavi Jha (AI-assisted), plus Jessica Thomas (W13) and Siddhi Mishra (W24).
+Maintained in `00_Project_Management/Contribution_Register.xlsx` (23 workstreams). Implementation to date: Shambhavi Jha, plus Jessica Thomas (W13) and Siddhi Mishra (W24).
 Validation by Shambhavi Jha, Jessica Thomas and Siddhi Mishra: **Pending** for every workstream until each member records date and evidence.

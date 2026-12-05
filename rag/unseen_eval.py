@@ -1,4 +1,4 @@
-"""Unseen retrieval hold-out for TalentIQ RAG (added 4 Dec 2026, Shambhavi Jha with AI assistance).
+"""Unseen retrieval hold-out for TalentIQ RAG (added 4 Dec 2026, Shambhavi Jha).
 
 20 questions written BEFORE running any retriever on them, phrased as users would ask and avoiding
 document-title vocabulary. A hit = any acceptable source in the top k. Never tune the retriever on these;

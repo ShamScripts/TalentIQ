@@ -7,7 +7,7 @@ Usage (from the repo root):
 Exit code 1 if any frozen path differs from origin/main. Shared files are reported for review but do not fail.
 Running `python run_all.py` rewrites ~20 frozen files with run-specific noise (batch IDs, timings, model bytes);
 that noise is expected and must not be committed: use --restore after a rebuild.
-See 00_Project_Management/Handover/FINAL_HANDOVER.md.
+See CONTRIBUTING.md ("Core freeze").
 """
 import argparse
 import subprocess

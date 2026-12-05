@@ -2,7 +2,7 @@
 
 TalentIQ is presented as **one workforce intelligence platform** in four acts: why it exists, the trusted foundation, what it reveals, and how it turns insight into supportive action. Every view (dashboard, app, assistant) reads the same governed warehouse.
 
-The presenter allocation is **provisional**: each member presents only work they built or validated, recorded in `00_Project_Management/Contribution_Register.xlsx`. Slide owners come from `11_Presentation/build/presenters.json`; if the team changes them, edit that file and run `npm run deck`. Speaking points are in each slide's speaker notes; questions and answers are in `Viva_Question_Bank.md`.
+The presenter allocation is **provisional**: each member presents only work they built or validated, recorded in `00_Project_Management/Contribution_Register.xlsx`. Slide owners come from `11_Presentation/build/presenters.json`; if the team changes them, edit that file and run `npm run deck`. Speaking points are in each slide's speaker notes.
 
 ## 1. Before the day (all three)
 - [ ] Fresh clone; `pip install -r requirements.txt`; `python run_all.py` ends with `ALL STEPS OK`.
@@ -72,4 +72,4 @@ Pre-flight, 30 minutes before (one laptop plus one backup laptop with the same c
 - [ ] Notifications off; screen resolution tested on the projector; terminal font enlarged.
 
 ## 4. Questions
-Route each question to its section lead in `Viva_Question_Bank.md` (A and G-governance: Shambhavi; B, C, F: Jessica; D, E, G-app: Siddhi; H: Shambhavi for Fabric, Siddhi for MLOps). If nobody recorded the answer, say "we did not measure that".
+Route each question to its section lead (A and G-governance: Shambhavi; B, C, F: Jessica; D, E, G-app: Siddhi; H: Shambhavi for Fabric, Siddhi for MLOps). If nobody recorded the answer, say "we did not measure that".

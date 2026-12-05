@@ -1,4 +1,4 @@
-# Frozen core (see 00_Project_Management/Handover/FINAL_HANDOVER.md). With branch protection
+# Frozen core (see CONTRIBUTING.md, "Core freeze"). With branch protection
 # 'Require review from Code Owners' enabled, pull requests touching these paths need the owner's approval.
 
 /01_Raw_Datasets/ @ShamScripts

@@ -408,7 +408,7 @@ s.addShape(pres.shapes.LINE, { x: 0.6, y: 4.93, w: 8.8, h: 0, line: { color: "3A
 txt(s, ACAD.submitted_by.join("  |  ") + "   |   Under the guidance of " + ACAD.instructor + "   |   " + ACAD.institution + " and " + ACAD.training_partner,
     { x: 0.6, y: 5.0, w: 8.8, h: 0.24, fontSize: 10, color: "FFFFFF" });
 txt(s, ACAD.github.replace("https://", "") + "   |   " + ACAD.live_app.replace("https://", ""), { x: 0.6, y: 5.25, w: 8.8, h: 0.24, fontSize: 10, color: HEX.pale });
-s.addNotes("Each member delivers one line. Close on the philosophy: the purpose of predicting attrition is to support people earlier. Then invite questions; answers are prepared in 11_Presentation/Viva_Question_Bank.md.");
+s.addNotes("Each member delivers one line. Close on the philosophy: the purpose of predicting attrition is to support people earlier. Then invite questions.");
 
 (async () => {
   await pres.writeFile({ fileName: OUT });

@@ -96,4 +96,3 @@ Record in `00_Project_Management/Contribution_Register.xlsx`: in the row for eac
 - How was the threshold chosen?
 - How does the assistant prevent fabricated numbers?
 
-Full viva bank: `11_Presentation/Speaker_Script_and_Viva.md`.

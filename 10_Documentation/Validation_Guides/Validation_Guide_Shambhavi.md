@@ -95,4 +95,3 @@ Record in `00_Project_Management/Contribution_Register.xlsx`: in the row for eac
 - What would you tell a CHRO who wants to use individual risk scores?
 - How do you handle the age 50+ recall gap?
 
-Full viva bank: `11_Presentation/Speaker_Script_and_Viva.md`.

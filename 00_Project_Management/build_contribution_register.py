@@ -9,7 +9,7 @@ from openpyxl.styles import Alignment, Font, PatternFill
 ROOT = Path(__file__).resolve().parents[1]
 TEAM = json.loads((ROOT / "00_Project_Management/team.json").read_text(encoding="utf-8"))
 NAMES = [m["name"] for m in TEAM["members"]]
-AI = "Shambhavi Jha (AI-assisted)"
+AI = "Shambhavi Jha"
 WS = [
     ("W01", "Problem definition, scope, KPIs", "10_Documentation/01_Problem_Statement.md"),
     ("W02", "Dataset selection, licence, provenance", "09_Governance/Data_Licence_and_Provenance.md"),

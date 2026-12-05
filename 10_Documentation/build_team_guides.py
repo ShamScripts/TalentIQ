@@ -113,7 +113,7 @@ def guide(name, g):
     for i, (title, files, cmds, expect, qs) in enumerate(g["items"], 1):
         out += [f"## {i}. {title}", "", "**Files to inspect:** " + "; ".join(f"`{f}`" for f in files), "", "**Commands (PowerShell, repository root, venv active):**", "```powershell"]
         out += cmds + ["```", "", "**Expected results:**"] + [f"- {e}" for e in expect] + ["", "**Questions you should be able to answer:**"] + [f"- {q}" for q in qs] + [""]
-    out += ["## Evidence to record", "", EVIDENCE, "", "## Relevant viva questions", ""] + [f"- {v}" for v in g["viva"]] + ["", "Full viva bank: `11_Presentation/Speaker_Script_and_Viva.md`.", ""]
+    out += ["## Evidence to record", "", EVIDENCE, "", "## Relevant viva questions", ""] + [f"- {v}" for v in g["viva"]] + ["", ""]
     return "\n".join(out)
 
 
